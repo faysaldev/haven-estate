@@ -8,6 +8,7 @@ import {
   useVerifyEmailMutation,
 } from "@/src/redux/features/auth/authApi";
 import { toast } from "sonner";
+import { ShieldCheck, ArrowRight, AlertCircle, Loader2, RefreshCw, Mail, ArrowLeft } from "lucide-react";
 
 const OTPVerificationPage = () => {
   const router = useRouter();
@@ -22,8 +23,9 @@ const OTPVerificationPage = () => {
     const emailParam = urlParams.get("email");
     setEmail(emailParam);
   }, []);
+
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
-  const [timeLeft, setTimeLeft] = useState<number>(10); // 5 minutes in seconds
+  const [timeLeft, setTimeLeft] = useState<number>(300); // 5 minutes in seconds
   const [apiError, setApiError] = useState<string | null>(null);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
@@ -46,6 +48,7 @@ const OTPVerificationPage = () => {
       const newOtp = [...otp];
       newOtp[index] = value;
       setOtp(newOtp);
+      setApiError(null);
 
       // Move to next input if value is entered and not the last input
       if (value && index < 5) {
@@ -104,6 +107,7 @@ const OTPVerificationPage = () => {
           code: otpCode,
         }).unwrap();
 
+        toast.success("Email verified successfully!");
         router.push("/auth/signin");
       } catch (error: any) {
         setApiError(
@@ -124,6 +128,7 @@ const OTPVerificationPage = () => {
           result.data.message || "OTP has been resent to your email."
         );
         setTimeLeft(300); // Reset timer to 5 minutes
+        setOtp(["", "", "", "", "", ""]); // Clear OTP inputs
       } catch (error: any) {
         console.error("OTP resend failed:", error);
         setApiError(
@@ -135,29 +140,41 @@ const OTPVerificationPage = () => {
     }
   };
 
+  const isOtpComplete = otp.every((digit) => digit !== "");
+
   return (
-    <div className="w-full max-w-md">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold text-[#235C47]">
-          Verify Your Account
+    <div className="w-full">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
+          <ShieldCheck className="w-7 h-7 text-white" />
+        </div>
+        <h2 className="text-3xl font-serif font-bold text-[#235C47]">
+          Verify Your Email
         </h2>
-        <p className="mt-2 text-gray-600">
-          Enter the 6-digit code sent to your email
+        <p className="mt-2 text-[#235C47]/60">
+          Enter the 6-digit code sent to
         </p>
+        {email && (
+          <div className="flex items-center justify-center gap-2 mt-2 p-2 bg-[#235C47]/5 rounded-lg">
+            <Mail className="w-4 h-4 text-[#235C47]" />
+            <span className="font-medium text-[#235C47] text-sm">{email}</span>
+          </div>
+        )}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* API Error */}
         {apiError && (
-          <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-            role="alert"
-          >
-            <span className="block sm:inline">{apiError}</span>
+          <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl animate-[fadeIn_0.3s_ease-out]">
+            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-red-600">{apiError}</p>
           </div>
         )}
 
+        {/* OTP Inputs */}
         <div className="space-y-4">
-          <div className="flex justify-center space-x-2">
+          <div className="flex justify-center gap-2 sm:gap-3">
             {otp.map((digit, index) => (
               <input
                 key={index}
@@ -171,76 +188,110 @@ const OTPVerificationPage = () => {
                 onChange={(e) => handleChange(e, index)}
                 onPaste={index === 0 ? handlePaste : undefined}
                 onKeyDown={(e) => handleKeyDown(e, index)}
-                className="w-12 h-12 text-center text-2xl border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:border-[#235C47]"
+                className={`
+                  w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold
+                  border-2 rounded-xl bg-white
+                  transition-all duration-300
+                  ${digit
+                    ? "border-[#235C47] bg-[#235C47]/5"
+                    : "border-[#235C47]/20"
+                  }
+                  focus:outline-none focus:border-[#235C47] focus:ring-2 focus:ring-[#235C47]/20
+                  hover:border-[#235C47]/40
+                  disabled:opacity-50 disabled:cursor-not-allowed
+                  text-[#235C47]
+                `}
                 disabled={isVerifying}
               />
             ))}
           </div>
 
+          {/* Timer and Resend */}
           <div className="text-center">
             {timeLeft > 0 ? (
-              <p className="text-sm text-gray-600">
-                Resend code in{" "}
-                <span className="font-medium">{formatTime(timeLeft)}</span>
-              </p>
+              <div className="flex items-center justify-center gap-2 text-[#235C47]/60">
+                <div className="w-2 h-2 rounded-full bg-[#235C47]/40 animate-pulse" />
+                <p className="text-sm">
+                  Resend code in{" "}
+                  <span className="font-semibold text-[#235C47] tabular-nums">
+                    {formatTime(timeLeft)}
+                  </span>
+                </p>
+              </div>
             ) : (
               <button
                 type="button"
                 onClick={handleResendOTP}
                 disabled={isResending}
-                className={`text-sm font-medium ${
-                  isResending
-                    ? "text-gray-400 cursor-not-allowed"
-                    : "text-[#235C47] cursor-pointer hover:text-[#1a4a38]"
-                }`}
+                className={`
+                  inline-flex items-center gap-2 text-sm font-semibold
+                  transition-all duration-300
+                  ${isResending
+                    ? "text-[#235C47]/40 cursor-not-allowed"
+                    : "text-[#235C47] hover:text-[#1a4a38] hover:underline"
+                  }
+                `}
               >
-                {isResending ? "Sending..." : "Resend Code"}
+                {isResending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="w-4 h-4" />
+                    Resend Code
+                  </>
+                )}
               </button>
             )}
           </div>
         </div>
 
-        <div>
-          <button
-            type="submit"
-            disabled={isVerifying}
-            className={`w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#FFFFFF] ${
-              isVerifying
-                ? "bg-[#cccccc] cursor-not-allowed"
-                : "bg-[#235C47] hover:bg-[#1a4a38]"
-            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#235C47]`}
-          >
-            {isVerifying ? "Verifying..." : "Verify Account"}
-          </button>
-        </div>
+        {/* Submit button */}
+        <button
+          type="submit"
+          disabled={isVerifying || !isOtpComplete}
+          className={`
+            w-full py-3.5 px-6 rounded-xl font-semibold text-white
+            flex items-center justify-center gap-2
+            transition-all duration-300
+            ${isVerifying || !isOtpComplete
+              ? "bg-[#235C47]/50 cursor-not-allowed"
+              : "bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-[1.02] active:scale-[0.98]"
+            }
+            focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-offset-2
+          `}
+        >
+          {isVerifying ? (
+            <>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              Verifying...
+            </>
+          ) : (
+            <>
+              Verify Email
+              <ArrowRight className="w-5 h-5" />
+            </>
+          )}
+        </button>
       </form>
 
-      <div className="text-center mt-6">
-        <p className="text-sm text-gray-600">
-          Didn{`'`}t receive the code?{" "}
-          <button
-            type="button"
-            onClick={handleResendOTP}
-            disabled={timeLeft > 0}
-            className={`font-medium ${
-              timeLeft > 0
-                ? "text-gray-400 cursor-not-allowed"
-                : "text-[#235C47] hover:text-[#1a4a38]"
-            }`}
-          >
-            Resend Code
-          </button>
-        </p>
-        <p className="text-sm text-gray-600 pt-2">
-          Go back to{" "}
-          <button
-            onClick={() => router.push("/auth/signup")}
-            className="font-medium text-[#235C47] hover:text-[#1a4a38]"
-          >
-            Sign Up
-          </button>
-        </p>
+      {/* Divider */}
+      <div className="relative my-8">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[#235C47]/10"></div>
+        </div>
       </div>
+
+      {/* Back to sign up */}
+      <button
+        onClick={() => router.push("/auth/signup")}
+        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-[#235C47] border-2 border-[#235C47]/20 hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300 group"
+      >
+        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
+        Back to Sign Up
+      </button>
     </div>
   );
 };

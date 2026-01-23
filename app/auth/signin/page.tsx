@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/src/redux/features/auth/authSlice";
 import { User } from "@/src/redux/features/auth/authSlice";
+import { Mail, Lock, ArrowRight, AlertCircle, Loader2 } from "lucide-react";
 
 interface FormData {
   email: string;
@@ -40,6 +41,7 @@ const SignInPage = () => {
         [name]: "",
       });
     }
+    setApiError(null);
   };
 
   const validateForm = (): boolean => {
@@ -116,19 +118,22 @@ const SignInPage = () => {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold text-[#235C47]">Sign In</h2>
-        <p className="mt-2 text-gray-600">Sign in to your account</p>
+    <div className="w-full">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
+          <Lock className="w-7 h-7 text-white" />
+        </div>
+        <h2 className="text-3xl font-serif font-bold text-[#235C47]">Welcome Back</h2>
+        <p className="mt-2 text-[#235C47]/60">Sign in to access your account</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {/* API Error */}
         {apiError && (
-          <div
-            className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-            role="alert"
-          >
-            <span className="block sm:inline">{apiError}</span>
+          <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl animate-[fadeIn_0.3s_ease-out]">
+            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-red-600">{apiError}</p>
           </div>
         )}
 
@@ -142,6 +147,7 @@ const SignInPage = () => {
           label="Email Address"
           error={errors.email}
           required
+          icon={<Mail className="w-5 h-5" />}
         />
 
         <FormInput
@@ -150,45 +156,73 @@ const SignInPage = () => {
           type="password"
           value={formData.password}
           onChange={handleInputChange}
-          placeholder="••••••••"
+          placeholder="Enter your password"
           label="Password"
           error={errors.password}
           required
           showPasswordToggle
+          icon={<Lock className="w-5 h-5" />}
         />
 
-        <div>
+        {/* Forgot password link */}
+        <div className="flex justify-end">
           <button
-            type="submit"
-            disabled={isLoading}
-            className={`w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#FFFFFF] ${
-              isLoading
-                ? "bg-[#cccccc] cursor-not-allowed"
-                : "bg-[#235C47] hover:bg-[#1a4a38]"
-            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#235C47]`}
+            type="button"
+            onClick={() => router.push("/auth/forgot-password")}
+            className="text-sm font-medium text-[#235C47] hover:text-[#1a4a38] transition-colors focus:outline-none focus:underline"
           >
-            {isLoading ? "Signing In..." : "Sign In"}
+            Forgot password?
           </button>
         </div>
+
+        {/* Submit button */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className={`
+            w-full py-3.5 px-6 rounded-xl font-semibold text-white
+            flex items-center justify-center gap-2
+            transition-all duration-300
+            ${isLoading
+              ? "bg-[#235C47]/50 cursor-not-allowed"
+              : "bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-[1.02] active:scale-[0.98]"
+            }
+            focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-offset-2
+          `}
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              Signing In...
+            </>
+          ) : (
+            <>
+              Sign In
+              <ArrowRight className="w-5 h-5" />
+            </>
+          )}
+        </button>
       </form>
 
-      <div className="text-center mt-6">
-        <p className="text-sm text-gray-600">
-          Don{`'`}t have an account?{" "}
+      {/* Divider */}
+      <div className="relative my-8">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[#235C47]/10"></div>
+        </div>
+        <div className="relative flex justify-center text-sm">
+          <span className="px-4 bg-white text-[#235C47]/50">or</span>
+        </div>
+      </div>
+
+      {/* Sign up link */}
+      <div className="text-center">
+        <p className="text-[#235C47]/60">
+          Don&apos;t have an account?{" "}
           <button
             onClick={() => router.push("/auth/signup")}
-            className="font-medium underline cursor-pointer text-[#235C47] hover:text-[#1a4a38] focus:outline-none"
+            className="font-semibold text-[#235C47] hover:text-[#1a4a38] transition-colors focus:outline-none focus:underline"
           >
-            Sign Up
-          </button>
-        </p>
-        <p className="text-sm text-gray-600 mt-2">
-          Forgot your password?{" "}
-          <button
-            onClick={() => router.push("/auth/forgot-password")}
-            className="font-medium underline text-[#235C47] hover:text-[#1a4a38] focus:outline-none"
-          >
-            Reset Password
+            Create Account
           </button>
         </p>
       </div>

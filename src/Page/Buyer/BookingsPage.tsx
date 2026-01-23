@@ -6,6 +6,24 @@ import {
   useGetMyBookingRequestQuery,
   useUpdateBookingRequestMutation,
 } from "@/src/redux/features/Buyer/buyers";
+import {
+  CreditCard,
+  Calendar,
+  MapPin,
+  Eye,
+  X,
+  CheckCircle,
+  Clock,
+  XCircle,
+  AlertCircle,
+  Building2,
+  Loader2,
+  Phone,
+  Mail,
+  User,
+  ArrowRight,
+  DollarSign,
+} from "lucide-react";
 
 interface Property {
   _id: string;
@@ -42,28 +60,47 @@ interface Booking {
   updatedAt: string;
   __v: number;
 }
+
 const BookingsPage = () => {
   const { data, isLoading } = useGetMyBookingRequestQuery({});
-  const [updateBooking] = useUpdateBookingRequestMutation();
+  const [updateBooking, { isLoading: isUpdating }] = useUpdateBookingRequestMutation();
   const router = useRouter();
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [showModal, setShowModal] = useState(false);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
+  const getStatusConfig = (status: string) => {
+    switch (status.toLowerCase()) {
       case "pending":
-      case "Scheduled":
-        return "bg-yellow-100 text-yellow-800";
+      case "scheduled":
+        return {
+          color: "bg-amber-50 text-amber-700 border-amber-200",
+          icon: Clock,
+          label: "Pending",
+        };
       case "confirmed":
-        return "bg-blue-100 text-blue-800";
+        return {
+          color: "bg-blue-50 text-blue-700 border-blue-200",
+          icon: CheckCircle,
+          label: "Confirmed",
+        };
       case "completed":
-      case "Completed":
-        return "bg-green-100 text-green-800";
+        return {
+          color: "bg-green-50 text-green-700 border-green-200",
+          icon: CheckCircle,
+          label: "Completed",
+        };
       case "cancelled":
-      case "Cancelled":
-        return "bg-red-100 text-red-800";
+        return {
+          color: "bg-red-50 text-red-700 border-red-200",
+          icon: XCircle,
+          label: "Cancelled",
+        };
       default:
-        return "bg-gray-100 text-gray-800";
+        return {
+          color: "bg-gray-50 text-gray-700 border-gray-200",
+          icon: AlertCircle,
+          label: status,
+        };
     }
   };
 
@@ -80,7 +117,7 @@ const BookingsPage = () => {
           status: "completed",
         }).unwrap();
         setShowModal(false);
-        window.location.reload(); // Refresh the page to update the data
+        window.location.reload();
       } catch (error) {
         console.error("Failed to update booking status:", error);
       }
@@ -88,86 +125,113 @@ const BookingsPage = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#235C47]">
-          My Bookings
-        </h1>
-        <p className="text-[#235C47]/80 mt-2">
-          View and manage your property bookings
-        </p>
+    <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      {/* Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+
+        <div className="relative z-10 flex items-center gap-4">
+          <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+            <CreditCard className="w-8 h-8" />
+          </div>
+          <div>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold">My Bookings</h1>
+            <p className="text-white/70 mt-1">View and manage your property bookings</p>
+          </div>
+        </div>
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-[#235C47]/20">
+      {/* Bookings List */}
+      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
         {isLoading ? (
-          <div className="text-center py-8">
-            <p className="text-[#235C47]/70">Loading bookings...</p>
+          <div className="flex flex-col items-center justify-center py-16">
+            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
+            <p className="text-[#235C47]/70">Loading your bookings...</p>
           </div>
         ) : data?.data && data.data.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#235C47]/20">
-              <thead>
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Property
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Date
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Amount
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#235C47]/20">
-                {data?.data.map((booking: Booking) => (
-                  <tr key={booking._id} className="hover:bg-[#F9F7F6]">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#235C47]">
-                      {booking.property.title}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#235C47]">
-                      {new Date(booking.date).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#235C47]">
-                      ${booking.amount.toLocaleString()}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span
-                        className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(
-                          booking.status
-                        )}`}
-                      >
-                        {booking.status.charAt(0).toUpperCase() +
-                          booking.status.slice(1)}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+          <div className="divide-y divide-[#235C47]/10">
+            {data?.data.map((booking: Booking) => {
+              const statusConfig = getStatusConfig(booking.status);
+              const StatusIcon = statusConfig.icon;
+              return (
+                <div
+                  key={booking._id}
+                  className="p-6 hover:bg-[#F9F7F6]/50 transition-colors group"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                    {/* Property Info */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-[#235C47]/5 flex items-center justify-center flex-shrink-0">
+                          <Building2 className="w-6 h-6 text-[#235C47]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-lg text-[#235C47] truncate group-hover:text-[#1a4a38] transition-colors">
+                            {booking.property.title}
+                          </h3>
+                          <div className="flex items-center gap-1.5 text-sm text-[#235C47]/60 mt-1">
+                            <MapPin className="w-4 h-4" />
+                            <span className="truncate">{booking.property.location}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Booking Details */}
+                    <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-[#235C47]/50" />
+                        <span className="text-sm text-[#235C47]/70">
+                          {new Date(booking.date).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <DollarSign className="w-4 h-4 text-[#235C47]/50" />
+                        <span className="font-semibold text-[#235C47]">
+                          ${booking.amount.toLocaleString()}
+                        </span>
+                      </div>
+
+                      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}>
+                        <StatusIcon className="w-4 h-4" />
+                        {statusConfig.label}
+                      </div>
+
                       <button
                         onClick={() => handleViewDetails(booking)}
-                        className="text-[#235C47] hover:text-[#235C47]/80 font-medium"
+                        className="flex items-center gap-2 px-4 py-2 bg-[#235C47]/5 hover:bg-[#235C47] text-[#235C47] hover:text-white rounded-xl transition-all duration-300 font-medium text-sm group/btn"
                       >
+                        <Eye className="w-4 h-4" />
                         View
+                        <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all" />
                       </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-[#235C47]/70">You have no bookings yet.</p>
+          <div className="text-center py-16">
+            <div className="w-20 h-20 mx-auto rounded-2xl bg-[#235C47]/5 flex items-center justify-center mb-4">
+              <CreditCard className="w-10 h-10 text-[#235C47]/30" />
+            </div>
+            <h3 className="text-xl font-semibold text-[#235C47] mb-2">No Bookings Yet</h3>
+            <p className="text-[#235C47]/60 mb-6 max-w-md mx-auto">
+              You haven&apos;t made any property bookings yet. Browse our properties and make your first booking.
+            </p>
             <button
-              onClick={() => router.push("/buyer/book-property")}
-              className="mt-4 px-4 py-2 bg-[#235C47] text-white rounded-md hover:bg-[#235C47]/90 focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+              onClick={() => router.push("/properties")}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 hover:-translate-y-0.5"
             >
-              Book a Property
+              <Building2 className="w-5 h-5" />
+              Browse Properties
             </button>
           </div>
         )}
@@ -175,101 +239,112 @@ const BookingsPage = () => {
 
       {/* Booking Details Modal */}
       {showModal && selectedBooking && (
-        <div className="fixed inset-0 bg-[#0000003b] bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4 border border-[#235C47]/20">
-            <div className="flex justify-between items-start mb-4">
-              <h3 className="text-lg font-semibold text-[#235C47]">
-                Booking Details
-              </h3>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-[#235C47] hover:text-[#235C47]/80"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Property</h4>
-                <p className="text-[#235C47]/80">
-                  {selectedBooking.property.title}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Location</h4>
-                <p className="text-[#235C47]/80">
-                  {selectedBooking.property.location}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Booking ID
-                </h4>
-                <p className="text-[#235C47]/80">{selectedBooking.id}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Date</h4>
-                <p className="text-[#235C47]/80">
-                  {new Date(selectedBooking.date).toLocaleDateString()}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Amount</h4>
-                <p className="text-[#235C47]/80">
-                  ${selectedBooking.amount.toLocaleString()}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Status</h4>
-                <span
-                  className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(
-                    selectedBooking.status
-                  )}`}
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
+            {/* Modal Header */}
+            <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-serif font-bold">Booking Details</h3>
+                <button
+                  onClick={() => setShowModal(false)}
+                  className="p-2 hover:bg-white/10 rounded-xl transition-colors"
                 >
-                  {selectedBooking.status.charAt(0).toUpperCase() +
-                    selectedBooking.status.slice(1)}
-                </span>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Contact Name
-                </h4>
-                <p className="text-[#235C47]/80">{selectedBooking.name}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Email</h4>
-                <p className="text-[#235C47]/80">{selectedBooking.email}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Phone</h4>
-                <p className="text-[#235C47]/80">{selectedBooking.phone}</p>
+                  <X className="w-5 h-5" />
+                </button>
               </div>
             </div>
 
-            <div className="flex justify-end space-x-3 mt-6">
-              {(selectedBooking.status === "confirmed" ||
-                selectedBooking.status === "Scheduled") && (
+            {/* Modal Content */}
+            <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
+              {/* Property */}
+              <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                <div className="flex items-start gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-[#235C47]/10 flex items-center justify-center">
+                    <Building2 className="w-6 h-6 text-[#235C47]" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Property</p>
+                    <p className="font-semibold text-[#235C47]">{selectedBooking.property.title}</p>
+                    <p className="text-sm text-[#235C47]/60">{selectedBooking.property.location}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Booking ID</p>
+                  <p className="font-medium text-[#235C47] text-sm truncate">{selectedBooking.id}</p>
+                </div>
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Date</p>
+                  <p className="font-medium text-[#235C47]">
+                    {new Date(selectedBooking.date).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </p>
+                </div>
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Amount</p>
+                  <p className="font-bold text-xl text-[#235C47]">${selectedBooking.amount.toLocaleString()}</p>
+                </div>
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Status</p>
+                  <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedBooking.status).color}`}>
+                    {(() => {
+                      const config = getStatusConfig(selectedBooking.status);
+                      const Icon = config.icon;
+                      return <Icon className="w-3.5 h-3.5" />;
+                    })()}
+                    {getStatusConfig(selectedBooking.status).label}
+                  </div>
+                </div>
+              </div>
+
+              {/* Contact Info */}
+              <div className="space-y-3">
+                <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Contact Information</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <User className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedBooking.name}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <Mail className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedBooking.email}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <Phone className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedBooking.phone}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-6 border-t border-[#235C47]/10 flex gap-3">
+              {(selectedBooking.status.toLowerCase() === "confirmed" ||
+                selectedBooking.status.toLowerCase() === "scheduled") && (
                 <button
                   type="button"
                   onClick={handleMakeCompleted}
-                  className="px-4 py-2 bg-[#235C47] text-white rounded-md hover:bg-[#1a4a38] focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+                  disabled={isUpdating}
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 disabled:opacity-50"
                 >
-                  Make Completed
+                  {isUpdating ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <CheckCircle className="w-5 h-5" />
+                  )}
+                  {isUpdating ? "Updating..." : "Mark as Completed"}
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 border border-[#235C47] text-[#235C47] rounded-md hover:bg-[#F9F7F6] focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+                className="flex-1 px-4 py-3 border-2 border-[#235C47]/20 text-[#235C47] rounded-xl font-semibold hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300"
               >
                 Close
               </button>

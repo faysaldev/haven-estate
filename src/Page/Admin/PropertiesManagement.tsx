@@ -8,7 +8,16 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/src/components/ui/dialog";
-import { Plus, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Plus,
+  ChevronLeft,
+  ChevronRight,
+  Building2,
+  Loader2,
+  AlertCircle,
+  Trash2,
+  AlertTriangle,
+} from "lucide-react";
 import { PropertyList } from "@/src/components/property-management/PropertyList";
 import { PropertyForm } from "@/src/components/property-management/PropertyForm";
 import {
@@ -19,7 +28,7 @@ import { Property } from "@/src/utils/properties";
 
 const PropertiesManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [deleteProperties] = useDeletePropertiesMutation();
+  const [deleteProperties, { isLoading: isDeleting }] = useDeletePropertiesMutation();
   const {
     data: allProperties,
     isLoading,
@@ -28,6 +37,7 @@ const PropertiesManagement = () => {
     page: currentPage,
     limit: 10,
   });
+
   const pagination = allProperties?.data?.pagination || {
     currentPage: 1,
     totalPages: 1,
@@ -50,7 +60,7 @@ const PropertiesManagement = () => {
     setIsAddDialogOpen(true);
   };
 
-  const handleSave = (property: Property) => {
+  const handleSave = () => {
     setIsAddDialogOpen(false);
   };
 
@@ -61,10 +71,8 @@ const PropertiesManagement = () => {
 
   const handleConfirmDelete = async () => {
     if (propertyToDelete) {
-      console.log(propertyToDelete);
       try {
         await deleteProperties(propertyToDelete).unwrap();
-        // The property list will automatically update due to RTK Query cache invalidation
         setDeleteModalOpen(false);
         setPropertyToDelete(null);
       } catch (error) {
@@ -93,10 +101,25 @@ const PropertiesManagement = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white p-4 md:p-8 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#235C47] mx-auto"></div>
-          <p className="mt-4 text-[#235C47]">Loading properties...</p>
+      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+        {/* Header */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+          <div className="relative z-10 flex items-center gap-4">
+            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+              <Building2 className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <p className="text-white/70 mt-1">Manage all property listings</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-[#235C47]/10 p-16">
+          <div className="flex flex-col items-center justify-center">
+            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
+            <p className="text-[#235C47]/70">Loading properties...</p>
+          </div>
         </div>
       </div>
     );
@@ -104,162 +127,207 @@ const PropertiesManagement = () => {
 
   if (isError) {
     return (
-      <div className="min-h-screen bg-white p-4 md:p-8 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-xl font-semibold text-red-600">
-            Error loading properties
-          </h2>
-          <p className="text-gray-600">Please try again later</p>
+      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+        {/* Header */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+          <div className="relative z-10 flex items-center gap-4">
+            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+              <Building2 className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <p className="text-white/70 mt-1">Manage all property listings</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
+          <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-red-700 mb-2">Error Loading Properties</h3>
+          <p className="text-red-600">Unable to load property data. Please try refreshing the page.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white p-4 md:p-8">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#235C47]">
-            Properties Management
-          </h1>
-          <p className="text-[#235C47]/80 mt-2">Manage all property listings</p>
-        </div>
+    <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      {/* Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
 
-        <div className="flex justify-end">
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button
-                onClick={handleAddProperty}
-                className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                Add Property
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto border border-[#235C47]/20 bg-white">
-              <DialogHeader>
-                <DialogTitle className="text-[#235C47]">
-                  {editingProperty ? "Edit Property" : "Add Property"}
-                </DialogTitle>
-              </DialogHeader>
-              <PropertyForm
-                property={editingProperty || undefined}
-                onSave={handleSave}
-                onCancel={handleCancel}
-              />
-            </DialogContent>
-          </Dialog>
-        </div>
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+              <Building2 className="w-8 h-8" />
+            </div>
+            <div>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <p className="text-white/70 mt-1">Manage all property listings</p>
+            </div>
+          </div>
 
+          <div className="flex items-center gap-4">
+            <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
+              <p className="text-xs text-white/60">Total Properties</p>
+              <p className="text-2xl font-bold">{pagination.totalItems}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Action Bar */}
+      <div className="flex justify-end">
+        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+          <DialogTrigger asChild>
+            <Button
+              onClick={handleAddProperty}
+              className="flex items-center gap-2 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 text-white rounded-xl px-6 py-3 h-auto transition-all duration-300"
+            >
+              <Plus className="w-5 h-5" />
+              Add Property
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto border border-[#235C47]/10 bg-white rounded-2xl">
+            <DialogHeader className="border-b border-[#235C47]/10 pb-4">
+              <DialogTitle className="text-2xl font-serif text-[#235C47]">
+                {editingProperty ? "Edit Property" : "Add New Property"}
+              </DialogTitle>
+            </DialogHeader>
+            <PropertyForm
+              property={editingProperty || undefined}
+              onSave={handleSave}
+              onCancel={handleCancel}
+            />
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      {/* Properties List */}
+      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
         <PropertyList
           properties={allProperties?.data?.data || []}
           onEdit={handleEdit}
           onDelete={handleDelete}
         />
-
-        {/* Pagination Controls */}
-        {pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-[#235C47]">
-              Showing{" "}
-              {(pagination.currentPage - 1) * pagination.itemsPerPage + 1} to{" "}
-              {Math.min(
-                pagination.currentPage * pagination.itemsPerPage,
-                pagination.totalItems
-              )}{" "}
-              of {pagination.totalItems} properties
-            </div>
-            <div className="flex items-center space-x-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-
-              <div className="flex space-x-1">
-                {Array.from(
-                  { length: Math.min(5, pagination.totalPages) },
-                  (_, i) => {
-                    let pageNum;
-                    if (pagination.totalPages <= 5) {
-                      // Show all pages if total pages <= 5
-                      pageNum = i + 1;
-                    } else if (currentPage <= 3) {
-                      // Show first 5 pages if current page is in first 3
-                      pageNum = i + 1;
-                    } else if (currentPage >= pagination.totalPages - 2) {
-                      // Show last 5 pages if current page is in last 3
-                      pageNum = pagination.totalPages - 4 + i;
-                    } else {
-                      // Show 2 before and 2 after current page
-                      pageNum = currentPage - 2 + i;
-                    }
-
-                    return (
-                      <Button
-                        key={pageNum}
-                        variant={
-                          currentPage === pageNum ? "default" : "outline"
-                        }
-                        size="sm"
-                        onClick={() => handlePageChange(pageNum)}
-                        className={
-                          currentPage === pageNum
-                            ? "bg-[#235C47] border-[#235C47] hover:bg-[#235C47]/90"
-                            : "border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
-                        }
-                      >
-                        {pageNum}
-                      </Button>
-                    );
-                  }
-                )}
-              </div>
-
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === pagination.totalPages}
-                className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Pagination Controls */}
+      {pagination.totalPages > 1 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-[#235C47]/10 p-4">
+          <p className="text-sm text-[#235C47]/70">
+            Showing{" "}
+            <span className="font-semibold text-[#235C47]">
+              {(pagination.currentPage - 1) * pagination.itemsPerPage + 1}
+            </span>{" "}
+            to{" "}
+            <span className="font-semibold text-[#235C47]">
+              {Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)}
+            </span>{" "}
+            of <span className="font-semibold text-[#235C47]">{pagination.totalItems}</span> properties
+          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
+                currentPage === 1
+                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
+                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+              }`}
+            >
+              <ChevronLeft className="w-4 h-4" />
+              Previous
+            </button>
+
+            <div className="hidden sm:flex items-center gap-1">
+              {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
+                let pageNum;
+                if (pagination.totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= pagination.totalPages - 2) {
+                  pageNum = pagination.totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => handlePageChange(pageNum)}
+                    className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
+                      currentPage === pageNum
+                        ? "bg-[#235C47] text-white"
+                        : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47]/10"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === pagination.totalPages}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
+                currentPage === pagination.totalPages
+                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
+                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+              }`}
+            >
+              Next
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Delete Confirmation Modal */}
       {deleteModalOpen && (
-        <div className="fixed inset-0 bg-[#0000008a] bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4 border border-[#235C47]/20">
-            <h3 className="text-lg font-semibold text-[#235C47] mb-2">
-              Confirm Delete
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Are you sure you want to delete this property? This action cannot
-              be undone.
-            </p>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
+            <div className="p-6 border-b border-[#235C47]/10">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+                  <AlertTriangle className="w-6 h-6 text-red-600" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-serif font-bold text-[#235C47]">Delete Property</h3>
+                  <p className="text-sm text-[#235C47]/60">This action cannot be undone</p>
+                </div>
+              </div>
+            </div>
 
-            <div className="flex justify-end space-x-3">
+            <div className="p-6">
+              <p className="text-[#235C47]/80">
+                Are you sure you want to delete this property? All associated data will be permanently removed.
+              </p>
+            </div>
+
+            <div className="p-6 border-t border-[#235C47]/10 flex gap-3">
               <button
                 type="button"
                 onClick={handleCancelDelete}
-                className="px-4 py-2 border border-[#235C47] text-[#235C47] rounded-md hover:bg-[#F9F7F6] focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+                className="flex-1 px-4 py-3 border-2 border-[#235C47]/20 text-[#235C47] rounded-xl font-semibold hover:bg-[#235C47]/5 transition-all duration-300"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 bg-[#235C47] text-white rounded-md hover:bg-[#235C47]/90 focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+                disabled={isDeleting}
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-red-500 text-white rounded-xl font-semibold hover:bg-red-600 transition-all duration-300 disabled:opacity-50"
               >
-                Delete
+                {isDeleting ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Trash2 className="w-5 h-5" />
+                )}
+                {isDeleting ? "Deleting..." : "Delete"}
               </button>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 interface FormInputProps {
   id: string;
@@ -11,6 +12,7 @@ interface FormInputProps {
   error?: string;
   required?: boolean;
   showPasswordToggle?: boolean;
+  icon?: React.ReactNode;
 }
 
 const FormInput: React.FC<FormInputProps> = ({
@@ -24,69 +26,91 @@ const FormInput: React.FC<FormInputProps> = ({
   error,
   required = false,
   showPasswordToggle = false,
+  icon,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   const isPasswordType = type === "password";
   const inputType = isPasswordType && showPassword ? "text" : type;
 
   return (
-    <div>
+    <div className="space-y-2">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-[#235C47]"
+        className="block text-sm font-semibold text-[#235C47] transition-colors duration-200"
       >
         {label} {required && <span className="text-red-500">*</span>}
       </label>
-      <div className="relative">
+      <div className="relative group">
+        {/* Optional icon */}
+        {icon && (
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#235C47]/50 group-focus-within:text-[#235C47] transition-colors duration-200">
+            {icon}
+          </div>
+        )}
+
         <input
           id={id}
           name={name}
           type={inputType}
           value={value}
           onChange={onChange}
-          className={`mt-1 block w-full px-4 py-2 border ${
-            error ? "border-red-500" : "border-gray-300"
-          } rounded-md shadow-sm focus:outline-none focus:ring-[#235C47] focus:border-[#235C47] ${
-            showPasswordToggle && isPasswordType ? "pr-10" : ""
-          }`}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          className={`
+            w-full px-4 py-3
+            ${icon ? "pl-12" : ""}
+            ${showPasswordToggle && isPasswordType ? "pr-12" : ""}
+            bg-white border-2 rounded-xl
+            text-[#235C47] placeholder:text-[#235C47]/40
+            transition-all duration-300 ease-out
+            ${error
+              ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
+              : "border-[#235C47]/20 focus:border-[#235C47] focus:ring-2 focus:ring-[#235C47]/20"
+            }
+            focus:outline-none
+            hover:border-[#235C47]/40
+          `}
           placeholder={placeholder}
           required={required}
         />
+
+        {/* Password toggle button */}
         {showPasswordToggle && isPasswordType && (
           <button
             type="button"
-            className="absolute inset-y-0 right-0 pr-3 flex items-center"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#235C47]/50 hover:text-[#235C47] transition-colors duration-200 focus:outline-none"
             onClick={() => setShowPassword(!showPassword)}
+            tabIndex={-1}
           >
             {showPassword ? (
-              <svg
-                className="h-5 w-5 text-gray-500"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-5.06 5.94M1 1l22 22M2 2l20 20" />
-              </svg>
+              <EyeOff className="w-5 h-5" />
             ) : (
-              <svg
-                className="h-5 w-5 text-gray-500"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+              <Eye className="w-5 h-5" />
             )}
           </button>
         )}
+
+        {/* Focus indicator line */}
+        <div
+          className={`
+            absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-full
+            transition-all duration-300 ease-out
+            ${isFocused && !error ? "w-full opacity-100" : "w-0 opacity-0"}
+          `}
+        />
       </div>
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+
+      {/* Error message with animation */}
+      <div className={`overflow-hidden transition-all duration-300 ${error ? "max-h-10 opacity-100" : "max-h-0 opacity-0"}`}>
+        <p className="text-sm text-red-500 flex items-center gap-1.5">
+          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+          </svg>
+          {error}
+        </p>
+      </div>
     </div>
   );
 };

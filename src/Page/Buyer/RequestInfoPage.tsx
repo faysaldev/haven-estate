@@ -2,6 +2,23 @@
 
 import { useGetMyRequestViewingQuery } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
+import {
+  MessageSquare,
+  Building2,
+  MapPin,
+  Eye,
+  X,
+  Clock,
+  CheckCircle,
+  Mail,
+  MailOpen,
+  Loader2,
+  Phone,
+  User,
+  FileText,
+  ArrowRight,
+  Calendar,
+} from "lucide-react";
 
 interface Property {
   _id: string;
@@ -32,9 +49,7 @@ interface RequestInfo {
 
 const RequestInfoPage = () => {
   const { data, isLoading } = useGetMyRequestViewingQuery({});
-  const [selectedRequest, setSelectedRequest] = useState<RequestInfo | null>(
-    null
-  );
+  const [selectedRequest, setSelectedRequest] = useState<RequestInfo | null>(null);
   const [showModal, setShowModal] = useState(false);
 
   const handleViewDetails = (request: RequestInfo) => {
@@ -42,95 +57,131 @@ const RequestInfoPage = () => {
     setShowModal(true);
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusConfig = (status: string) => {
     switch (status) {
       case "unread":
-        return "bg-yellow-100 text-yellow-800";
+        return {
+          color: "bg-amber-50 text-amber-700 border-amber-200",
+          icon: Mail,
+          label: "Unread",
+        };
       case "read":
-        return "bg-blue-100 text-blue-800";
+        return {
+          color: "bg-blue-50 text-blue-700 border-blue-200",
+          icon: MailOpen,
+          label: "Read",
+        };
       case "responded":
-        return "bg-green-100 text-green-800";
+        return {
+          color: "bg-green-50 text-green-700 border-green-200",
+          icon: CheckCircle,
+          label: "Responded",
+        };
       default:
-        return "bg-gray-100 text-gray-800";
+        return {
+          color: "bg-gray-50 text-gray-700 border-gray-200",
+          icon: Clock,
+          label: status,
+        };
     }
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#235C47]">
-          Request Property Information
-        </h1>
-        <p className="text-[#235C47]/80 mt-2">
-          Get more details about a property
-        </p>
+    <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      {/* Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+
+        <div className="relative z-10 flex items-center gap-4">
+          <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+            <MessageSquare className="w-8 h-8" />
+          </div>
+          <div>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold">Information Requests</h1>
+            <p className="text-white/70 mt-1">Track your property information requests</p>
+          </div>
+        </div>
       </div>
 
       {/* Requests List */}
-      <div className="bg-white p-6 rounded-xl border border-[#235C47]/20">
+      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
         {isLoading ? (
-          <div className="text-center py-8">
-            <p className="text-[#235C47]/70">Loading requests...</p>
+          <div className="flex flex-col items-center justify-center py-16">
+            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
+            <p className="text-[#235C47]/70">Loading your requests...</p>
           </div>
         ) : data?.data && data.data.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#235C47]/20">
-              <thead>
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Property
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Date
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-[#235C47] uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#235C47]/20">
-                {data?.data.map((request: RequestInfo) => (
-                  <tr key={request._id} className="hover:bg-[#F9F7F6]">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-[#235C47]">
-                        {request.property_id
-                          ? request.property_id.title
-                          : "N/A"}
+          <div className="divide-y divide-[#235C47]/10">
+            {data?.data.map((request: RequestInfo) => {
+              const statusConfig = getStatusConfig(request.status);
+              const StatusIcon = statusConfig.icon;
+              return (
+                <div
+                  key={request._id}
+                  className="p-6 hover:bg-[#F9F7F6]/50 transition-colors group"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                    {/* Property Info */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-[#235C47]/5 flex items-center justify-center flex-shrink-0">
+                          <Building2 className="w-6 h-6 text-[#235C47]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-lg text-[#235C47] truncate group-hover:text-[#1a4a38] transition-colors">
+                            {request.property_id?.title || "N/A"}
+                          </h3>
+                          {request.property_id?.location && (
+                            <div className="flex items-center gap-1.5 text-sm text-[#235C47]/60 mt-1">
+                              <MapPin className="w-4 h-4" />
+                              <span className="truncate">{request.property_id.location}</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#235C47]">
-                      {new Date(request.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span
-                        className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(
-                          request.status
-                        )}`}
-                      >
-                        {request.status.charAt(0).toUpperCase() +
-                          request.status.slice(1)}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                    </div>
+
+                    {/* Request Details */}
+                    <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-[#235C47]/50" />
+                        <span className="text-sm text-[#235C47]/70">
+                          {new Date(request.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </span>
+                      </div>
+
+                      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}>
+                        <StatusIcon className="w-4 h-4" />
+                        {statusConfig.label}
+                      </div>
+
                       <button
                         onClick={() => handleViewDetails(request)}
-                        className="text-[#235C47] underline cursor-pointer hover:text-[#235C47]/80 font-medium"
+                        className="flex items-center gap-2 px-4 py-2 bg-[#235C47]/5 hover:bg-[#235C47] text-[#235C47] hover:text-white rounded-xl transition-all duration-300 font-medium text-sm group/btn"
                       >
+                        <Eye className="w-4 h-4" />
                         View
+                        <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all" />
                       </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         ) : (
-          <div className="text-center py-8">
-            <p className="text-[#235C47]/70">
-              You have no information requests yet.
+          <div className="text-center py-16">
+            <div className="w-20 h-20 mx-auto rounded-2xl bg-[#235C47]/5 flex items-center justify-center mb-4">
+              <MessageSquare className="w-10 h-10 text-[#235C47]/30" />
+            </div>
+            <h3 className="text-xl font-semibold text-[#235C47] mb-2">No Requests Yet</h3>
+            <p className="text-[#235C47]/60 mb-6 max-w-md mx-auto">
+              You haven&apos;t submitted any information requests yet. Browse properties and request more details.
             </p>
           </div>
         )}
@@ -138,99 +189,114 @@ const RequestInfoPage = () => {
 
       {/* Request Details Modal */}
       {showModal && selectedRequest && (
-        <div className="fixed inset-0 bg-[#0000003b] bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4 border border-[#235C47]/20">
-            <div className="flex justify-between items-start mb-4">
-              <h3 className="text-lg font-semibold text-[#235C47]">
-                Request Details
-              </h3>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-[#235C47] hover:text-[#235C47]/80"
-              >
-                ✕
-              </button>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
+            {/* Modal Header */}
+            <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-serif font-bold">Request Details</h3>
+                <button
+                  onClick={() => setShowModal(false)}
+                  className="p-2 hover:bg-white/10 rounded-xl transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Property</h4>
-                <p className="text-[#235C47]/80">
-                  {selectedRequest.property_id
-                    ? selectedRequest.property_id.title
-                    : "N/A"}
-                </p>
+            {/* Modal Content */}
+            <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
+              {/* Property */}
+              <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                <div className="flex items-start gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-[#235C47]/10 flex items-center justify-center">
+                    <Building2 className="w-6 h-6 text-[#235C47]" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Property</p>
+                    <p className="font-semibold text-[#235C47]">
+                      {selectedRequest.property_id?.title || "N/A"}
+                    </p>
+                    {selectedRequest.property_id?.location && (
+                      <p className="text-sm text-[#235C47]/60">{selectedRequest.property_id.location}</p>
+                    )}
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Date</h4>
-                <p className="text-[#235C47]/80">
-                  {new Date(selectedRequest.createdAt).toLocaleDateString()}
-                </p>
+              {/* Details Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Date</p>
+                  <p className="font-medium text-[#235C47]">
+                    {new Date(selectedRequest.createdAt).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </p>
+                </div>
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Status</p>
+                  <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedRequest.status).color}`}>
+                    {(() => {
+                      const config = getStatusConfig(selectedRequest.status);
+                      const Icon = config.icon;
+                      return <Icon className="w-3.5 h-3.5" />;
+                    })()}
+                    {getStatusConfig(selectedRequest.status).label}
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">Status</h4>
-                <span
-                  className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(
-                    selectedRequest.status
-                  )}`}
-                >
-                  {selectedRequest.status.charAt(0).toUpperCase() +
-                    selectedRequest.status.slice(1)}
-                </span>
+              {/* Contact Info */}
+              <div className="space-y-3">
+                <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Your Contact Information</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <User className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedRequest.name}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <Mail className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedRequest.email}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
+                    <Phone className="w-5 h-5 text-[#235C47]/50" />
+                    <span className="text-[#235C47]">{selectedRequest.phone}</span>
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Your Name
-                </h4>
-                <p className="text-[#235C47]/80">{selectedRequest.name}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Your Email
-                </h4>
-                <p className="text-[#235C47]/80">{selectedRequest.email}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Your Phone
-                </h4>
-                <p className="text-[#235C47]/80">{selectedRequest.phone}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-[#235C47]">
-                  Your Message
-                </h4>
-                <p className="text-[#235C47]/80">{selectedRequest.message}</p>
+              {/* Message */}
+              <div className="space-y-3">
+                <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Your Message</p>
+                <div className="flex items-start gap-3 p-4 bg-[#F9F7F6] rounded-xl">
+                  <FileText className="w-5 h-5 text-[#235C47]/50 flex-shrink-0 mt-0.5" />
+                  <p className="text-[#235C47]/80 leading-relaxed">{selectedRequest.message}</p>
+                </div>
               </div>
 
               {/* Feedback Section */}
-              <div className="pt-4 border-t border-[#235C47]/20">
-                <h4 className="text-sm font-medium text-[#235C47] mb-2">
-                  Feedback
-                </h4>
-                {selectedRequest.status === "responded" ? (
-                  <div className="bg-[#F9F7F6] p-3 rounded-md">
-                    <p className="text-[#235C47]/80">
-                      {selectedRequest.message} - Response provided
-                    </p>
+              {selectedRequest.status === "responded" && (
+                <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
+                  <div className="flex items-center gap-2 mb-2">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <p className="font-semibold text-green-700">Response Received</p>
                   </div>
-                ) : (
-                  <p className="text-[#235C47]/60 italic">No feedback yet</p>
-                )}
-              </div>
+                  <p className="text-green-700/80 text-sm">
+                    The agent has responded to your request. Check your email for details.
+                  </p>
+                </div>
+              )}
             </div>
 
-            <div className="flex justify-end space-x-3 mt-6">
+            {/* Modal Footer */}
+            <div className="p-6 border-t border-[#235C47]/10">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 border border-[#235C47] text-[#235C47] rounded-md hover:bg-[#F9F7F6] focus:outline-none focus:ring-2 focus:ring-[#235C47]/50"
+                className="w-full px-4 py-3 border-2 border-[#235C47]/20 text-[#235C47] rounded-xl font-semibold hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300"
               >
                 Close
               </button>
