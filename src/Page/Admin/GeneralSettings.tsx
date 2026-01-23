@@ -7,8 +7,8 @@ import {
   Settings,
   FileText,
   Users,
-  Save,
-  Loader2,
+  Shield,
+  Sparkles,
 } from "lucide-react";
 import { PolicyForm } from "@/src/components/settings/PolicyForm";
 import { AgentList } from "@/src/components/settings/AgentList";
@@ -157,30 +157,29 @@ const GeneralSettings = () => {
       </div>
 
       {/* Privacy Policy */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        <div className="p-6 border-b border-[#235C47]/10 bg-[#F9F7F6]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#235C47]/10 rounded-xl">
-                <FileText className="w-5 h-5 text-[#235C47]" />
+      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5">
+        {/* Decorative gradient line */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#235C47] via-[#3d8b6e] to-[#235C47] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+                <Shield className="w-6 h-6 text-white" />
               </div>
-              <div>
-                <h2 className="text-xl font-serif font-bold text-[#235C47]">Privacy Policy</h2>
-                <p className="text-sm text-[#235C47]/60">Manage your site&apos;s privacy policy</p>
-              </div>
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full animate-pulse" />
             </div>
-            <button
-              onClick={handleSavePrivacyPolicy}
-              disabled={isSavingPrivacy}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white rounded-xl font-medium hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 disabled:opacity-50"
-            >
-              {isSavingPrivacy ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Save className="w-4 h-4" />
-              )}
-              {isSavingPrivacy ? "Saving..." : "Save Policy"}
-            </button>
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-serif font-bold text-[#235C47]">Privacy Policy</h2>
+                <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <p className="text-sm text-[#235C47]/60 mt-0.5">Protect your users with clear privacy guidelines</p>
+            </div>
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
+              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-emerald-700">Active</span>
+            </div>
           </div>
         </div>
         <div className="p-6">
@@ -195,30 +194,29 @@ const GeneralSettings = () => {
       </div>
 
       {/* Terms & Conditions */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        <div className="p-6 border-b border-[#235C47]/10 bg-[#F9F7F6]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#235C47]/10 rounded-xl">
-                <FileText className="w-5 h-5 text-[#235C47]" />
+      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5">
+        {/* Decorative gradient line */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1a4a38] via-[#235C47] to-[#1a4a38] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+                <FileText className="w-6 h-6 text-white" />
               </div>
-              <div>
-                <h2 className="text-xl font-serif font-bold text-[#235C47]">Terms & Conditions</h2>
-                <p className="text-sm text-[#235C47]/60">Manage your site&apos;s terms of service</p>
-              </div>
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-pulse" />
             </div>
-            <button
-              onClick={handleSaveTermsConditions}
-              disabled={isSavingTerms}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white rounded-xl font-medium hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 disabled:opacity-50"
-            >
-              {isSavingTerms ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Save className="w-4 h-4" />
-              )}
-              {isSavingTerms ? "Saving..." : "Save Terms"}
-            </button>
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-serif font-bold text-[#235C47]">Terms & Conditions</h2>
+                <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <p className="text-sm text-[#235C47]/60 mt-0.5">Define the rules for using your platform</p>
+            </div>
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-xl">
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-blue-700">Active</span>
+            </div>
           </div>
         </div>
         <div className="p-6">
@@ -233,24 +231,34 @@ const GeneralSettings = () => {
       </div>
 
       {/* Agents */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        <div className="p-6 border-b border-[#235C47]/10 bg-[#F9F7F6]">
+      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5 mb-8">
+        {/* Decorative gradient line */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#235C47] to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#235C47]/10 rounded-xl">
-                <Users className="w-5 h-5 text-[#235C47]" />
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+                  <Users className="w-6 h-6 text-white" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-amber-400 rounded-full animate-pulse" />
               </div>
               <div>
-                <h2 className="text-xl font-serif font-bold text-[#235C47]">Agents</h2>
-                <p className="text-sm text-[#235C47]/60">Manage your property agents</p>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-serif font-bold text-[#235C47]">Agents</h2>
+                  <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                <p className="text-sm text-[#235C47]/60 mt-0.5">Manage your property agents</p>
               </div>
             </div>
-            <div className="px-3 py-1 bg-[#235C47]/10 rounded-full">
-              <span className="text-sm font-medium text-[#235C47]">{agents.length} agents</span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#235C47]/10 to-[#235C47]/5 border border-[#235C47]/20 rounded-xl">
+              <div className="w-2 h-2 bg-[#235C47] rounded-full" />
+              <span className="text-sm font-semibold text-[#235C47]">{agents.length} {agents.length === 1 ? 'agent' : 'agents'}</span>
             </div>
           </div>
         </div>
-        <div className="p-6">
+        <div className="p-6 pb-8">
           <AgentList
             agents={agents}
             onAddAgent={() => setIsAgentDialogOpen(true)}

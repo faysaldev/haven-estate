@@ -28,7 +28,8 @@ import { Property } from "@/src/utils/properties";
 
 const PropertiesManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [deleteProperties, { isLoading: isDeleting }] = useDeletePropertiesMutation();
+  const [deleteProperties, { isLoading: isDeleting }] =
+    useDeletePropertiesMutation();
   const {
     data: allProperties,
     isLoading,
@@ -109,7 +110,9 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+                Properties Management
+              </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
             </div>
           </div>
@@ -135,7 +138,9 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+                Properties Management
+              </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
             </div>
           </div>
@@ -143,8 +148,12 @@ const PropertiesManagement = () => {
 
         <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
           <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-red-700 mb-2">Error Loading Properties</h3>
-          <p className="text-red-600">Unable to load property data. Please try refreshing the page.</p>
+          <h3 className="text-xl font-semibold text-red-700 mb-2">
+            Error Loading Properties
+          </h3>
+          <p className="text-red-600">
+            Unable to load property data. Please try refreshing the page.
+          </p>
         </div>
       </div>
     );
@@ -163,7 +172,9 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Properties Management</h1>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+                Properties Management
+              </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
             </div>
           </div>
@@ -189,7 +200,7 @@ const PropertiesManagement = () => {
               Add Property
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto border border-[#235C47]/10 bg-white rounded-2xl">
+          <DialogContent className="md:max-w-[850px] max-h-[90vh] overflow-y-auto border border-[#235C47]/10 bg-white rounded-2xl">
             <DialogHeader className="border-b border-[#235C47]/10 pb-4">
               <DialogTitle className="text-2xl font-serif text-[#235C47]">
                 {editingProperty ? "Edit Property" : "Add New Property"}
@@ -223,9 +234,16 @@ const PropertiesManagement = () => {
             </span>{" "}
             to{" "}
             <span className="font-semibold text-[#235C47]">
-              {Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)}
+              {Math.min(
+                pagination.currentPage * pagination.itemsPerPage,
+                pagination.totalItems,
+              )}
             </span>{" "}
-            of <span className="font-semibold text-[#235C47]">{pagination.totalItems}</span> properties
+            of{" "}
+            <span className="font-semibold text-[#235C47]">
+              {pagination.totalItems}
+            </span>{" "}
+            properties
           </p>
 
           <div className="flex items-center gap-2">
@@ -243,31 +261,34 @@ const PropertiesManagement = () => {
             </button>
 
             <div className="hidden sm:flex items-center gap-1">
-              {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
-                let pageNum;
-                if (pagination.totalPages <= 5) {
-                  pageNum = i + 1;
-                } else if (currentPage <= 3) {
-                  pageNum = i + 1;
-                } else if (currentPage >= pagination.totalPages - 2) {
-                  pageNum = pagination.totalPages - 4 + i;
-                } else {
-                  pageNum = currentPage - 2 + i;
-                }
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => handlePageChange(pageNum)}
-                    className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
-                      currentPage === pageNum
-                        ? "bg-[#235C47] text-white"
-                        : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47]/10"
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
+              {Array.from(
+                { length: Math.min(5, pagination.totalPages) },
+                (_, i) => {
+                  let pageNum;
+                  if (pagination.totalPages <= 5) {
+                    pageNum = i + 1;
+                  } else if (currentPage <= 3) {
+                    pageNum = i + 1;
+                  } else if (currentPage >= pagination.totalPages - 2) {
+                    pageNum = pagination.totalPages - 4 + i;
+                  } else {
+                    pageNum = currentPage - 2 + i;
+                  }
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
+                        currentPage === pageNum
+                          ? "bg-[#235C47] text-white"
+                          : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47]/10"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                },
+              )}
             </div>
 
             <button
@@ -296,15 +317,20 @@ const PropertiesManagement = () => {
                   <AlertTriangle className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-[#235C47]">Delete Property</h3>
-                  <p className="text-sm text-[#235C47]/60">This action cannot be undone</p>
+                  <h3 className="text-xl font-serif font-bold text-[#235C47]">
+                    Delete Property
+                  </h3>
+                  <p className="text-sm text-[#235C47]/60">
+                    This action cannot be undone
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="p-6">
               <p className="text-[#235C47]/80">
-                Are you sure you want to delete this property? All associated data will be permanently removed.
+                Are you sure you want to delete this property? All associated
+                data will be permanently removed.
               </p>
             </div>
 
