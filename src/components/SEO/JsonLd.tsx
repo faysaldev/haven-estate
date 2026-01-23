@@ -20,7 +20,7 @@ interface OrganizationJsonLdProps {
 export const OrganizationJsonLd = ({
   name = "Haven Estates",
   url = "https://haven-estate.vercel.app",
-  logo = "https://haven-estate.vercel.app/logo.png",
+  logo = "https://haven-estate.vercel.app/cta.jpg",
   description = "Premier real estate company offering exceptional properties and investment opportunities in Bangladesh. Professional services with transparency and excellence.",
   email = "faysalworkspace@gmail.com",
   phone = "+8801646177169",
@@ -304,7 +304,7 @@ interface LocalBusinessJsonLdProps {
 export const LocalBusinessJsonLd = ({
   name = "Haven Estates",
   url = "https://haven-estate.vercel.app",
-  image = "https://haven-estate.vercel.app/logo.png",
+  image = "https://haven-estate.vercel.app/cta.jpg",
   telephone = "+8801646177169",
   email = "faysalworkspace@gmail.com",
 }: LocalBusinessJsonLdProps) => {
