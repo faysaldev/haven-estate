@@ -63,7 +63,8 @@ interface Booking {
 
 const BookingsPage = () => {
   const { data, isLoading } = useGetMyBookingRequestQuery({});
-  const [updateBooking, { isLoading: isUpdating }] = useUpdateBookingRequestMutation();
+  const [updateBooking, { isLoading: isUpdating }] =
+    useUpdateBookingRequestMutation();
   const router = useRouter();
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -136,8 +137,12 @@ const BookingsPage = () => {
             <CreditCard className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">My Bookings</h1>
-            <p className="text-white/70 mt-1">View and manage your property bookings</p>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold">
+              My Bookings
+            </h1>
+            <p className="text-white/70 mt-1">
+              View and manage your property bookings
+            </p>
           </div>
         </div>
       </div>
@@ -172,7 +177,9 @@ const BookingsPage = () => {
                           </h3>
                           <div className="flex items-center gap-1.5 text-sm text-[#235C47]/60 mt-1">
                             <MapPin className="w-4 h-4" />
-                            <span className="truncate">{booking.property.location}</span>
+                            <span className="truncate">
+                              {booking.property.location}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -198,7 +205,9 @@ const BookingsPage = () => {
                         </span>
                       </div>
 
-                      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}>
+                      <div
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}
+                      >
                         <StatusIcon className="w-4 h-4" />
                         {statusConfig.label}
                       </div>
@@ -222,12 +231,15 @@ const BookingsPage = () => {
             <div className="w-20 h-20 mx-auto rounded-2xl bg-[#235C47]/5 flex items-center justify-center mb-4">
               <CreditCard className="w-10 h-10 text-[#235C47]/30" />
             </div>
-            <h3 className="text-xl font-semibold text-[#235C47] mb-2">No Bookings Yet</h3>
+            <h3 className="text-xl font-semibold text-[#235C47] mb-2">
+              No Bookings Yet
+            </h3>
             <p className="text-[#235C47]/60 mb-6 max-w-md mx-auto">
-              You haven&apos;t made any property bookings yet. Browse our properties and make your first booking.
+              You haven&apos;t made any property bookings yet. Browse our
+              properties and make your first booking.
             </p>
             <button
-              onClick={() => router.push("/properties")}
+              onClick={() => router.push("/listings")}
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 hover:-translate-y-0.5"
             >
               <Building2 className="w-5 h-5" />
@@ -244,7 +256,9 @@ const BookingsPage = () => {
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-serif font-bold">Booking Details</h3>
+                <h3 className="text-xl font-serif font-bold">
+                  Booking Details
+                </h3>
                 <button
                   onClick={() => setShowModal(false)}
                   className="p-2 hover:bg-white/10 rounded-xl transition-colors"
@@ -263,9 +277,15 @@ const BookingsPage = () => {
                     <Building2 className="w-6 h-6 text-[#235C47]" />
                   </div>
                   <div>
-                    <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Property</p>
-                    <p className="font-semibold text-[#235C47]">{selectedBooking.property.title}</p>
-                    <p className="text-sm text-[#235C47]/60">{selectedBooking.property.location}</p>
+                    <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">
+                      Property
+                    </p>
+                    <p className="font-semibold text-[#235C47]">
+                      {selectedBooking.property.title}
+                    </p>
+                    <p className="text-sm text-[#235C47]/60">
+                      {selectedBooking.property.location}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -273,26 +293,43 @@ const BookingsPage = () => {
               {/* Details Grid */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-[#F9F7F6] rounded-xl">
-                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Booking ID</p>
-                  <p className="font-medium text-[#235C47] text-sm truncate">{selectedBooking.id}</p>
-                </div>
-                <div className="p-4 bg-[#F9F7F6] rounded-xl">
-                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Date</p>
-                  <p className="font-medium text-[#235C47]">
-                    {new Date(selectedBooking.date).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">
+                    Booking ID
+                  </p>
+                  <p className="font-medium text-[#235C47] text-sm truncate">
+                    {selectedBooking.id}
                   </p>
                 </div>
                 <div className="p-4 bg-[#F9F7F6] rounded-xl">
-                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Amount</p>
-                  <p className="font-bold text-xl text-[#235C47]">${selectedBooking.amount.toLocaleString()}</p>
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">
+                    Date
+                  </p>
+                  <p className="font-medium text-[#235C47]">
+                    {new Date(selectedBooking.date).toLocaleDateString(
+                      "en-US",
+                      {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      },
+                    )}
+                  </p>
                 </div>
                 <div className="p-4 bg-[#F9F7F6] rounded-xl">
-                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">Status</p>
-                  <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedBooking.status).color}`}>
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">
+                    Amount
+                  </p>
+                  <p className="font-bold text-xl text-[#235C47]">
+                    ${selectedBooking.amount.toLocaleString()}
+                  </p>
+                </div>
+                <div className="p-4 bg-[#F9F7F6] rounded-xl">
+                  <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium mb-1">
+                    Status
+                  </p>
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedBooking.status).color}`}
+                  >
                     {(() => {
                       const config = getStatusConfig(selectedBooking.status);
                       const Icon = config.icon;
@@ -305,19 +342,27 @@ const BookingsPage = () => {
 
               {/* Contact Info */}
               <div className="space-y-3">
-                <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">Contact Information</p>
+                <p className="text-xs text-[#235C47]/50 uppercase tracking-wider font-medium">
+                  Contact Information
+                </p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
                     <User className="w-5 h-5 text-[#235C47]/50" />
-                    <span className="text-[#235C47]">{selectedBooking.name}</span>
+                    <span className="text-[#235C47]">
+                      {selectedBooking.name}
+                    </span>
                   </div>
                   <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
                     <Mail className="w-5 h-5 text-[#235C47]/50" />
-                    <span className="text-[#235C47]">{selectedBooking.email}</span>
+                    <span className="text-[#235C47]">
+                      {selectedBooking.email}
+                    </span>
                   </div>
                   <div className="flex items-center gap-3 p-3 bg-[#F9F7F6] rounded-xl">
                     <Phone className="w-5 h-5 text-[#235C47]/50" />
-                    <span className="text-[#235C47]">{selectedBooking.phone}</span>
+                    <span className="text-[#235C47]">
+                      {selectedBooking.phone}
+                    </span>
                   </div>
                 </div>
               </div>
