@@ -1,79 +1,126 @@
 "use client";
 import { Button } from "@/src/components/ui/button";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
-import { Home, Menu, X } from "lucide-react";
+import { Home, Menu, X, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const user = useSelector(selectCurrentUser);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/listings", label: "Properties" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ];
+
+  const isActiveLink = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#F9F7F6]">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-[#235C47]/10"
+          : "bg-white/80 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-[#235C47] rounded-lg flex items-center justify-center transition-smooth group-hover:scale-110">
-              <Home className="w-6 h-6 text-white" />
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <div className="w-11 h-11 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-[#235C47]/30">
+                <Home className="w-6 h-6 text-white" />
+              </div>
+              <div className="absolute -inset-1 bg-[#235C47]/20 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
-            <span className="text-2xl font-serif font-semibold text-[#235C47]">
-              Haven <span className="text-[#235C47]">Estates</span>
-            </span>
+            <div className="flex flex-col">
+              <span className="text-2xl font-serif font-bold text-[#235C47] tracking-tight">
+                Haven
+              </span>
+              <span className="text-xs font-medium text-[#235C47]/70 -mt-1 tracking-widest uppercase">
+                Estates
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium"
-            >
-              Home
-            </Link>
-            <Link
-              href="/listings"
-              className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium"
-            >
-              Properties
-            </Link>
-            <Link
-              href="/about"
-              className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium"
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium"
-            >
-              Contact
-            </Link>
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
+                  isActiveLink(link.href)
+                    ? "text-[#235C47]"
+                    : "text-[#235C47]/70 hover:text-[#235C47]"
+                }`}
+              >
+                <span className="relative z-10">{link.label}</span>
+                {/* Hover Background */}
+                <span
+                  className={`absolute inset-0 rounded-lg transition-all duration-300 ${
+                    isActiveLink(link.href)
+                      ? "bg-[#235C47]/10"
+                      : "bg-transparent group-hover:bg-[#235C47]/5"
+                  }`}
+                />
+                {/* Active Indicator */}
+                <span
+                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-[#235C47] rounded-full transition-all duration-300 ${
+                    isActiveLink(link.href) ? "w-6" : "w-0 group-hover:w-4"
+                  }`}
+                />
+              </Link>
+            ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop Auth Buttons */}
+          <div className="hidden md:flex items-center gap-3">
             {user ? (
               <Button
-                variant="outline"
                 asChild
-                className="px-8 bg-[#235C47] hover:bg-[#1a4a38] text-white hover:text-white"
+                className="group relative px-6 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:from-[#1a4a38] hover:to-[#235C47] text-white shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 overflow-hidden"
               >
-                <Link href="/buyer">Dashboard</Link>
+                <Link href="/buyer" className="flex items-center gap-2">
+                  <span>Dashboard</span>
+                  <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </Button>
             ) : (
               <>
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   asChild
-                  className="px-6 border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
+                  className="px-5 text-[#235C47] hover:text-[#235C47] hover:bg-[#235C47]/10 transition-all duration-300"
                 >
-                  <Link href="/auth/signin">Login</Link>
+                  <Link href="/auth/signin">Sign In</Link>
                 </Button>
                 <Button
                   asChild
-                  className="px-6 bg-[#235C47] hover:bg-[#1a4a38] text-white"
+                  className="group relative px-6 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:from-[#1a4a38] hover:to-[#235C47] text-white shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 overflow-hidden btn-shine"
                 >
-                  <Link href="/auth/signup">Sign Up</Link>
+                  <Link href="/auth/signup" className="flex items-center gap-2">
+                    <span>Get Started</span>
+                    <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </Button>
               </>
             )}
@@ -81,88 +128,98 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-[#235C47] hover:text-[#1a4a38] transition-smooth"
+            className="md:hidden relative p-2.5 text-[#235C47] hover:bg-[#235C47]/10 rounded-xl transition-all duration-300"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            <div className="relative w-6 h-6">
+              <span
+                className={`absolute left-0 block h-0.5 w-6 bg-[#235C47] transform transition-all duration-300 ${
+                  isMenuOpen ? "top-3 rotate-45" : "top-1"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-3 block h-0.5 bg-[#235C47] transform transition-all duration-300 ${
+                  isMenuOpen ? "w-0 opacity-0" : "w-6 opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 block h-0.5 w-6 bg-[#235C47] transform transition-all duration-300 ${
+                  isMenuOpen ? "top-3 -rotate-45" : "top-5"
+                }`}
+              />
+            </div>
           </button>
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-6 border-t border-[#F9F7F6] animate-fade-in">
-            <div className="flex flex-col gap-4">
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
+            isMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <div className="py-6 space-y-2 border-t border-[#235C47]/10">
+            {navLinks.map((link, index) => (
               <Link
-                href="/"
-                className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium py-2"
+                key={link.href}
+                href={link.href}
+                className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 ${
+                  isActiveLink(link.href)
+                    ? "bg-[#235C47]/10 text-[#235C47]"
+                    : "text-[#235C47]/70 hover:bg-[#235C47]/5 hover:text-[#235C47]"
+                }`}
                 onClick={() => setIsMenuOpen(false)}
+                style={{ animationDelay: `${index * 50}ms` }}
               >
-                Home
+                <span className="font-medium">{link.label}</span>
+                <ChevronRight
+                  className={`w-4 h-4 transition-transform duration-300 ${
+                    isActiveLink(link.href) ? "translate-x-1" : ""
+                  }`}
+                />
               </Link>
-              <Link
-                href="/listings"
-                className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Properties
-              </Link>
-              <Link
-                href="/about"
-                className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
-              </Link>
-              <Link
-                href="/contact"
-                className="text-[#235C47] hover:text-[#1a4a38] transition-smooth font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact
-              </Link>
+            ))}
+
+            <div className="pt-4 mt-4 border-t border-[#235C47]/10 space-y-3">
               {user ? (
                 <Button
                   asChild
-                  className="mt-4 bg-[#235C47] hover:bg-[#1a4a38] text-white"
+                  className="w-full bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white shadow-lg"
                 >
                   <Link href="/buyer" onClick={() => setIsMenuOpen(false)}>
-                    Dashboard
+                    Go to Dashboard
                   </Link>
                 </Button>
               ) : (
-                <div className="flex flex-col gap-3 mt-4">
+                <>
                   <Button
                     variant="outline"
                     asChild
-                    className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
+                    className="w-full border-[#235C47]/30 text-[#235C47] hover:bg-[#235C47]/10"
                   >
                     <Link
                       href="/auth/signin"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Login
+                      Sign In
                     </Link>
                   </Button>
                   <Button
                     asChild
-                    className="bg-[#235C47] hover:bg-[#1a4a38] text-white"
+                    className="w-full bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white shadow-lg"
                   >
                     <Link
                       href="/auth/signup"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Sign Up
+                      Get Started
                     </Link>
                   </Button>
-                </div>
+                </>
               )}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
