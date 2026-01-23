@@ -55,7 +55,6 @@ export const ScheduleViewingDialog = ({
 
       // Show success message
       toast.success("Viewing scheduled successfully!");
-      console.log("Schedule viewing result:", result);
 
       // Reset the form
       form.reset();

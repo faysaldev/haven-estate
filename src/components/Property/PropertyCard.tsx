@@ -1,3 +1,4 @@
+import { memo, useCallback, useMemo } from "react";
 import { Property } from "@/src/utils/properties";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Badge } from "@/src/components/ui/badge";
@@ -12,25 +13,29 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { formatPrice } from "@/src/utils/helpers";
 
 interface PropertyCardProps {
   property: Property;
 }
 
-const PropertyCard = ({ property }: PropertyCardProps) => {
-  const imageUrl = property.images?.length
-    ? property.images[0]
-    : property.image || "/placeholder-property.jpg";
+const PropertyCard = memo(({ property }: PropertyCardProps) => {
+  const imageUrl = useMemo(() =>
+    property.images?.length
+      ? property.images[0]
+      : property.image || "/placeholder-property.jpg",
+    [property.images, property.image]
+  );
 
-  const formatPrice = (price: number) => {
-    if (property.status === "rent") {
-      return `$${price.toLocaleString()}/mo`;
-    }
-    if (price >= 1000000) {
-      return `$${(price / 1000000).toFixed(2)}M`;
-    }
-    return `$${price.toLocaleString()}`;
-  };
+  const formattedPrice = useMemo(() =>
+    formatPrice(property.price, property.status as "sale" | "rent"),
+    [property.price, property.status]
+  );
+
+  const handleFavoriteClick = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, []);
 
   return (
     <Link
@@ -73,10 +78,7 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
           {/* Favorite Button */}
           <button
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white hover:scale-110"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
+            onClick={handleFavoriteClick}
             aria-label="Add to favorites"
           >
             <Heart className="w-5 h-5 text-[#235C47] hover:fill-red-500 hover:text-red-500 transition-colors" />
@@ -94,7 +96,7 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
           <div className="absolute bottom-4 left-4">
             <div className="px-4 py-2 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg">
               <p className="text-xl font-serif font-bold text-[#235C47]">
-                {formatPrice(property.price)}
+                {formattedPrice}
               </p>
             </div>
           </div>
@@ -179,6 +181,8 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
       </Card>
     </Link>
   );
-};
+});
+
+PropertyCard.displayName = "PropertyCard";
 
 export default PropertyCard;

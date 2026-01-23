@@ -197,13 +197,10 @@ export const PropertyForm = ({
         changes.images = imagePreviews; // Images were modified
       }
 
-      console.log("Updated fields:", changes);
     }
 
     try {
-      console.log(isEditing, property);
       if (isEditing && property) {
-        console.log("im calling");
         // For updates, only send changed fields
         const formData = new FormData();
         const changes: Record<string, any> = {};
@@ -270,13 +267,11 @@ export const PropertyForm = ({
           changes.images = imagePreviews;
         }
 
-        console.log("this is me calling everything");
         // Call the updateProperty mutation with only changed fields
         const result = await updateProperty({
           id: property._id,
           data: formData,
         }).unwrap();
-        console.log("Property updated successfully:", result);
         onSave(result); // Call onSave with the updated property
       } else {
         // For creates, send all fields
@@ -302,7 +297,6 @@ export const PropertyForm = ({
 
         // Call the createProperties mutation
         const result = await createProperties(formData).unwrap();
-        console.log("Property created successfully:", result);
         onSave(result); // Call onSave with the created property
       }
     } catch (error) {

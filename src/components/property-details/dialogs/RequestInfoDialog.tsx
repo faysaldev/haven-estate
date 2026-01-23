@@ -54,7 +54,6 @@ export const RequestInfoDialog = ({
 
       // Show success message
       toast.success("Information request sent successfully!");
-      console.log("Request info result:", result);
 
       // Reset the form
       form.reset();

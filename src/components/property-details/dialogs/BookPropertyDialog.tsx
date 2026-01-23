@@ -76,7 +76,6 @@ export const BookPropertyDialog = ({
       } else {
         // Show success message if no redirect URL
         toast.success(result.message || "Property booked successfully!");
-        console.log("Booking result:", result);
 
         // Reset the form
         form.reset();

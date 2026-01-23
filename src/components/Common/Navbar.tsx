@@ -1,11 +1,20 @@
 "use client";
 import { Button } from "@/src/components/ui/button";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
-import { Home, Menu, X, ChevronRight } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
+import { throttle } from "@/src/utils/helpers";
+
+// Move static data outside component to prevent recreation on each render
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/listings", label: "Properties" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,24 +23,26 @@ const Navbar = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
+    const handleScroll = throttle(() => {
       setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    }, 100);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/listings", label: "Properties" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
-
-  const isActiveLink = (href: string) => {
+  const isActiveLink = useCallback((href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
-  };
+  }, [pathname]);
+
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    setIsMenuOpen(prev => !prev);
+  }, []);
 
   return (
     <nav
@@ -63,7 +74,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -129,7 +140,7 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <button
             className="md:hidden relative p-2.5 text-[#235C47] hover:bg-[#235C47]/10 rounded-xl transition-all duration-300"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={toggleMenu}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
             <div className="relative w-6 h-6">
@@ -159,7 +170,7 @@ const Navbar = () => {
           }`}
         >
           <div className="py-6 space-y-2 border-t border-[#235C47]/10">
-            {navLinks.map((link, index) => (
+            {NAV_LINKS.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -168,7 +179,7 @@ const Navbar = () => {
                     ? "bg-[#235C47]/10 text-[#235C47]"
                     : "text-[#235C47]/70 hover:bg-[#235C47]/5 hover:text-[#235C47]"
                 }`}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={closeMenu}
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 <span className="font-medium">{link.label}</span>
@@ -186,7 +197,7 @@ const Navbar = () => {
                   asChild
                   className="w-full bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white shadow-lg"
                 >
-                  <Link href="/buyer" onClick={() => setIsMenuOpen(false)}>
+                  <Link href="/buyer" onClick={closeMenu}>
                     Go to Dashboard
                   </Link>
                 </Button>
@@ -197,10 +208,7 @@ const Navbar = () => {
                     asChild
                     className="w-full border-[#235C47]/30 text-[#235C47] hover:bg-[#235C47]/10"
                   >
-                    <Link
-                      href="/auth/signin"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
+                    <Link href="/auth/signin" onClick={closeMenu}>
                       Sign In
                     </Link>
                   </Button>
@@ -208,10 +216,7 @@ const Navbar = () => {
                     asChild
                     className="w-full bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white shadow-lg"
                   >
-                    <Link
-                      href="/auth/signup"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
+                    <Link href="/auth/signup" onClick={closeMenu}>
                       Get Started
                     </Link>
                   </Button>

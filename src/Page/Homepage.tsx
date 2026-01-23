@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/src/components/Common/Navbar";
 import Footer from "@/src/components/Common/Footer";
@@ -34,11 +34,89 @@ import testimonial4 from "@/assets/testimonial_4.jpg";
 import ctaImage from "@/assets/cta.jpg";
 import Image from "next/image";
 
+// Move static data outside component to prevent recreation on each render
+const TESTIMONIALS = [
+  {
+    image: testimonial1,
+    quote:
+      "Haven Estates made my dream of owning a home come true. Their team was professional, responsive, and made the entire process seamless. I couldn't be happier with my new property!",
+    name: "Sarah Johnson",
+    role: "Homeowner",
+    rating: 5,
+  },
+  {
+    image: testimonial2,
+    quote:
+      "As an investor, I appreciate the transparency and detailed information provided by Haven Estates. Their properties have consistently delivered strong returns.",
+    name: "Michael Chen",
+    role: "Real Estate Investor",
+    rating: 5,
+  },
+  {
+    image: testimonial3,
+    quote:
+      "The customer service at Haven Estates is exceptional. They went above and beyond to ensure I found the perfect property that met all my requirements.",
+    name: "David Williams",
+    role: "Property Owner",
+    rating: 5,
+  },
+  {
+    image: testimonial4,
+    quote:
+      "From the initial consultation to the final paperwork, Haven Estates provided a stress-free experience. I highly recommend their services to anyone looking for quality properties.",
+    name: "Emma Thompson",
+    role: "New Homeowner",
+    rating: 5,
+  },
+] as const;
+
+const STATS = [
+  {
+    number: "500+",
+    label: "Properties Listed",
+    icon: Building2,
+  },
+  { number: "1,200+", label: "Happy Clients", icon: Users },
+  { number: "50+", label: "Expert Agents", icon: Award },
+  {
+    number: "$2.5B+",
+    label: "Property Value",
+    icon: TrendingUp,
+  },
+] as const;
+
+const CATEGORIES = [
+  {
+    icon: Home,
+    label: "House",
+    type: "house",
+    description: "Family homes",
+  },
+  {
+    icon: Building2,
+    label: "Condo",
+    type: "condo",
+    description: "Modern living",
+  },
+  {
+    icon: TreePine,
+    label: "Land",
+    type: "land",
+    description: "Build your dream",
+  },
+  {
+    icon: Crown,
+    label: "Apartment",
+    type: "apartment",
+    description: "Urban lifestyle",
+  },
+] as const;
+
 const Homepage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(
-    searchParams.get("search") || ""
+    searchParams.get("search") || "",
   );
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [currentVideoSrc, setCurrentVideoSrc] = useState("");
@@ -46,113 +124,32 @@ const Homepage = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { data: featuredPropertiesData } = useGetFeaturedPropertiesQuery({});
 
-  const openVideoModal = (videoSrc: string) => {
+  const openVideoModal = useCallback((videoSrc: string) => {
     setCurrentVideoSrc(videoSrc);
     setIsVideoModalOpen(true);
-  };
+  }, []);
 
-  const closeVideoModal = () => {
+  const closeVideoModal = useCallback(() => {
     setIsVideoModalOpen(false);
     setCurrentVideoSrc("");
-  };
+  }, []);
 
-  const testimonials = [
-    {
-      image: testimonial1,
-      quote:
-        "Haven Estates made my dream of owning a home come true. Their team was professional, responsive, and made the entire process seamless. I couldn't be happier with my new property!",
-      name: "Sarah Johnson",
-      role: "Homeowner",
-      rating: 5,
-    },
-    {
-      image: testimonial2,
-      quote:
-        "As an investor, I appreciate the transparency and detailed information provided by Haven Estates. Their properties have consistently delivered strong returns.",
-      name: "Michael Chen",
-      role: "Real Estate Investor",
-      rating: 5,
-    },
-    {
-      image: testimonial3,
-      quote:
-        "The customer service at Haven Estates is exceptional. They went above and beyond to ensure I found the perfect property that met all my requirements.",
-      name: "David Williams",
-      role: "Property Owner",
-      rating: 5,
-    },
-    {
-      image: testimonial4,
-      quote:
-        "From the initial consultation to the final paperwork, Haven Estates provided a stress-free experience. I highly recommend their services to anyone looking for quality properties.",
-      name: "Emma Thompson",
-      role: "New Homeowner",
-      rating: 5,
-    },
-  ];
-
-  const stats = [
-    {
-      number: "500+",
-      label: "Properties Listed",
-      icon: Building2,
-      suffix: "",
-    },
-    { number: "1,200+", label: "Happy Clients", icon: Users, suffix: "" },
-    { number: "50+", label: "Expert Agents", icon: Award, suffix: "" },
-    {
-      number: "$2.5B+",
-      label: "Property Value",
-      icon: TrendingUp,
-      suffix: "",
-    },
-  ];
-
-  const categories = [
-    {
-      icon: Home,
-      label: "House",
-      type: "house",
-      description: "Family homes",
-    },
-    {
-      icon: Building2,
-      label: "Condo",
-      type: "condo",
-      description: "Modern living",
-    },
-    {
-      icon: TreePine,
-      label: "Land",
-      type: "land",
-      description: "Build your dream",
-    },
-    {
-      icon: Crown,
-      label: "Apartment",
-      type: "apartment",
-      description: "Urban lifestyle",
-    },
-  ];
-
-  const nextTestimonial = () => {
+  const nextTestimonial = useCallback(() => {
     setCurrentTestimonialIndex((prevIndex) =>
-      prevIndex === testimonials.length - 1 ? 0 : prevIndex + 1
+      prevIndex === TESTIMONIALS.length - 1 ? 0 : prevIndex + 1,
     );
-  };
+  }, []);
 
-  const prevTestimonial = () => {
+  const prevTestimonial = useCallback(() => {
     setCurrentTestimonialIndex((prevIndex) =>
-      prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
+      prevIndex === 0 ? TESTIMONIALS.length - 1 : prevIndex - 1,
     );
-  };
+  }, []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextTestimonial();
-    }, 5000);
+    const interval = setInterval(nextTestimonial, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [nextTestimonial]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -166,20 +163,47 @@ const Homepage = () => {
     const queryString = params.toString();
     const newUrl = queryString ? `/?${queryString}` : "/";
     router.push(newUrl, { scroll: false });
-  }, [searchQuery]);
+  }, [searchQuery, router, searchParams]);
 
-  const handleSearch = () => {
+  const handleSearch = useCallback(() => {
     if (searchQuery.trim()) {
       router.push(`/listings?search=${encodeURIComponent(searchQuery)}`);
     } else {
       router.push("/listings");
     }
-  };
+  }, [searchQuery, router]);
 
-  const handleCategoryClick = (type: string) => {
-    setActiveCategory(type);
-    router.push(`/listings?type=${type}`);
-  };
+  const handleCategoryClick = useCallback(
+    (type: string) => {
+      setActiveCategory(type);
+      router.push(`/listings?type=${type}`);
+    },
+    [router],
+  );
+
+  const handleSearchInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchQuery(e.target.value);
+    },
+    [],
+  );
+
+  const handleSearchKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Enter") {
+        handleSearch();
+      }
+    },
+    [handleSearch],
+  );
+
+  const handleTestimonialIndicatorClick = useCallback((index: number) => {
+    setCurrentTestimonialIndex(index);
+  }, []);
+
+  const handleModalBackdropClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -241,12 +265,8 @@ const Homepage = () => {
                       placeholder="Search by location, property type, or keyword..."
                       className="pl-12 h-14 border-0 focus-visible:ring-0 text-base text-[#235C47] bg-transparent placeholder:text-[#235C47]/50"
                       value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          handleSearch();
-                        }
-                      }}
+                      onChange={handleSearchInputChange}
+                      onKeyDown={handleSearchKeyDown}
                     />
                   </div>
                   <Button
@@ -263,7 +283,7 @@ const Homepage = () => {
 
             {/* Category Buttons */}
             <div className="flex flex-wrap justify-center gap-4 pt-6 animate-fade-in-up animation-delay-400">
-              {categories.map((category) => (
+              {CATEGORIES.map((category) => (
                 <button
                   key={category.type}
                   onClick={() => handleCategoryClick(category.type)}
@@ -301,7 +321,7 @@ const Homepage = () => {
             </div>
 
             {/* Scroll Indicator */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <div className="absolute -bottom-[60px] left-1/2 -translate-x-1/2 animate-bounce">
               <div className="w-8 h-12 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
                 <div className="w-1.5 h-3 bg-white rounded-full animate-pulse" />
               </div>
@@ -336,7 +356,7 @@ const Homepage = () => {
                 >
                   <PropertyCard property={property} />
                 </div>
-              )
+              ),
             )}
           </div>
 
@@ -442,7 +462,7 @@ const Homepage = () => {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
+            {STATS.map((stat, index) => (
               <div
                 key={index}
                 className="text-center group animate-fade-in-up"
@@ -489,8 +509,8 @@ const Homepage = () => {
                 <Image
                   width={500}
                   height={400}
-                  src={testimonials[currentTestimonialIndex].image}
-                  alt={`Customer ${testimonials[currentTestimonialIndex].name}`}
+                  src={TESTIMONIALS[currentTestimonialIndex].image}
+                  alt={`Customer ${TESTIMONIALS[currentTestimonialIndex].name}`}
                   className="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#235C47]/80 via-transparent to-transparent" />
@@ -511,20 +531,20 @@ const Homepage = () => {
               <div className="bg-[#F9F7F6] p-8 md:p-10 rounded-2xl shadow-lg relative">
                 {/* Rating */}
                 <div className="flex gap-1 mb-6">
-                  {[...Array(testimonials[currentTestimonialIndex].rating)].map(
+                  {[...Array(TESTIMONIALS[currentTestimonialIndex].rating)].map(
                     (_, i) => (
                       <Star
                         key={i}
                         className="w-5 h-5 fill-yellow-400 text-yellow-400"
                       />
-                    )
+                    ),
                   )}
                 </div>
 
                 {/* Quote */}
                 <p className="text-lg md:text-xl text-[#235C47]/80 italic leading-relaxed mb-8">
                   {`"`}
-                  {testimonials[currentTestimonialIndex].quote}
+                  {TESTIMONIALS[currentTestimonialIndex].quote}
                   {`"`}
                 </p>
 
@@ -532,10 +552,10 @@ const Homepage = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-serif font-bold text-xl text-[#235C47]">
-                      {testimonials[currentTestimonialIndex].name}
+                      {TESTIMONIALS[currentTestimonialIndex].name}
                     </p>
                     <p className="text-[#235C47]/60">
-                      {testimonials[currentTestimonialIndex].role}
+                      {TESTIMONIALS[currentTestimonialIndex].role}
                     </p>
                   </div>
 
@@ -560,10 +580,10 @@ const Homepage = () => {
 
                 {/* Indicators */}
                 <div className="flex justify-center gap-2 mt-6">
-                  {testimonials.map((_, index) => (
+                  {TESTIMONIALS.map((_, index) => (
                     <button
                       key={index}
-                      onClick={() => setCurrentTestimonialIndex(index)}
+                      onClick={() => handleTestimonialIndicatorClick(index)}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         index === currentTestimonialIndex
                           ? "w-8 bg-[#235C47]"
@@ -653,7 +673,7 @@ const Homepage = () => {
         >
           <div
             className="relative w-full max-w-5xl bg-[#235C47] rounded-2xl overflow-hidden shadow-2xl animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
+            onClick={handleModalBackdropClick}
           >
             <button
               onClick={closeVideoModal}
