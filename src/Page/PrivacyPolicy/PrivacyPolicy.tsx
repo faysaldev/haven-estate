@@ -225,15 +225,15 @@ const PrivacyPolicy = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                         <div className="flex items-center gap-3 p-3 sm:p-4 bg-white/10 rounded-xl">
                           <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 flex-shrink-0" />
-                          <span className="text-xs sm:text-sm truncate">privacy@havenestates.com</span>
+                          <span className="text-xs sm:text-sm truncate">faysalworkspace@gmail.com</span>
                         </div>
                         <div className="flex items-center gap-3 p-3 sm:p-4 bg-white/10 rounded-xl">
                           <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 flex-shrink-0" />
-                          <span className="text-xs sm:text-sm">+1 (555) 123-4567</span>
+                          <span className="text-xs sm:text-sm">+880 1646-177169</span>
                         </div>
                         <div className="flex items-center gap-3 p-3 sm:p-4 bg-white/10 rounded-xl">
                           <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 flex-shrink-0" />
-                          <span className="text-xs sm:text-sm">123 Estate Avenue</span>
+                          <span className="text-xs sm:text-sm">Dhaka, Bangladesh</span>
                         </div>
                       </div>
                     </div>

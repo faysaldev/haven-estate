@@ -154,7 +154,7 @@ const SignUpPage = () => {
           type="tel"
           value={formData.phoneNumber}
           onChange={handleInputChange}
-          placeholder="+1 (555) 123-4567"
+          placeholder="+880 1XXX-XXXXXX"
           label="Phone Number"
           error={errors.phoneNumber}
           required

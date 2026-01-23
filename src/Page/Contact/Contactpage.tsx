@@ -51,23 +51,23 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Visit Us",
-      content: "123 Real Estate Ave, Downtown City, ST 12345",
+      content: "Dhaka, Bangladesh",
       action: "Get Directions",
       href: "#",
     },
     {
       icon: Phone,
       title: "Call Us",
-      content: "+1 (555) 123-4567",
+      content: "+880 1646-177169",
       action: "Call Now",
-      href: "tel:+15551234567",
+      href: "tel:+8801646177169",
     },
     {
       icon: Mail,
       title: "Email Us",
-      content: "info@havenestates.com",
+      content: "faysalworkspace@gmail.com",
       action: "Send Email",
-      href: "mailto:info@havenestates.com",
+      href: "mailto:faysalworkspace@gmail.com",
     },
     {
       icon: Clock,

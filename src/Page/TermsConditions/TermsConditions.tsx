@@ -204,15 +204,15 @@ const TermsConditions = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="flex items-center gap-3 p-4 bg-white/10 rounded-xl">
                           <Mail className="w-5 h-5 text-white/70" />
-                          <span className="text-sm">legal@havenestates.com</span>
+                          <span className="text-sm">faysalworkspace@gmail.com</span>
                         </div>
                         <div className="flex items-center gap-3 p-4 bg-white/10 rounded-xl">
                           <Phone className="w-5 h-5 text-white/70" />
-                          <span className="text-sm">+1 (555) 123-4567</span>
+                          <span className="text-sm">+880 1646-177169</span>
                         </div>
                         <div className="flex items-center gap-3 p-4 bg-white/10 rounded-xl">
                           <MapPin className="w-5 h-5 text-white/70" />
-                          <span className="text-sm">123 Real Estate Ave</span>
+                          <span className="text-sm">Dhaka, Bangladesh</span>
                         </div>
                       </div>
                     </div>

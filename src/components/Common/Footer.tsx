@@ -5,8 +5,6 @@ import {
   Phone,
   MapPin,
   Facebook,
-  Twitter,
-  Instagram,
   Linkedin,
   ArrowRight,
   Send,
@@ -36,10 +34,8 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { href: "#", icon: Facebook, label: "Facebook" },
-    { href: "#", icon: Twitter, label: "Twitter" },
-    { href: "#", icon: Instagram, label: "Instagram" },
-    { href: "#", icon: Linkedin, label: "LinkedIn" },
+    { href: "https://www.facebook.com/faysaldev", icon: Facebook, label: "Facebook" },
+    { href: "https://linkedin.com/in/faysaldev", icon: Linkedin, label: "LinkedIn" },
   ];
 
   return (
@@ -187,7 +183,7 @@ const Footer = () => {
               </li>
               <li className="group">
                 <a
-                  href="tel:+15551234567"
+                  href="tel:+8801646177169"
                   className="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300"
                 >
                   <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-[#235C47] transition-all duration-300">
@@ -195,13 +191,13 @@ const Footer = () => {
                   </div>
                   <div>
                     <p className="text-sm text-white/50 mb-1">Phone</p>
-                    <p className="text-white/90">+1 (555) 123-4567</p>
+                    <p className="text-white/90">+880 1646-177169</p>
                   </div>
                 </a>
               </li>
               <li className="group">
                 <a
-                  href="mailto:info@havenestates.com"
+                  href="mailto:faysalworkspace@gmail.com"
                   className="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300"
                 >
                   <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-[#235C47] transition-all duration-300">
@@ -209,7 +205,7 @@ const Footer = () => {
                   </div>
                   <div>
                     <p className="text-sm text-white/50 mb-1">Email</p>
-                    <p className="text-white/90">info@havenestates.com</p>
+                    <p className="text-white/90">faysalworkspace@gmail.com</p>
                   </div>
                 </a>
               </li>
@@ -229,7 +225,9 @@ const Footer = () => {
             <p className="text-white/60 text-sm">
               Crafted with passion by{" "}
               <a
-                href="#"
+                href="https://linkedin.com/in/faysaldev"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:underline transition-colors"
               >
                 Faysal Mridha
