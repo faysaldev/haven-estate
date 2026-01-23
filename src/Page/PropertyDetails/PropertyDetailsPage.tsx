@@ -7,9 +7,6 @@ import Footer from "@/src/components/Common/Footer";
 import { Button } from "@/src/components/ui/button";
 import {
   ArrowLeft,
-  Share2,
-  Heart,
-  Printer,
   Loader2,
   AlertTriangle,
 } from "lucide-react";
@@ -93,7 +90,7 @@ const PropertyDetail = () => {
       <main className="flex-1 pt-24 pb-20 bg-[#F9F7F6]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Navigation */}
-          <div className="flex items-center justify-between mb-8 animate-fade-in-down">
+          <div className="mb-6 sm:mb-8 animate-fade-in-down">
             <Button
               variant="outline"
               asChild
@@ -101,65 +98,39 @@ const PropertyDetail = () => {
             >
               <Link href="/listings" className="flex items-center gap-2">
                 <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                Back to Listings
+                <span className="hidden sm:inline">Back to Listings</span>
+                <span className="sm:hidden">Back</span>
               </Link>
             </Button>
-
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="icon"
-                className="w-10 h-10 rounded-xl border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300"
-                aria-label="Share property"
-              >
-                <Share2 className="w-4 h-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="w-10 h-10 rounded-xl border-[#235C47]/20 text-[#235C47] hover:bg-red-500 hover:text-white hover:border-red-500 transition-all duration-300"
-                aria-label="Add to favorites"
-              >
-                <Heart className="w-4 h-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="w-10 h-10 rounded-xl border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300"
-                aria-label="Print property details"
-              >
-                <Printer className="w-4 h-4" />
-              </Button>
-            </div>
           </div>
 
           {/* Image Gallery */}
-          <div className="mb-12 animate-fade-in-up">
+          <div className="mb-8 sm:mb-12 animate-fade-in-up">
             <PropertyImageGallery property={processedProperty} />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-100">
+            <div className="lg:col-span-2 space-y-4 sm:space-y-6 lg:space-y-8">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-100">
                 <PropertyHeader property={processedProperty} />
               </div>
 
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-200">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-200">
                 <PropertyStats property={processedProperty} />
               </div>
 
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-300">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-300">
                 <PropertyDescription property={processedProperty} />
               </div>
 
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-400">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-lg border border-[#235C47]/10 animate-fade-in-up animation-delay-400">
                 <PropertyFeatures property={processedProperty} />
               </div>
             </div>
 
             {/* Sidebar */}
-            <div className="space-y-6 animate-fade-in-right animation-delay-200">
+            <div className="space-y-4 sm:space-y-6 animate-fade-in-right animation-delay-200">
               <PropertyAgentCard property={processedProperty} />
             </div>
           </div>

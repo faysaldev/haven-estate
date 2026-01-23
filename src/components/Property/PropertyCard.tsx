@@ -146,10 +146,10 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
             </div>
 
             {/* Views indicator */}
-            {property.numberOfViews !== undefined && property.numberOfViews > 0 && (
+            {property.impressions !== undefined && property.impressions > 0 && (
               <div className="flex items-center gap-1 text-[#235C47]/50 text-xs">
                 <Eye className="w-3.5 h-3.5" />
-                <span>{property.numberOfViews}</span>
+                <span>{property.impressions}</span>
               </div>
             )}
           </div>
