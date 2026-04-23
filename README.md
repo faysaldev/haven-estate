@@ -2,6 +2,19 @@
 
 Haven Estates is a comprehensive real estate platform that connects property buyers, sellers, and agents in a seamless digital experience. Our platform offers advanced property search, booking capabilities, viewing scheduling, and information request features to make real estate transactions effortless.
 
+### Admin Credentials
+
+```json
+{
+  "admin_credentials": {
+    "email": "faysalworkspace@gmail.com",
+    "password": "1qazxsw2"
+  }
+}
+```
+
+<img src="./public/haven-estate.gif" alt="Haven Estates Demo" width="100%" />
+
 ## Features
 
 ### 🏠 Property Discovery
