@@ -1,5 +1,7 @@
 # Haven Estates - Premium Real Estate Platform
 
+**Live Demo**: [https://haven-estate.vercel.app](https://haven-estate.vercel.app)
+
 Haven Estates is a comprehensive real estate platform that connects property buyers, sellers, and agents in a seamless digital experience. Our platform offers advanced property search, booking capabilities, viewing scheduling, and information request features to make real estate transactions effortless.
 
 ### Admin Credentials
