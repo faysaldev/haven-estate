@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   useGetMyBookingRequestQuery,
-  useUpdateBookingRequestMutation,
+  useCompleteBookingMutation,
 } from "@/src/redux/features/Buyer/buyers";
 import {
   CreditCard,
@@ -64,7 +64,7 @@ interface Booking {
 const BookingsPage = () => {
   const { data, isLoading } = useGetMyBookingRequestQuery({});
   const [updateBooking, { isLoading: isUpdating }] =
-    useUpdateBookingRequestMutation();
+    useCompleteBookingMutation();
   const router = useRouter();
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -115,7 +115,6 @@ const BookingsPage = () => {
       try {
         await updateBooking({
           id: selectedBooking._id,
-          status: "completed",
         }).unwrap();
         setShowModal(false);
         window.location.reload();

@@ -51,11 +51,11 @@ const buyersApi = baseApi.injectEndpoints({
       }),
       transformResponse: (res) => res.data,
     }),
-    updateBookingRequest: builder.mutation({
-      query: (id) => ({
-        url: `/bookings/${id}`,
+    completeBooking: builder.mutation({
+      query: ({ id }) => ({
+        url: `/bookings/${id}/status`,
         method: "PATCH",
-        body: { status: "Completed" },
+        body: { status: "completed" },
       }),
     }),
 
@@ -64,6 +64,7 @@ const buyersApi = baseApi.injectEndpoints({
         url: `/users/self/in`,
         method: "GET",
       }),
+      providesTags: ["user"],
       transformResponse: (res) => res.data,
     }),
 
@@ -73,6 +74,7 @@ const buyersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: profileBody,
       }),
+      invalidatesTags: ["user"],
     }),
     getBuyerRecentActivities: builder.query({
       query: () => ({
@@ -109,7 +111,7 @@ export const {
   useGetMyRequestViewingQuery,
   useGetMyScheduleViewingQuery,
   useCancelScheduleViewingMutation,
-  useUpdateBookingRequestMutation,
+  useCompleteBookingMutation,
   useGetProfilesQuery,
   useUpdateProfileMutation,
   useGetBuyerRecentActivitiesQuery,

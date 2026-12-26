@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+import { toast } from "sonner";
 import { useState } from "react";
 import { BookingList } from "@/src/components/booking-management/BookingList";
 import {
@@ -21,7 +22,7 @@ const BookingsManagement = () => {
     data: bookingViewing,
     isLoading,
     isError,
-  } = useGetAllBookingRequestQuery({ currentPage: page, itemsPerPage: 10 });
+  } = useGetAllBookingRequestQuery({ page, limit: 10 });
   const [updateBookingView] = useUpdateBookingRequestMutation();
 
   const mapStatus = (
@@ -68,12 +69,12 @@ const BookingsManagement = () => {
   ) => {
     try {
       await updateBookingView({ id, status }).unwrap();
-    } catch (error) {
-      console.error("Failed to update booking status:", error);
+    } catch {
+      toast.error("Could not update this booking. Check its payment status and try again.");
     }
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = () => {
     if (confirm("Are you sure you want to delete this booking?")) {
       console.log("Delete functionality would go here");
     }

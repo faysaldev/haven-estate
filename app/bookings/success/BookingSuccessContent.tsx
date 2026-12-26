@@ -10,15 +10,15 @@ export default function BookingSuccessContent() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
   const [countdown, setCountdown] = useState(5);
-  const bookingId = useState(
-    () => `#BK-${Math.floor(Math.random() * 1000000)}`
-  )[0];
-
-  const { data: checkPay } = useCheckPaymentStatusQuery({ sessionId });
-  console.log(checkPay);
+  const valid = !!sessionId && /^cs_[a-zA-Z0-9_]+$/.test(sessionId);
+  const { currentData, isFetching, refetch } = useCheckPaymentStatusQuery(
+    { sessionId }, { skip: !valid, refetchOnMountOrArgChange: true }
+  );
+  const payment = currentData?.data;
+  const confirmed = valid && payment?.paid === true && !!payment.bookingId;
 
   useEffect(() => {
-    // Countdown timer
+    if (!confirmed) return;
     const countdownTimer = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {
@@ -38,7 +38,26 @@ export default function BookingSuccessContent() {
       clearInterval(countdownTimer);
       clearTimeout(redirectTimer);
     };
-  }, [router]);
+  }, [router, confirmed]);
+
+  if (!confirmed) {
+    return (
+      <main className="min-h-screen grid place-items-center p-6 text-center text-[#235C47]">
+        <div className="max-w-md space-y-5">
+          <h1 role="status" className="text-3xl font-bold">
+            {isFetching ? "Checking your payment…" : "Payment not verified"}
+          </h1>
+          {!isFetching && (
+            <>
+              <p>Check your bookings before paying again. If you were charged, contact us with your receipt.</p>
+              {valid && <button onClick={() => refetch()} className="rounded-xl bg-[#235C47] text-white px-5 py-3">Check again</button>}
+              <Link className="block underline" href="/buyer/bookings">View bookings</Link>
+            </>
+          )}
+        </div>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-4">
@@ -75,8 +94,7 @@ export default function BookingSuccessContent() {
 
         {/* Message */}
         <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto">
-          Thank you for your booking. Your reservation has been confirmed and a
-          confirmation email has been sent to your inbox.
+          Thank you for your booking. We received your advance payment.
         </p>
 
         {/* Booking Details Card */}
@@ -87,17 +105,17 @@ export default function BookingSuccessContent() {
           <div className="space-y-3">
             <div className="flex justify-between">
               <span className="text-gray-600">Booking ID:</span>
-              <span className="font-medium">{bookingId}</span>
+              <span className="font-medium">{payment.bookingId}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-600">Date:</span>
               <span className="font-medium">
-                {new Date().toLocaleDateString()}
+                {new Date(payment.paidAt).toLocaleDateString()}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-600">Status:</span>
-              <span className="font-medium text-green-600">Confirmed</span>
+              <span className="font-medium text-green-600">{payment.status === "completed" ? "Completed" : "Confirmed"}</span>
             </div>
           </div>
         </div>
@@ -111,7 +129,7 @@ export default function BookingSuccessContent() {
             Go Home
           </Link>
           <Link
-            href="/bookings"
+            href="/buyer/bookings"
             className="px-8 py-3 bg-[#F9F7F6] text-[#235C47] font-medium rounded-lg hover:bg-opacity-80 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-opacity-50"
           >
             View Bookings

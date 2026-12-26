@@ -136,7 +136,7 @@ const Listings = () => {
     priceRange[0] > 0 ||
     priceRange[1] < 5000000;
 
-  const FilterSidebar = () => (
+  const filterSidebar = (
     <div className="space-y-6">
       {/* Search */}
       <div className="space-y-3">
@@ -295,7 +295,7 @@ const Listings = () => {
                     Filters
                   </h2>
                 </div>
-                <FilterSidebar />
+                {filterSidebar}
               </div>
             </aside>
 
@@ -318,7 +318,7 @@ const Listings = () => {
                       <X className="w-5 h-5" />
                     </button>
                   </div>
-                  <FilterSidebar />
+                  {filterSidebar}
                   <Button
                     onClick={() => setShowMobileFilters(false)}
                     className="w-full mt-6 h-12 bg-[#235C47] hover:bg-[#1a4a38] text-white rounded-xl"

@@ -4,17 +4,6 @@
 
 Haven Estates is a comprehensive real estate platform that connects property buyers, sellers, and agents in a seamless digital experience. Our platform offers advanced property search, booking capabilities, viewing scheduling, and information request features to make real estate transactions effortless.
 
-### Admin Credentials
-
-```json
-{
-  "admin_credentials": {
-    "email": "faysalworkspace@gmail.com",
-    "password": "1qazxsw2"
-  }
-}
-```
-
 <img src="./public/haven-estate.gif" alt="Haven Estates Demo" width="100%" />
 
 ## Features
@@ -76,7 +65,7 @@ Haven Estates is a comprehensive real estate platform that connects property buy
 
 ### Prerequisites
 
-Make sure you have Node.js (v18 or later) and pnpm installed on your system.
+Make sure you have Node.js (v22 or later) and pnpm installed on your system.
 
 ### Installation
 
@@ -97,13 +86,19 @@ pnpm install
    Create a `.env.local` file in the root directory with the following variables:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=<your-api-base-url>
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=<your-stripe-publishable-key>
-STRIPE_SECRET_KEY=<your-stripe-secret-key>
-JWT_SECRET=<your-jwt-secret>
-MONGODB_URI=<your-mongodb-uri>
-NEXTAUTH_URL=<your-app-url>
+API_BASE_URL=http://localhost:9900
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+Set `API_BASE_URL` to the trusted Express origin without `/api/v1`. Existing
+`NEXT_PUBLIC_BASE_URL` installations remain supported. Keep database, mail,
+Stripe and JWT secrets exclusively on the API server.
+
+Deploy the frontend and backend together over HTTPS. The Next.js route handler
+sends the HttpOnly session cookie to the API as a bearer token. Browser requests
+use the same-origin `/api/v1` prefix and the `X-Haven-Request: 1` header.
+The production cookie uses the Secure flag. Users must sign in again after
+upgrading from the previous local storage scheme.
 
 4. Run the development server:
 
@@ -183,3 +178,7 @@ For support, please contact our development team or open an issue in the reposit
 ---
 
 Built with ❤️ by the Faysal Mridha
+
+## Session regression test
+
+Run `pnpm build` and then `pnpm test`. The test starts the local production frontend and a temporary API stub to verify cookie flags, credential filtering, logout and cross-origin request rejection.

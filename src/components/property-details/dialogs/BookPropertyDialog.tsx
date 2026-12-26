@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -25,7 +24,7 @@ export const BookPropertyDialog = ({
   property,
   trigger,
 }: BookPropertyDialogProps) => {
-  const [createBooking] = useCreateBookingRequestMutation();
+  const [createBooking, { isLoading }] = useCreateBookingRequestMutation();
   const showLoginToast = useAppSelector((state) => state.auth.showLoginToast);
 
   const formatPrice = (price: number) => {
@@ -49,9 +48,9 @@ export const BookPropertyDialog = ({
 
     // Validate that amount doesn't exceed property price
     const amountValue = parseFloat(amount);
-    if (amountValue > property.price) {
+    if (!Number.isFinite(amountValue) || amountValue < 1 || amountValue > property.price) {
       toast.error(
-        `Amount cannot exceed property price of $${property.price.toLocaleString()}`
+        `Enter an advance between $1 and $${property.price.toLocaleString()}`
       );
       return;
     }
@@ -69,17 +68,12 @@ export const BookPropertyDialog = ({
       // Call the createBooking mutation
       const result = await createBooking(bookingData).unwrap();
 
-      // Check if result contains a URL for redirect
-      if (result.data && result.data.url) {
-        // Redirect to the payment URL
-        window.location.href = result.data.url;
-      } else {
-        // Show success message if no redirect URL
-        toast.success(result.message || "Property booked successfully!");
-
-        // Reset the form
-        form.reset();
+      const checkout = new URL(result.data.url);
+      if (checkout.origin !== "https://checkout.stripe.com") {
+        toast.error("Could not open Stripe Checkout.");
+        return;
       }
+      window.location.assign(checkout.href);
     } catch (error: any) {
       toast.error(
         error?.data?.error || "Failed to book property. Please try again."
@@ -175,6 +169,7 @@ export const BookPropertyDialog = ({
 
           <Button
             type="submit"
+            disabled={isLoading}
             className="w-full bg-[#235C47] hover:bg-[#235C47]/90 text-white mt-4"
           >
             Book Property

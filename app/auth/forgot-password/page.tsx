@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useForgetPasswordMutation, useResitPasswordMutation } from "@/src/redux/features/auth/authApi";
+import { toast } from "sonner";
 import FormInput from "@/src/components/Auth/FormInput";
 import { Mail, ArrowRight, ArrowLeft, KeyRound, Loader2, CheckCircle } from "lucide-react";
 
@@ -15,7 +17,10 @@ const ForgotPasswordPage = () => {
     email: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isLoading, setIsLoading] = useState(false);
+  const [sendCode, { isLoading }] = useForgetPasswordMutation();
+  const [resetPassword, { isLoading: saving }] = useResitPasswordMutation();
+  const [code, setCode] = useState("");
+  const [newPassword, setPassword] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,11 +56,23 @@ const ForgotPasswordPage = () => {
     e.preventDefault();
 
     if (validateForm()) {
-      setIsLoading(true);
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setIsLoading(false);
-      setIsSuccess(true);
+      try {
+        await sendCode(formData).unwrap();
+        setIsSuccess(true);
+      } catch {
+        toast.error("Could not request a code. Try again later.");
+      }
+    }
+  };
+
+  const handleReset = async (event: React.FormEvent) => {
+    event.preventDefault();
+    try {
+      await resetPassword({ ...formData, code, newPassword }).unwrap();
+      toast.success("Password updated. Sign in with your new password.");
+      router.replace("/auth/signin");
+    } catch {
+      toast.error("Could not reset your password. Check the code and use a different password.");
     }
   };
 
@@ -67,20 +84,35 @@ const ForgotPasswordPage = () => {
           <CheckCircle className="w-10 h-10 text-green-500" />
         </div>
         <h2 className="text-2xl font-sans font-bold text-[#235C47] mb-2">Check Your Email</h2>
-        <p className="text-[#235C47]/60 mb-6">
-          We&apos;ve sent a password reset link to
+        <p className="text-[#235C47] mb-6">
+          If your account is verified, a code will arrive at
           <span className="block font-semibold text-[#235C47] mt-1">{formData.email}</span>
         </p>
-        <p className="text-sm text-[#235C47]/50 mb-8">
-          Didn&apos;t receive the email? Check your spam folder or try again.
-        </p>
-
+        <form onSubmit={handleReset} className="space-y-4 text-left mb-4">
+          <label className="block text-[#235C47]">
+            Six-digit code (valid for 5 minutes)
+            <input className="mt-2 block w-full rounded-xl border p-3" value={code}
+              onChange={event => setCode(event.target.value)} autoComplete="one-time-code"
+              required inputMode="numeric" maxLength={6} pattern="[0-9]{6}" />
+          </label>
+          <label className="block text-[#235C47]">
+            New password
+            <input type="password" autoComplete="new-password" required minLength={8}
+              pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" aria-describedby="password-rule"
+              className="mt-2 block w-full rounded-xl border p-3" value={newPassword}
+              onChange={event => setPassword(event.target.value)} />
+          </label>
+          <p id="password-rule" className="text-sm">Use at least 8 characters, including a letter and a number.</p>
+          <button type="submit" disabled={saving} className="w-full rounded-xl p-3 bg-[#235C47] text-white font-semibold">
+            {saving ? "Updating…" : "Reset password"}
+          </button>
+        </form>
         <div className="space-y-3">
           <button
-            onClick={() => setIsSuccess(false)}
+            onClick={() => { setIsSuccess(false); setCode(""); setPassword(""); }}
             className="w-full py-3 px-6 rounded-xl font-semibold text-[#235C47] border-2 border-[#235C47]/20 hover:bg-[#235C47]/5 transition-all duration-300"
           >
-            Try Different Email
+            Request a new code
           </button>
           <button
             onClick={() => router.push("/auth/signin")}
@@ -102,7 +134,7 @@ const ForgotPasswordPage = () => {
         </div>
         <h2 className="text-3xl font-sans font-bold text-[#235C47]">Reset Password</h2>
         <p className="mt-2 text-[#235C47]/60">
-          Enter your email and we&apos;ll send you a reset link
+          Enter your email and we&apos;ll send you a reset code
         </p>
       </div>
 
@@ -138,11 +170,11 @@ const ForgotPasswordPage = () => {
           {isLoading ? (
             <>
               <Loader2 className="w-5 h-5 animate-spin" />
-              Sending Link...
+              Sending Code...
             </>
           ) : (
             <>
-              Send Reset Link
+              Send Reset Code
               <ArrowRight className="w-5 h-5" />
             </>
           )}

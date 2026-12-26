@@ -81,7 +81,7 @@ export const OrganizationJsonLd = ({
     <Script
       id="organization-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );
@@ -123,7 +123,7 @@ export const WebsiteJsonLd = ({
     <Script
       id="website-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );
@@ -136,6 +136,7 @@ interface PropertyJsonLdProps {
   image: string | string[];
   price: number;
   priceCurrency?: string;
+  priceValidUntil?: string;
   status: "sale" | "rent";
   propertyType: string;
   address: {
@@ -161,6 +162,7 @@ export const PropertyJsonLd = ({
   image,
   price,
   priceCurrency = "USD",
+  priceValidUntil,
   status,
   propertyType,
   address,
@@ -184,7 +186,7 @@ export const PropertyJsonLd = ({
       price,
       priceCurrency,
       availability: "https://schema.org/InStock",
-      priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      priceValidUntil,
       businessFunction: status === "rent" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
     },
     mainEntity: {
@@ -215,7 +217,7 @@ export const PropertyJsonLd = ({
     <Script
       id="property-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );
@@ -256,7 +258,7 @@ export const BreadcrumbJsonLd = ({ items }: BreadcrumbJsonLdProps) => {
     <Script
       id="breadcrumb-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );
@@ -287,7 +289,7 @@ export const FAQJsonLd = ({ questions }: FAQJsonLdProps) => {
     <Script
       id="faq-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );
@@ -343,7 +345,7 @@ export const LocalBusinessJsonLd = ({
     <Script
       id="localbusiness-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       strategy="afterInteractive"
     />
   );

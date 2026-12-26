@@ -1,19 +1,22 @@
 "use client";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { RootState } from "@/src/redux/store/store";
+import { logout } from "../features/auth/authSlice";
+
+const request = fetchBaseQuery({
+  baseUrl: "/api/v1/",
+  headers: { "x-haven-request": "1" },
+});
 
 export const baseApi = createApi({
   reducerPath: "baseApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/`,
-    prepareHeaders: (headers, { getState }) => {
-      const token = (getState() as RootState).auth.token?.replace(/['"]+/g, "");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery: async (args, api, options) => {
+    const result = await request(args, api, options);
+    if (result.error?.status === 401 && api.endpoint !== "login") {
+      api.dispatch(logout());
+      api.dispatch(baseApi.util.resetApiState());
+    }
+    return result;
+  },
   tagTypes: [
     "user",
     "agents",

@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useResendVerificationMutation,
   useVerifyEmailMutation,
@@ -15,14 +15,7 @@ const OTPVerificationPage = () => {
   const [verifiedEmail, { isLoading: isVerifying }] = useVerifyEmailMutation();
   const [resendVerifyEmail, { isLoading: isResending }] =
     useResendVerificationMutation();
-  const [email, setEmail] = useState<string | null>(null);
-
-  // Get email from query params after component mounts
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const emailParam = urlParams.get("email");
-    setEmail(emailParam);
-  }, []);
+  const email = useSearchParams().get("email");
 
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
   const [timeLeft, setTimeLeft] = useState<number>(300); // 5 minutes in seconds
@@ -182,6 +175,7 @@ const OTPVerificationPage = () => {
                   inputRefs.current[index] = el;
                 }}
                 type="text"
+                aria-label={`Digit ${index + 1} of 6`}
                 inputMode="numeric"
                 maxLength={1}
                 value={digit}
@@ -296,4 +290,6 @@ const OTPVerificationPage = () => {
   );
 };
 
-export default OTPVerificationPage;
+export default function VerificationPage() {
+  return <React.Suspense fallback={null}><OTPVerificationPage /></React.Suspense>;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   useGetProfilesQuery,
@@ -32,27 +32,17 @@ const GeneralSettingsPage = () => {
   const { data: profileData, isLoading } = useGetProfilesQuery({});
   const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
   const router = useRouter();
-  const [formData, setFormData] = useState<UserSettings>({
-    name: "",
-    email: "",
-    phone: "",
+  const [draft, setFormData] = useState<UserSettings | null>(null);
+  const formData = draft ?? {
+    name: profileData?.name ?? "",
+    email: profileData?.email ?? "",
+    phone: profileData?.phoneNumber ?? "",
     notifications: true,
     newsletter: false,
-  });
-
-  useEffect(() => {
-    if (profileData) {
-      setFormData({
-        name: profileData.name || "",
-        email: profileData.email || "",
-        phone: profileData.phoneNumber || "",
-        notifications: true,
-        newsletter: false,
-      });
-    }
-  }, [profileData]);
+  };
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [verificationCode, setVerificationCode] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,6 +51,7 @@ const GeneralSettingsPage = () => {
       ...formData,
       [name]: type === "checkbox" ? checked : value,
     });
+    if (name === "email") setVerificationCode(null);
     setSaved(false);
 
     if (errors[name]) {
@@ -84,8 +75,8 @@ const GeneralSettingsPage = () => {
       newErrors.email = "Email is invalid";
     }
 
-    if (!formData.phone) {
-      newErrors.phone = "Phone number is required";
+    if (formData.phone.trim().length < 10) {
+      newErrors.phone = "Use at least 10 characters for your phone number";
     }
 
     setErrors(newErrors);
@@ -97,12 +88,19 @@ const GeneralSettingsPage = () => {
 
     if (validateForm()) {
       try {
-        await updateProfile({
+        const result = await updateProfile({
+          ...(verificationCode ? { code: verificationCode } : {}),
           name: formData.name,
           email: formData.email,
           phoneNumber: formData.phone,
         }).unwrap();
 
+        if (result.data.verificationRequired) {
+          setVerificationCode("");
+          toast.info("Enter the code we sent to your new email to save changes.");
+          return;
+        }
+        setVerificationCode(null);
         toast.success("Settings updated successfully!");
         setSaved(true);
       } catch (error) {
@@ -260,6 +258,18 @@ const GeneralSettingsPage = () => {
                 )}
               </div>
 
+              {verificationCode !== null && (
+                <label className="block text-[#235C47]">
+                  Code sent to {formData.email} (valid for 5 minutes)
+                  <input required autoFocus autoComplete="one-time-code" inputMode="numeric"
+                    maxLength={6} pattern="[0-9]{6}" value={verificationCode}
+                    onChange={e => setVerificationCode(e.target.value)}
+                    className="mt-2 block w-full rounded-xl border p-3" />
+                  <button type="button" className="mt-2 underline" onClick={() => setVerificationCode(null)}>
+                    Clear code and save again to request a new one
+                  </button>
+                </label>
+              )}
               {/* Notifications Toggle */}
               <div className="p-4 bg-[#F9F7F6] rounded-xl">
                 <div className="flex items-center justify-between">

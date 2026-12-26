@@ -84,7 +84,6 @@ function AuthPage() {
 
     if (validateForm()) {
       // In a real application, you would handle the authentication here
-      console.log("Form submitted:", { ...formData, confirmPassword });
 
       // For signup, show OTP verification after successful form submission
       if (isSignUp && !showForgotPassword && !showOTPVerification) {
@@ -107,7 +106,6 @@ function AuthPage() {
 
     if (validateForm()) {
       // In a real application, you would handle the password reset here
-      console.log("Password reset requested for:", formData.email);
       alert("Password reset link sent to your email!");
       setShowForgotPassword(false);
       setFormData({
@@ -117,9 +115,8 @@ function AuthPage() {
     }
   };
 
-  const handleOTPVerify = (otp: string) => {
+  const handleOTPVerify = () => {
     // In a real application, you would verify the OTP with your backend
-    console.log("Verifying OTP:", otp);
     alert("Account verified successfully!");
 
     // After successful verification, reset the form and go back to sign in
@@ -136,7 +133,6 @@ function AuthPage() {
 
   const handleResendOTP = () => {
     // In a real application, you would resend the OTP to the user
-    console.log("Resending OTP to:", formData.email);
     alert("OTP has been resent to your email!");
   };
 

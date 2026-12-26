@@ -2,6 +2,9 @@ import { baseApi } from "@/src/redux/baseApi/baseApi";
 
 const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    logout: builder.mutation<unknown, void>({
+      query: () => ({ url: "/auth/logout", method: "POST" }),
+    }),
     login: builder.mutation({
       query: (userInfo) => ({
         url: "/auth/login",
@@ -50,7 +53,7 @@ const authApi = baseApi.injectEndpoints({
     }),
     resendVerification: builder.mutation({
       query: ({ email }) => ({
-        url: `/auth/resend-verification/`,
+        url: "/auth/resend-verification",
         method: "POST",
         body: { email },
       }),
@@ -67,6 +70,7 @@ const authApi = baseApi.injectEndpoints({
 
 export const {
   useLoginMutation,
+  useLogoutMutation,
   useRegisterMutation,
   useForgetPasswordMutation,
   useResitPasswordMutation,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import PropertyDetail from "@/src/Page/PropertyDetails/PropertyDetailsPage";
 import { PropertyJsonLd, BreadcrumbJsonLd } from "@/src/components/SEO/JsonLd";
 
@@ -27,6 +28,7 @@ interface Props {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
 
 export default function PropertyDetailClient({ propertyId, initialProperty }: Props) {
+  const [priceValidUntil] = useState(() => new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0]);
   const breadcrumbItems = [
     { name: "Home", url: siteUrl },
     { name: "Properties", url: `${siteUrl}/listings` },
@@ -46,6 +48,7 @@ export default function PropertyDetailClient({ propertyId, initialProperty }: Pr
           url={`${siteUrl}/listings/${propertyId}`}
           image={initialProperty.images || initialProperty.image || ""}
           price={initialProperty.price}
+          priceValidUntil={priceValidUntil}
           status={initialProperty.status}
           propertyType={initialProperty.type}
           address={{

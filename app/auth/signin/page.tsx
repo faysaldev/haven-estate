@@ -6,9 +6,6 @@ import { useRouter } from "next/navigation";
 import FormInput from "@/src/components/Auth/FormInput";
 import { useLoginMutation } from "@/src/redux/features/auth/authApi";
 import { toast } from "sonner";
-import { useDispatch } from "react-redux";
-import { setUser } from "@/src/redux/features/auth/authSlice";
-import { User } from "@/src/redux/features/auth/authSlice";
 import { Mail, Lock, ArrowRight, AlertCircle, Loader2 } from "lucide-react";
 
 interface FormData {
@@ -19,7 +16,6 @@ interface FormData {
 const SignInPage = () => {
   const router = useRouter();
   const [loginUser, { isLoading }] = useLoginMutation();
-  const dispatch = useDispatch();
   const [formData, setFormData] = useState<FormData>({
     email: "",
     password: "",
@@ -74,31 +70,8 @@ const SignInPage = () => {
           password: formData.password,
           fcmToken: "fms demo...",
         }).unwrap();
-        const { user, accessToken } = result.data;
-        const { _id, name, email, role, image, phoneNumber, isEmailVerified } =
-          user;
-
-        const finalUserData: User = {
-          _id,
-          name,
-          email,
-          role,
-          image: image || null,
-          phoneNumber,
-          isEmailVerified,
-        };
-
-        dispatch(
-          setUser({
-            user: finalUserData,
-            token: accessToken,
-          })
-        );
-        if (role != "user") {
-          router.push("/admin");
-        } else {
-          router.push("/buyer");
-        }
+        // A full navigation clears the previous account's client and route caches.
+        window.location.replace(result.data.user.role === "admin" ? "/admin" : "/buyer");
       } catch (error: any) {
         if (
           error.data?.error ==

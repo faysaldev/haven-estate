@@ -18,7 +18,7 @@ const buyersApi = baseApi.injectEndpoints({
       providesTags: ["scheduleView"],
       transformResponse: (res) => res.data,
     }),
-    cancelScheduleViewing: builder.mutation({
+    adminCancelScheduleViewing: builder.mutation({
       query: (id) => ({
         url: `/schedule-views/${id}/status`,
         method: "PATCH",
@@ -52,7 +52,7 @@ const buyersApi = baseApi.injectEndpoints({
     }),
     getAllBookingRequest: builder.query({
       query: (params) => ({
-        url: "/bookings/my-bookings",
+        url: "/bookings",
         method: "GET",
         params, // Pass pagination parameters
       }),
@@ -73,7 +73,7 @@ const buyersApi = baseApi.injectEndpoints({
 export const {
   useUpdateScheduleViewingMutation,
   useGetAllScheduleViewingQuery,
-  useCancelScheduleViewingMutation,
+  useAdminCancelScheduleViewingMutation,
   useUpdateRequestViewingMutation,
   useGetAllRequestViewingQuery,
   useGetAllBookingRequestQuery,

@@ -20,8 +20,8 @@ import {
   User,
   Shield,
 } from "lucide-react";
-import { logout, selectCurrentUser } from "../redux/features/auth/authSlice";
-import { useDispatch } from "react-redux";
+import { selectCurrentUser } from "../redux/features/auth/authSlice";
+import { useLogoutMutation } from "../redux/features/auth/authApi";
 import { useAppSelector } from "../redux/hooks";
 
 interface AdminLayoutProps {
@@ -30,7 +30,7 @@ interface AdminLayoutProps {
 
 const AdminLayout = ({ children }: AdminLayoutProps) => {
   const pathname = usePathname();
-  const dispatch = useDispatch();
+  const [logout] = useLogoutMutation();
   const user = useAppSelector(selectCurrentUser);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -166,7 +166,10 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
         {/* Logout Button */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-[#235C47]/10 bg-white">
           <button
-            onClick={() => dispatch(logout())}
+            onClick={async () => {
+              await logout();
+              window.location.replace("/auth/signin");
+            }}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl text-[#235C47] hover:bg-red-50 hover:text-red-600 transition-all duration-200 group"
           >
             <LogOut className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />

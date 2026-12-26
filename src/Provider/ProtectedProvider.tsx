@@ -1,44 +1,16 @@
 "use client";
 
-import React, { ReactElement, ReactNode } from "react";
-import { useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
-import {
-  selectCurrentUser,
-  selectToken,
-} from "../redux/features/auth/authSlice";
+import { useEffect, type ReactNode } from "react";
+import { useAppSelector } from "../redux/hooks";
+import type { User } from "../redux/features/auth/authSlice";
 
-interface ProtectedProviderProps {
-  children: ReactElement | ReactNode;
-  allowedRoles: ("user" | "admin")[];
+export default function ProtectedProvider({ children, allowedRoles }: {
+  children: ReactNode; allowedRoles: User["role"][];
+}) {
+  const { user, ready } = useAppSelector(state => state.auth);
+  const allowed = !!user && allowedRoles.includes(user.role);
+  useEffect(() => {
+    if (ready && !allowed) window.location.replace("/auth/signin");
+  }, [allowed, ready]);
+  return allowed ? children : null;
 }
-
-const ProtectedProvider: React.FC<ProtectedProviderProps> = ({
-  children,
-  allowedRoles,
-}) => {
-  const user = useSelector(selectCurrentUser);
-  const token = useSelector(selectToken);
-  const router = useRouter();
-  const isAuthenticated = !!token && !!user;
-  let hasRequiredRole = false;
-  if (user?.role) {
-    if (Array.isArray(user.role)) {
-      hasRequiredRole = user.role.some((userRole: "user" | "admin") =>
-        allowedRoles.includes(userRole)
-      );
-    } else {
-      hasRequiredRole = allowedRoles.includes(user.role);
-    }
-  }
-  if (!isAuthenticated || !hasRequiredRole) {
-    if (typeof window !== "undefined") {
-      router.replace("/auth/signin");
-    }
-    return null;
-  }
-
-  return <>{children}</>;
-};
-
-export default ProtectedProvider;

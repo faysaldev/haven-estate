@@ -7,10 +7,6 @@ import { useRouter } from "next/navigation";
 export default function BookingCancelPage() {
   const router = useRouter();
   const [countdown, setCountdown] = useState(5);
-  const bookingId = useState(
-    () => `#BK-${Math.floor(Math.random() * 1000000)}`
-  )[0];
-
   useEffect(() => {
     // Countdown timer
     const countdownTimer = setInterval(() => {
@@ -64,37 +60,11 @@ export default function BookingCancelPage() {
 
         {/* Title */}
         <h1 className="text-4xl md:text-5xl font-bold text-[#235C47] mb-4">
-          Booking Cancelled
+          Checkout cancelled
         </h1>
-
-        {/* Message */}
         <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto">
-          Your booking has been cancelled successfully. A confirmation email has
-          been sent to your inbox.
+          Check your booking status before trying again.
         </p>
-
-        {/* Booking Details Card */}
-        <div className="bg-[#F9F7F6] rounded-xl p-6 mb-8 text-left max-w-md mx-auto">
-          <h2 className="text-xl font-semibold text-[#235C47] mb-4">
-            Cancellation Details
-          </h2>
-          <div className="space-y-3">
-            <div className="flex justify-between">
-              <span className="text-gray-600">Booking ID:</span>
-              <span className="font-medium">{bookingId}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Date:</span>
-              <span className="font-medium">
-                {new Date().toLocaleDateString()}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Status:</span>
-              <span className="font-medium text-red-600">Cancelled</span>
-            </div>
-          </div>
-        </div>
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -105,7 +75,7 @@ export default function BookingCancelPage() {
             Go Home
           </Link>
           <Link
-            href="/bookings"
+            href="/buyer/bookings"
             className="px-8 py-3 bg-[#F9F7F6] text-[#235C47] font-medium rounded-lg hover:bg-opacity-80 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-opacity-50"
           >
             View Bookings
