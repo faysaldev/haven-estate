@@ -90,7 +90,7 @@ const BookingsManagement = () => {
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Bookings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
               <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>
@@ -117,7 +117,7 @@ const BookingsManagement = () => {
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Bookings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
               <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>
@@ -146,7 +146,7 @@ const BookingsManagement = () => {
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Bookings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
               <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>

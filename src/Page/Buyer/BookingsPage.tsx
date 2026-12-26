@@ -137,7 +137,7 @@ const BookingsPage = () => {
             <CreditCard className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">
+            <h1 className="text-3xl md:text-4xl font-sans font-bold">
               My Bookings
             </h1>
             <p className="text-white/70 mt-1">
@@ -256,7 +256,7 @@ const BookingsPage = () => {
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-serif font-bold">
+                <h3 className="text-xl font-sans font-bold">
                   Booking Details
                 </h3>
                 <button

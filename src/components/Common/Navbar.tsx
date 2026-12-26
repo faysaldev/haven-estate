@@ -63,7 +63,7 @@ const Navbar = () => {
               <div className="absolute -inset-1 bg-[#235C47]/20 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
             <div className="flex flex-col">
-              <span className="text-2xl font-serif font-bold text-[#235C47] tracking-tight">
+              <span className="text-2xl font-sans font-bold text-[#235C47] tracking-tight">
                 Haven
               </span>
               <span className="text-xs font-medium text-[#235C47]/70 -mt-1 tracking-widest uppercase">

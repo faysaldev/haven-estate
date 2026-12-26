@@ -44,7 +44,7 @@ export const ViewingCard = ({
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-serif font-bold text-[#235C47] mb-1">
+            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-1">
               {viewing.propertyTitle}
             </h3>
             <Badge className={getStatusColor(viewing.status)} variant="outline">

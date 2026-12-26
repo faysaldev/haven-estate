@@ -33,13 +33,13 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
             <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
               <Home className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-serif font-bold text-white">Haven Estate</span>
+            <span className="text-2xl font-sans font-bold text-white">Haven Estate</span>
           </Link>
 
           {/* Main content */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-4xl xl:text-5xl font-serif font-bold text-white leading-tight">
+              <h1 className="text-4xl xl:text-5xl font-sans font-bold text-white leading-tight">
                 Find Your Perfect
                 <span className="block text-white/80">Dream Home</span>
               </h1>
@@ -111,7 +111,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
             <div className="w-10 h-10 rounded-xl bg-[#235C47] flex items-center justify-center">
               <Home className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-serif font-bold text-[#235C47]">Haven Estate</span>
+            <span className="text-xl font-sans font-bold text-[#235C47]">Haven Estate</span>
           </Link>
           <Link
             href="/"

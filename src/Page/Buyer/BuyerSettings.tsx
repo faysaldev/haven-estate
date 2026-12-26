@@ -122,7 +122,7 @@ const GeneralSettingsPage = () => {
               <Settings className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Account Settings</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Account Settings</h1>
               <p className="text-white/70 mt-1">Manage your account preferences</p>
             </div>
           </div>
@@ -150,7 +150,7 @@ const GeneralSettingsPage = () => {
             <Settings className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">Account Settings</h1>
+            <h1 className="text-3xl md:text-4xl font-sans font-bold">Account Settings</h1>
             <p className="text-white/70 mt-1">Manage your account preferences</p>
           </div>
         </div>
@@ -167,7 +167,7 @@ const GeneralSettingsPage = () => {
                   <User className="w-5 h-5 text-[#235C47]" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-serif font-bold text-[#235C47]">Profile Information</h2>
+                  <h2 className="text-xl font-sans font-bold text-[#235C47]">Profile Information</h2>
                   <p className="text-sm text-[#235C47]/60">Update your personal details</p>
                 </div>
               </div>

@@ -66,7 +66,7 @@ const ForgotPasswordPage = () => {
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 mb-6 animate-[scaleIn_0.3s_ease-out]">
           <CheckCircle className="w-10 h-10 text-green-500" />
         </div>
-        <h2 className="text-2xl font-serif font-bold text-[#235C47] mb-2">Check Your Email</h2>
+        <h2 className="text-2xl font-sans font-bold text-[#235C47] mb-2">Check Your Email</h2>
         <p className="text-[#235C47]/60 mb-6">
           We&apos;ve sent a password reset link to
           <span className="block font-semibold text-[#235C47] mt-1">{formData.email}</span>
@@ -100,7 +100,7 @@ const ForgotPasswordPage = () => {
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
           <KeyRound className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-serif font-bold text-[#235C47]">Reset Password</h2>
+        <h2 className="text-3xl font-sans font-bold text-[#235C47]">Reset Password</h2>
         <p className="mt-2 text-[#235C47]/60">
           Enter your email and we&apos;ll send you a reset link
         </p>

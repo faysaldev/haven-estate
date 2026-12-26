@@ -98,7 +98,7 @@ const RequestInfoPage = () => {
             <MessageSquare className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">Information Requests</h1>
+            <h1 className="text-3xl md:text-4xl font-sans font-bold">Information Requests</h1>
             <p className="text-white/70 mt-1">Track your property information requests</p>
           </div>
         </div>
@@ -194,7 +194,7 @@ const RequestInfoPage = () => {
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-serif font-bold">Request Details</h3>
+                <h3 className="text-xl font-sans font-bold">Request Details</h3>
                 <button
                   onClick={() => setShowModal(false)}
                   className="p-2 hover:bg-white/10 rounded-xl transition-colors"

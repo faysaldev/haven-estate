@@ -17,7 +17,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-serif font-bold text-[#235C47] mb-1">
+            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-1">
               {request.propertyTitle}
             </h3>
             <Badge

@@ -56,7 +56,7 @@ const DashboardHome = () => {
 
         <div className="relative z-10">
           <p className="text-white/70 text-sm font-medium mb-1">{getGreeting()}</p>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold mb-2">
+          <h1 className="text-3xl md:text-4xl font-sans font-bold mb-2">
             Welcome back, {user?.name?.split(" ")[0] || "User"}!
           </h1>
           <p className="text-white/70 max-w-xl">
@@ -67,7 +67,7 @@ const DashboardHome = () => {
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-xl font-serif font-bold text-[#235C47] mb-4">Quick Actions</h2>
+        <h2 className="text-xl font-sans font-bold text-[#235C47] mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {quickActions.map((action, index) => {
             const Icon = action.icon;
@@ -107,7 +107,7 @@ const DashboardHome = () => {
             <div className="p-2 bg-[#235C47]/5 rounded-xl">
               <Activity className="w-5 h-5 text-[#235C47]" />
             </div>
-            <h2 className="text-xl font-serif font-bold text-[#235C47]">Recent Activity</h2>
+            <h2 className="text-xl font-sans font-bold text-[#235C47]">Recent Activity</h2>
           </div>
           <span className="text-xs text-[#235C47]/50 bg-[#235C47]/5 px-3 py-1 rounded-full">
             Last 30 days

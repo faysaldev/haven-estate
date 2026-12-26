@@ -30,7 +30,7 @@ export const PropertyCard = ({
           <div className="flex-1 space-y-3">
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-xl font-serif font-bold text-[#235C47]">
+                <h3 className="text-xl font-sans font-bold text-[#235C47]">
                   {property.title}
                 </h3>
                 <p className="text-[#235C47]/70">{property.location}</p>

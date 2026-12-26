@@ -95,7 +95,7 @@ const Dashboard = () => {
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Welcome Section */}
         <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-          <h1 className="text-3xl md:text-4xl font-serif font-bold">Dashboard</h1>
+          <h1 className="text-3xl md:text-4xl font-sans font-bold">Dashboard</h1>
           <p className="text-white/70 mt-2">Haven Estates Admin Panel</p>
         </div>
 
@@ -167,7 +167,7 @@ const Dashboard = () => {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <p className="text-white/70 text-sm font-medium mb-1">{getGreeting()}</p>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold mb-2">
+            <h1 className="text-3xl md:text-4xl font-sans font-bold mb-2">
               Welcome back, {user?.name?.split(" ")[0] || "Admin"}!
             </h1>
             <p className="text-white/70 max-w-xl">
@@ -236,7 +236,7 @@ const Dashboard = () => {
               <div className="p-2 bg-[#235C47]/10 rounded-xl">
                 <Activity className="w-5 h-5 text-[#235C47]" />
               </div>
-              <CardTitle className="text-xl font-serif text-[#235C47]">
+              <CardTitle className="text-xl font-sans text-[#235C47]">
                 Recent Activity
               </CardTitle>
             </div>
@@ -291,7 +291,7 @@ const Dashboard = () => {
               <div className="p-2 bg-[#235C47]/10 rounded-xl">
                 <Eye className="w-5 h-5 text-[#235C47]" />
               </div>
-              <CardTitle className="text-xl font-serif text-[#235C47]">
+              <CardTitle className="text-xl font-sans text-[#235C47]">
                 Top Properties by Views
               </CardTitle>
             </div>

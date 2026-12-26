@@ -24,7 +24,7 @@ export const BookingCard = ({
       <div className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-serif font-bold text-[#235C47] mb-2">
+            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-2">
               {booking.propertyTitle}
             </h3>
             <BookingStatusBadge status={booking.status} />

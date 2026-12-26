@@ -50,8 +50,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-space-grotesk);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -594,19 +594,19 @@ body {
 /* ===== RESPONSIVE TYPOGRAPHY ===== */
 
 .heading-xl {
-  @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif font-bold;
+  @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-sans font-bold;
 }
 
 .heading-lg {
-  @apply text-3xl sm:text-4xl lg:text-5xl font-serif font-bold;
+  @apply text-3xl sm:text-4xl lg:text-5xl font-sans font-bold;
 }
 
 .heading-md {
-  @apply text-2xl sm:text-3xl lg:text-4xl font-serif font-bold;
+  @apply text-2xl sm:text-3xl lg:text-4xl font-sans font-bold;
 }
 
 .heading-sm {
-  @apply text-xl sm:text-2xl font-serif font-semibold;
+  @apply text-xl sm:text-2xl font-sans font-semibold;
 }
 
 /* ===== SECTION SPACING ===== */

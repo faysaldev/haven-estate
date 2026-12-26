@@ -46,7 +46,7 @@ export const PropertyHeader = ({ property }: PropertyHeaderProps) => {
 
       {/* Title */}
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#235C47] leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold text-[#235C47] leading-tight">
           {property.title}
         </h1>
 
@@ -67,7 +67,7 @@ export const PropertyHeader = ({ property }: PropertyHeaderProps) => {
             {property.status === "sale" ? "Asking Price" : "Monthly Rent"}
           </p>
           <div className="flex items-baseline gap-2">
-            <p className="text-4xl sm:text-5xl font-serif font-bold bg-gradient-to-r from-[#235C47] to-[#1a4a38] bg-clip-text text-transparent">
+            <p className="text-4xl sm:text-5xl font-sans font-bold bg-gradient-to-r from-[#235C47] to-[#1a4a38] bg-clip-text text-transparent">
               {formatPrice(property.price)}
             </p>
             {property.status === "rent" && (

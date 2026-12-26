@@ -70,7 +70,7 @@ const ViewingsManagement = () => {
               <Calendar className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Viewings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
               <p className="text-white/70 mt-1">Manage property viewing appointments</p>
             </div>
           </div>
@@ -96,7 +96,7 @@ const ViewingsManagement = () => {
               <Calendar className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Viewings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
               <p className="text-white/70 mt-1">Manage property viewing appointments</p>
             </div>
           </div>
@@ -124,7 +124,7 @@ const ViewingsManagement = () => {
               <Calendar className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">Viewings Management</h1>
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
               <p className="text-white/70 mt-1">Manage property viewing appointments</p>
             </div>
           </div>

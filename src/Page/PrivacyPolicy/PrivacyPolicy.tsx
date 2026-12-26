@@ -136,7 +136,7 @@ const PrivacyPolicy = () => {
               <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-sm mb-4 sm:mb-6 border border-white/20">
                 <Shield className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold mb-4 sm:mb-6 animate-[fadeInUp_0.6s_ease-out]">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold mb-4 sm:mb-6 animate-[fadeInUp_0.6s_ease-out]">
                 Privacy Policy
               </h1>
               <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto animate-[fadeInUp_0.6s_ease-out_0.1s]">
@@ -178,7 +178,7 @@ const PrivacyPolicy = () => {
                             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#235C47] text-white flex items-center justify-center text-xs sm:text-sm font-bold">
                               {section.number}
                             </span>
-                            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#235C47]">
+                            <h2 className="text-xl sm:text-2xl font-sans font-bold text-[#235C47]">
                               {section.title}
                             </h2>
                           </div>
@@ -215,7 +215,7 @@ const PrivacyPolicy = () => {
                         <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs sm:text-sm font-bold">
                           11
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-serif font-bold">
+                        <h2 className="text-xl sm:text-2xl font-sans font-bold">
                           Contact Us
                         </h2>
                       </div>

@@ -114,7 +114,7 @@ const Contact = () => {
               <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-6 border border-white/20 animate-fade-in-down">
                 Contact Us
               </span>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold mb-6 animate-fade-in-up">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-sans font-bold mb-6 animate-fade-in-up">
                 Get in Touch
               </h1>
               <p className="text-xl text-white/80 max-w-2xl mx-auto animate-fade-in-up animation-delay-200">
@@ -138,7 +138,7 @@ const Contact = () => {
                   <div className="w-14 h-14 rounded-xl bg-[#235C47]/10 flex items-center justify-center mb-4 group-hover:bg-[#235C47] transition-colors duration-300">
                     <item.icon className="w-6 h-6 text-[#235C47] group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="text-lg font-serif font-bold text-[#235C47] mb-2">
+                  <h3 className="text-lg font-sans font-bold text-[#235C47] mb-2">
                     {item.title}
                   </h3>
                   <p className="text-[#235C47]/70 mb-4">{item.content}</p>
@@ -167,7 +167,7 @@ const Contact = () => {
                       <MessageSquare className="w-6 h-6 text-[#235C47]" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-serif font-bold text-[#235C47]">
+                      <h2 className="text-2xl font-sans font-bold text-[#235C47]">
                         Send us a Message
                       </h2>
                       <p className="text-sm text-[#235C47]/60">
@@ -285,7 +285,7 @@ const Contact = () => {
                   <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
                     FAQ
                   </span>
-                  <h2 className="text-3xl font-serif font-bold text-[#235C47] mb-4">
+                  <h2 className="text-3xl font-sans font-bold text-[#235C47] mb-4">
                     Frequently Asked Questions
                   </h2>
                   <p className="text-[#235C47]/70">
@@ -310,7 +310,7 @@ const Contact = () => {
 
                 {/* Additional CTA */}
                 <div className="bg-gradient-to-br from-[#235C47] to-[#1a4a38] p-8 rounded-2xl text-white">
-                  <h3 className="text-xl font-serif font-bold mb-2">
+                  <h3 className="text-xl font-sans font-bold mb-2">
                     Can{`'`}t find what you{`'`}re looking for?
                   </h3>
                   <p className="text-white/80 mb-4">

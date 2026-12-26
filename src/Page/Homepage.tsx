@@ -240,7 +240,7 @@ const Homepage = () => {
             </div>
 
             {/* Heading */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-serif font-bold text-white leading-tight animate-fade-in-up">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-sans font-bold text-white leading-tight animate-fade-in-up">
               Find Your
               <span className="block mt-2 bg-gradient-to-r from-white via-[#F9F7F6] to-white/80 bg-clip-text text-transparent">
                 Dream Property
@@ -337,7 +337,7 @@ const Homepage = () => {
             <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4 animate-fade-in">
               Featured Listings
             </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold mb-6 text-[#235C47] animate-fade-in-up">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-bold mb-6 text-[#235C47] animate-fade-in-up">
               Discover Premium Properties
             </h2>
             <p className="text-xl text-[#235C47]/70 max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
@@ -384,7 +384,7 @@ const Homepage = () => {
               <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium">
                 About Us
               </span>
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#235C47] leading-tight">
+              <h2 className="text-4xl sm:text-5xl font-sans font-bold text-[#235C47] leading-tight">
                 Redefining Your Standard of Living
               </h2>
               <div className="space-y-4">
@@ -471,7 +471,7 @@ const Homepage = () => {
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm mb-4 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300">
                   <stat.icon className="w-8 h-8" />
                 </div>
-                <p className="text-4xl sm:text-5xl font-serif font-bold mb-2 bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+                <p className="text-4xl sm:text-5xl font-sans font-bold mb-2 bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
                   {stat.number}
                 </p>
                 <p className="text-white/70 font-medium">{stat.label}</p>
@@ -488,7 +488,7 @@ const Homepage = () => {
             <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
               Testimonials
             </span>
-            <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#235C47]">
+            <h2 className="text-4xl sm:text-5xl font-sans font-bold mb-4 text-[#235C47]">
               What Our Clients Say
             </h2>
             <p className="text-xl text-[#235C47]/70">
@@ -551,7 +551,7 @@ const Homepage = () => {
                 {/* Author */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-serif font-bold text-xl text-[#235C47]">
+                    <p className="font-sans font-bold text-xl text-[#235C47]">
                       {TESTIMONIALS[currentTestimonialIndex].name}
                     </p>
                     <p className="text-[#235C47]/60">
@@ -611,7 +611,7 @@ const Homepage = () => {
               <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
                 Virtual Tour
               </span>
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-6 text-[#235C47]">
+              <h2 className="text-4xl sm:text-5xl font-sans font-bold mb-6 text-[#235C47]">
                 Experience Our Premium Properties
               </h2>
               <p className="text-xl text-[#235C47]/70 max-w-3xl mx-auto">

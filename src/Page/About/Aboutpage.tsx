@@ -132,7 +132,7 @@ const About = () => {
               <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-6 border border-white/20 animate-fade-in-down">
                 About Haven Estates
               </span>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold mb-6 animate-fade-in-up">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-sans font-bold mb-6 animate-fade-in-up">
                 Building Dreams,
                 <span className="block mt-2 bg-gradient-to-r from-white via-[#F9F7F6] to-white/80 bg-clip-text text-transparent">
                   Creating Homes
@@ -156,7 +156,7 @@ const About = () => {
                   <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium">
                     Our Mission
                   </span>
-                  <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#235C47]">
+                  <h2 className="text-4xl sm:text-5xl font-sans font-bold text-[#235C47]">
                     Making Real Estate Simple & Accessible
                   </h2>
                   <p className="text-lg text-[#235C47]/80 leading-relaxed">
@@ -200,7 +200,7 @@ const About = () => {
                       <div className="w-14 h-14 rounded-xl bg-[#235C47]/10 group-hover:bg-white/10 flex items-center justify-center mb-4 transition-colors">
                         <stat.icon className="w-7 h-7 text-[#235C47] group-hover:text-white transition-colors" />
                       </div>
-                      <p className="text-3xl font-serif font-bold text-[#235C47] group-hover:text-white mb-1 transition-colors">
+                      <p className="text-3xl font-sans font-bold text-[#235C47] group-hover:text-white mb-1 transition-colors">
                         {stat.title}
                       </p>
                       <p className="text-sm font-semibold text-[#235C47]/70 group-hover:text-white/90 transition-colors">
@@ -224,7 +224,7 @@ const About = () => {
               <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
                 Our Journey
               </span>
-              <h2 className="text-4xl font-serif font-bold text-[#235C47]">
+              <h2 className="text-4xl font-sans font-bold text-[#235C47]">
                 Milestones That Define Us
               </h2>
             </div>
@@ -252,7 +252,7 @@ const About = () => {
                           <p className="text-sm font-semibold text-[#235C47]/60 mb-1">
                             {milestone.year}
                           </p>
-                          <h3 className="text-xl font-serif font-bold text-[#235C47] mb-2">
+                          <h3 className="text-xl font-sans font-bold text-[#235C47] mb-2">
                             {milestone.title}
                           </h3>
                           <p className="text-[#235C47]/70">
@@ -281,7 +281,7 @@ const About = () => {
               <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
                 Core Values
               </span>
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#235C47] mb-4">
+              <h2 className="text-4xl sm:text-5xl font-sans font-bold text-[#235C47] mb-4">
                 What We Stand For
               </h2>
               <p className="text-xl text-[#235C47]/70 max-w-2xl mx-auto">
@@ -303,7 +303,7 @@ const About = () => {
                     <div className="w-16 h-16 rounded-2xl bg-[#235C47]/10 group-hover:bg-white/10 flex items-center justify-center mb-6 transition-colors">
                       <value.icon className="w-8 h-8 text-[#235C47] group-hover:text-white transition-colors" />
                     </div>
-                    <h3 className="text-2xl font-serif font-bold text-[#235C47] group-hover:text-white mb-4 transition-colors">
+                    <h3 className="text-2xl font-sans font-bold text-[#235C47] group-hover:text-white mb-4 transition-colors">
                       {value.title}
                     </h3>
                     <p className="text-[#235C47]/70 group-hover:text-white/80 leading-relaxed transition-colors">
@@ -323,7 +323,7 @@ const About = () => {
               <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
                 Our Team
               </span>
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#235C47] mb-4">
+              <h2 className="text-4xl sm:text-5xl font-sans font-bold text-[#235C47] mb-4">
                 Meet the Experts
               </h2>
               <p className="text-xl text-[#235C47]/70 max-w-2xl mx-auto">
@@ -371,7 +371,7 @@ const About = () => {
 
                   {/* Content */}
                   <div className="p-6">
-                    <h3 className="text-xl font-serif font-bold text-[#235C47] mb-1">
+                    <h3 className="text-xl font-sans font-bold text-[#235C47] mb-1">
                       {member.name}
                     </h3>
                     <p className="text-[#235C47]/60 font-medium mb-2">
@@ -393,7 +393,7 @@ const About = () => {
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-6">
+              <h2 className="text-4xl sm:text-5xl font-sans font-bold mb-6">
                 Ready to Find Your Dream Property?
               </h2>
               <p className="text-xl text-white/80 mb-8">

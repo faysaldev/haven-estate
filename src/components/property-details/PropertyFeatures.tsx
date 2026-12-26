@@ -20,7 +20,7 @@ export const PropertyFeatures = ({ property }: PropertyFeaturesProps) => {
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-serif font-bold text-[#235C47]">
+            <h2 className="text-2xl font-sans font-bold text-[#235C47]">
               Features & Amenities
             </h2>
             <p className="text-sm text-[#235C47]/60">

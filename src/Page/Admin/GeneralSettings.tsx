@@ -123,7 +123,7 @@ const GeneralSettings = () => {
   const agentDialogContent = (
     <DialogContent className="sm:max-w-[425px] rounded-2xl border border-[#235C47]/10">
       <DialogHeader className="border-b border-[#235C47]/10 pb-4">
-        <DialogTitle className="text-xl font-serif text-[#235C47]">Add New Agent</DialogTitle>
+        <DialogTitle className="text-xl font-sans text-[#235C47]">Add New Agent</DialogTitle>
       </DialogHeader>
       <AgentForm
         agentName={agentName}
@@ -150,7 +150,7 @@ const GeneralSettings = () => {
             <Settings className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">General Settings</h1>
+            <h1 className="text-3xl md:text-4xl font-sans font-bold">General Settings</h1>
             <p className="text-white/70 mt-1">Manage site policies and agents</p>
           </div>
         </div>
@@ -171,7 +171,7 @@ const GeneralSettings = () => {
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-serif font-bold text-[#235C47]">Privacy Policy</h2>
+                <h2 className="text-xl font-sans font-bold text-[#235C47]">Privacy Policy</h2>
                 <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <p className="text-sm text-[#235C47]/60 mt-0.5">Protect your users with clear privacy guidelines</p>
@@ -208,7 +208,7 @@ const GeneralSettings = () => {
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-serif font-bold text-[#235C47]">Terms & Conditions</h2>
+                <h2 className="text-xl font-sans font-bold text-[#235C47]">Terms & Conditions</h2>
                 <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <p className="text-sm text-[#235C47]/60 mt-0.5">Define the rules for using your platform</p>
@@ -246,7 +246,7 @@ const GeneralSettings = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-xl font-serif font-bold text-[#235C47]">Agents</h2>
+                  <h2 className="text-xl font-sans font-bold text-[#235C47]">Agents</h2>
                   <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <p className="text-sm text-[#235C47]/60 mt-0.5">Manage your property agents</p>

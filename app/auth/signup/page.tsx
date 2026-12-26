@@ -109,7 +109,7 @@ const SignUpPage = () => {
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
           <UserPlus className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-serif font-bold text-[#235C47]">Create Account</h2>
+        <h2 className="text-3xl font-sans font-bold text-[#235C47]">Create Account</h2>
         <p className="mt-2 text-[#235C47]/60">Join us to find your dream home</p>
       </div>
 

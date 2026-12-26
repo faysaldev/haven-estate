@@ -95,7 +95,7 @@ const PropertyCard = memo(({ property }: PropertyCardProps) => {
           {/* Price Tag - positioned at bottom of image */}
           <div className="absolute bottom-4 left-4">
             <div className="px-4 py-2 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg">
-              <p className="text-xl font-serif font-bold text-[#235C47]">
+              <p className="text-xl font-sans font-bold text-[#235C47]">
                 {formattedPrice}
               </p>
             </div>
@@ -106,7 +106,7 @@ const PropertyCard = memo(({ property }: PropertyCardProps) => {
         <CardContent className="p-5 space-y-4">
           {/* Title and Location */}
           <div className="space-y-2">
-            <h3 className="text-lg font-serif font-bold text-[#235C47] group-hover:text-[#1a4a38] transition-colors line-clamp-1">
+            <h3 className="text-lg font-sans font-bold text-[#235C47] group-hover:text-[#1a4a38] transition-colors line-clamp-1">
               {property.title}
             </h3>
             <div className="flex items-center gap-2 text-[#235C47]/70">

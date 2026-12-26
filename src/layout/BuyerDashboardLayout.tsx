@@ -60,7 +60,7 @@ const BuyerDashboardLayout = ({ children }: BuyerDashboardLayoutProps) => {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#235C47] to-[#1a4a38] flex items-center justify-center">
             <Home className="w-4 h-4 text-white" />
           </div>
-          <span className="font-serif font-bold text-[#235C47]">Haven</span>
+          <span className="font-sans font-bold text-[#235C47]">Haven</span>
         </Link>
         <button className="p-2 rounded-xl hover:bg-[#235C47]/5 transition-colors relative">
           <Bell className="w-5 h-5 text-[#235C47]" />
@@ -91,7 +91,7 @@ const BuyerDashboardLayout = ({ children }: BuyerDashboardLayoutProps) => {
                 <Home className="w-5 h-5 text-white" />
               </div>
               <div>
-                <span className="font-serif font-bold text-[#235C47] text-lg">Haven Estate</span>
+                <span className="font-sans font-bold text-[#235C47] text-lg">Haven Estate</span>
                 <p className="text-xs text-[#235C47]/60">Buyer Dashboard</p>
               </div>
             </Link>

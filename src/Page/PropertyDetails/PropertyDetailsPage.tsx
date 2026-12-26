@@ -37,7 +37,7 @@ const PropertyDetail = () => {
             <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#235C47]/10 flex items-center justify-center">
               <Loader2 className="w-10 h-10 text-[#235C47] animate-spin" />
             </div>
-            <h1 className="text-2xl font-serif font-bold text-[#235C47] mb-2">
+            <h1 className="text-2xl font-sans font-bold text-[#235C47] mb-2">
               Loading Property...
             </h1>
             <p className="text-[#235C47]/60">
@@ -59,7 +59,7 @@ const PropertyDetail = () => {
             <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-red-100 flex items-center justify-center">
               <AlertTriangle className="w-10 h-10 text-red-500" />
             </div>
-            <h1 className="text-2xl font-serif font-bold text-[#235C47] mb-2">
+            <h1 className="text-2xl font-sans font-bold text-[#235C47] mb-2">
               Property Not Found
             </h1>
             <p className="text-[#235C47]/60 mb-6">

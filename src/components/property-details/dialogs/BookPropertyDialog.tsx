@@ -97,7 +97,7 @@ export const BookPropertyDialog = ({
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="sm:max-w-md bg-white border-[#235C47]/20">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-serif text-[#235C47]">
+          <DialogTitle className="text-2xl font-sans text-[#235C47]">
             Book Property
           </DialogTitle>
         </DialogHeader>

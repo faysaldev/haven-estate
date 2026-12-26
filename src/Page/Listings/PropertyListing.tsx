@@ -257,7 +257,7 @@ const Listings = () => {
         <div className="bg-gradient-to-br from-[#235C47] via-[#1a4a38] to-[#235C47] text-white py-16 mb-8">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold mb-4 animate-fade-in-up">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-bold mb-4 animate-fade-in-up">
                 Property Listings
               </h1>
               <p className="text-xl text-white/80 animate-fade-in-up animation-delay-100">
@@ -290,7 +290,7 @@ const Listings = () => {
             <aside className="hidden lg:block lg:w-80 flex-shrink-0">
               <div className="sticky top-28 bg-white p-6 rounded-2xl shadow-lg border border-[#235C47]/10">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-serif font-bold flex items-center gap-2 text-[#235C47]">
+                  <h2 className="text-xl font-sans font-bold flex items-center gap-2 text-[#235C47]">
                     <SlidersHorizontal className="w-5 h-5" />
                     Filters
                   </h2>
@@ -308,7 +308,7 @@ const Listings = () => {
                 />
                 <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white p-6 overflow-y-auto animate-fade-in-right">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-serif font-bold text-[#235C47]">
+                    <h2 className="text-xl font-sans font-bold text-[#235C47]">
                       Filters
                     </h2>
                     <button
@@ -400,7 +400,7 @@ const Listings = () => {
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center">
                     <X className="w-8 h-8 text-red-500" />
                   </div>
-                  <h3 className="text-xl font-serif font-bold text-[#235C47] mb-2">
+                  <h3 className="text-xl font-sans font-bold text-[#235C47] mb-2">
                     Error Loading Properties
                   </h3>
                   <p className="text-[#235C47]/60 mb-6">
@@ -419,7 +419,7 @@ const Listings = () => {
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#235C47]/10 flex items-center justify-center">
                     <Search className="w-8 h-8 text-[#235C47]" />
                   </div>
-                  <h3 className="text-xl font-serif font-bold text-[#235C47] mb-2">
+                  <h3 className="text-xl font-sans font-bold text-[#235C47] mb-2">
                     No Properties Found
                   </h3>
                   <p className="text-[#235C47]/60 mb-6">

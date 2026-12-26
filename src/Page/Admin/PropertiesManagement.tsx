@@ -110,7 +110,7 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
@@ -138,7 +138,7 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
@@ -172,7 +172,7 @@ const PropertiesManagement = () => {
               <Building2 className="w-8 h-8" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold">
+              <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
               <p className="text-white/70 mt-1">Manage all property listings</p>
@@ -202,7 +202,7 @@ const PropertiesManagement = () => {
           </DialogTrigger>
           <DialogContent className="md:max-w-[850px] max-h-[90vh] overflow-y-auto border border-[#235C47]/10 bg-white rounded-2xl">
             <DialogHeader className="border-b border-[#235C47]/10 pb-4">
-              <DialogTitle className="text-2xl font-serif text-[#235C47]">
+              <DialogTitle className="text-2xl font-sans text-[#235C47]">
                 {editingProperty ? "Edit Property" : "Add New Property"}
               </DialogTitle>
             </DialogHeader>
@@ -317,7 +317,7 @@ const PropertiesManagement = () => {
                   <AlertTriangle className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-[#235C47]">
+                  <h3 className="text-xl font-sans font-bold text-[#235C47]">
                     Delete Property
                   </h3>
                   <p className="text-sm text-[#235C47]/60">

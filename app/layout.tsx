@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import ReduxProvider from "@/src/Provider/ReduxProvider";
 import { GlobalLoginToast } from "@/src/components/GlobalLoginToast";
@@ -10,19 +10,14 @@ import {
   LocalBusinessJsonLd,
 } from "@/src/components/SEO/JsonLd";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotest = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -137,7 +132,8 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || "your-google-verification-code",
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION || "your-google-verification-code",
     yandex: process.env.YANDEX_VERIFICATION,
     yahoo: process.env.YAHOO_VERIFICATION,
     other: {
@@ -169,16 +165,18 @@ export default function RootLayout({
       <head>
         {/* Preconnect to external domains for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link rel="preconnect" href="https://haven-server.vercel.app" />
 
         {/* DNS Prefetch for third-party resources */}
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${spaceGrotest.className} ${spaceGrotest.variable} antialiased`}>
         {/* JSON-LD Structured Data for SEO */}
         <OrganizationJsonLd />
         <WebsiteJsonLd />

@@ -127,7 +127,7 @@ const ScheduleViewingPage = () => {
             <Calendar className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold">Scheduled Viewings</h1>
+            <h1 className="text-3xl md:text-4xl font-sans font-bold">Scheduled Viewings</h1>
             <p className="text-white/70 mt-1">Manage your property viewing appointments</p>
           </div>
         </div>
@@ -238,7 +238,7 @@ const ScheduleViewingPage = () => {
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-serif font-bold">Viewing Details</h3>
+                <h3 className="text-xl font-sans font-bold">Viewing Details</h3>
                 <button
                   onClick={() => setShowModal(false)}
                   className="p-2 hover:bg-white/10 rounded-xl transition-colors"
@@ -345,7 +345,7 @@ const ScheduleViewingPage = () => {
                   <AlertTriangle className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-[#235C47]">Cancel Viewing</h3>
+                  <h3 className="text-xl font-sans font-bold text-[#235C47]">Cancel Viewing</h3>
                   <p className="text-sm text-[#235C47]/60">This action cannot be undone</p>
                 </div>
               </div>

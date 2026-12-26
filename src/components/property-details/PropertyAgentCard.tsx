@@ -48,7 +48,7 @@ export const PropertyAgentCard = ({ property }: PropertyAgentCardProps) => {
     <Card className="sticky top-28 border-[#235C47]/10 shadow-xl rounded-2xl overflow-hidden">
       {/* Header */}
       <div className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] p-6 text-white">
-        <h3 className="text-xl font-serif font-bold mb-1">Contact Agent</h3>
+        <h3 className="text-xl font-sans font-bold mb-1">Contact Agent</h3>
         <p className="text-white/70 text-sm">
           Get in touch with our expert agent
         </p>
@@ -61,7 +61,7 @@ export const PropertyAgentCard = ({ property }: PropertyAgentCardProps) => {
             <User className="w-7 h-7 text-[#235C47]" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-serif font-bold text-lg text-[#235C47] mb-2">
+            <p className="font-sans font-bold text-lg text-[#235C47] mb-2">
               {property.agent.name}
             </p>
             <a
