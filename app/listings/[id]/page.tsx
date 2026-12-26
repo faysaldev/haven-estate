@@ -1,8 +1,8 @@
+import { apiBase } from "@/lib/session";
 import { Metadata } from "next";
 import PropertyDetailClient from "./PropertyDetailClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
-const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://haven-server.vercel.app/api/v1";
 
 interface PropertyData {
   _id: string;
@@ -22,8 +22,10 @@ interface PropertyData {
 
 async function getProperty(id: string): Promise<PropertyData | null> {
   try {
-    const response = await fetch(`${apiUrl}/property/${id}`, {
-      next: { revalidate: 3600 }, // Cache for 1 hour
+    if (!/^[a-f0-9]{24}$/i.test(id)) return null;
+    const url = new URL(`properties/${id}?countView=false`, apiBase());
+    const response = await fetch(url, {
+      cache: "no-store",
     });
 
     if (!response.ok) return null;

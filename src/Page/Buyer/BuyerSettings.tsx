@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { setUser } from "@/src/redux/features/auth/authSlice";
 import {
   useGetProfilesQuery,
   useUpdateProfileMutation,
@@ -25,10 +27,10 @@ interface UserSettings {
   email: string;
   phone: string;
   notifications: boolean;
-  newsletter: boolean;
 }
 
 const GeneralSettingsPage = () => {
+  const dispatch = useDispatch();
   const { data: profileData, isLoading } = useGetProfilesQuery({});
   const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
   const router = useRouter();
@@ -37,8 +39,7 @@ const GeneralSettingsPage = () => {
     name: profileData?.name ?? "",
     email: profileData?.email ?? "",
     phone: profileData?.phoneNumber ?? "",
-    notifications: true,
-    newsletter: false,
+    notifications: profileData?.notifications ?? true,
   };
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -65,8 +66,8 @@ const GeneralSettingsPage = () => {
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.name) {
-      newErrors.name = "Name is required";
+    if (formData.name.trim().length < 3 || formData.name.trim().length > 120) {
+      newErrors.name = "Use 3 to 120 characters for your name";
     }
 
     if (!formData.email) {
@@ -75,8 +76,8 @@ const GeneralSettingsPage = () => {
       newErrors.email = "Email is invalid";
     }
 
-    if (formData.phone.trim().length < 10) {
-      newErrors.phone = "Use at least 10 characters for your phone number";
+    if (formData.phone.trim().length < 10 || formData.phone.trim().length > 32) {
+      newErrors.phone = "Use 10 to 32 characters for your phone number";
     }
 
     setErrors(newErrors);
@@ -93,6 +94,7 @@ const GeneralSettingsPage = () => {
           name: formData.name,
           email: formData.email,
           phoneNumber: formData.phone,
+          notifications: formData.notifications,
         }).unwrap();
 
         if (result.data.verificationRequired) {
@@ -101,6 +103,7 @@ const GeneralSettingsPage = () => {
           return;
         }
         setVerificationCode(null);
+        dispatch(setUser(result.data));
         toast.success("Settings updated successfully!");
         setSaved(true);
       } catch (error) {
@@ -288,6 +291,7 @@ const GeneralSettingsPage = () => {
                     <input
                       type="checkbox"
                       name="notifications"
+                      aria-label="Email Notifications"
                       checked={formData.notifications}
                       onChange={handleInputChange}
                       className="sr-only peer"

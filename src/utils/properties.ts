@@ -3,20 +3,20 @@ export interface Property {
   title: string;
   price: number;
   location: string;
-  type: "residential" | "commercial" | "land" | "luxury";
+  type: "house" | "apartment" | "condo" | "land";
   status: "sale" | "rent";
   bedrooms?: number;
   bathrooms?: number;
-  impressions?: number;
+  views?: number;
   area: number;
-  image: string;
+  image?: string;
   images: string[];
   description: string;
   features: string[];
-  agent: {
+  agent?: {
     _id: string;
     name: string;
     number: string;
     email: string;
-  };
+  } | null;
 }

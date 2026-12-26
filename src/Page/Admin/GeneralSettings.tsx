@@ -30,20 +30,18 @@ import { Agents } from "@/src/types/admin.type";
 import { toast } from "sonner";
 
 const GeneralSettings = () => {
-  const { data: allAgents } = useGetAgentsQuery({});
-  const { data: privacyPolicyData } = useGetPrivacyPolicyQuery({});
-  const { data: termsConditionsData } = useGetTermsConditionsQuery({});
+  const { data: allAgents } = useGetAgentsQuery();
+  const { data: privacyPolicyData } = useGetPrivacyPolicyQuery();
+  const { data: termsConditionsData } = useGetTermsConditionsQuery();
 
   const [createAgents, { isLoading: isCreatingAgent }] = useCreateAgentsMutation();
   const [updatePrivacyPolicy, { isLoading: isSavingPrivacy }] = useUpdatePrivacyPolicyMutation();
   const [updateTermsConditions, { isLoading: isSavingTerms }] = useUpdateTermsConditionsMutation();
 
-  const [privacyPolicy, setPrivacyPolicy] = useState(
-    privacyPolicyData?.privacy ?? ""
-  );
-  const [termsConditions, setTermsConditions] = useState(
-    termsConditionsData?.terms ?? ""
-  );
+  const [privacyDraft, setPrivacyPolicy] = useState<string>();
+  const [termsDraft, setTermsConditions] = useState<string>();
+  const privacyPolicy = privacyDraft ?? privacyPolicyData ?? "";
+  const termsConditions = termsDraft ?? termsConditionsData ?? "";
 
   const [isAgentDialogOpen, setIsAgentDialogOpen] = useState(false);
   const [agentName, setAgentName] = useState("");
@@ -126,6 +124,7 @@ const GeneralSettings = () => {
         <DialogTitle className="text-xl font-sans text-[#235C47]">Add New Agent</DialogTitle>
       </DialogHeader>
       <AgentForm
+        isSaving={isCreatingAgent}
         agentName={agentName}
         agentNumber={agentNumber}
         agentEmail={agentEmail}
@@ -184,7 +183,8 @@ const GeneralSettings = () => {
         </div>
         <div className="p-6">
           <PolicyForm
-            title=""
+            title="Privacy Policy"
+            isSaving={isSavingPrivacy}
             content={privacyPolicy}
             placeholder="Enter privacy policy content here..."
             onSave={handleSavePrivacyPolicy}
@@ -221,7 +221,8 @@ const GeneralSettings = () => {
         </div>
         <div className="p-6">
           <PolicyForm
-            title=""
+            title="Terms & Conditions"
+            isSaving={isSavingTerms}
             content={termsConditions}
             placeholder="Enter terms & conditions content here..."
             onSave={handleSaveTermsConditions}
@@ -261,7 +262,11 @@ const GeneralSettings = () => {
         <div className="p-6 pb-8">
           <AgentList
             agents={agents}
-            onAddAgent={() => setIsAgentDialogOpen(true)}
+            open={isAgentDialogOpen}
+            onOpenChange={(open) => {
+              if (open) setIsAgentDialogOpen(true);
+              else if (!isCreatingAgent) handleCancel();
+            }}
             dialogTrigger={agentDialogTrigger}
             dialogContent={agentDialogContent}
           />

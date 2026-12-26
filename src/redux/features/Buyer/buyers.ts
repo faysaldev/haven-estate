@@ -1,22 +1,27 @@
+import type { ScheduleViewingForm, RequestInfoForm, BookPropertyForm } from "@/src/components/property-details/types";
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 
 const buyersApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     createScheduleViewing: builder.mutation({
-      query: (scheduleBody) => ({
+      invalidatesTags: ["scheduleView", "activity"],
+      query: (scheduleBody: ScheduleViewingForm) => ({
         url: "/schedule-views",
         method: "POST",
         body: scheduleBody,
       }),
     }),
     getMyScheduleViewing: builder.query({
-      query: () => ({
+      providesTags: ["scheduleView"],
+      query: (params) => ({
+        params,
         url: "/schedule-views/my-schedule",
         method: "GET",
       }),
       transformResponse: (res) => res.data,
     }),
     cancelScheduleViewing: builder.mutation({
+      invalidatesTags: ["scheduleView", "activity"],
       query: (id) => ({
         url: `/schedule-views/${id}/status`,
         method: "PATCH",
@@ -24,34 +29,41 @@ const buyersApi = baseApi.injectEndpoints({
       }),
     }),
     createRequestViewing: builder.mutation({
-      query: (RequestBody) => ({
+      invalidatesTags: ["requestInfo", "activity"],
+      query: (RequestBody: RequestInfoForm) => ({
         url: "/request-info",
         method: "POST",
         body: RequestBody,
       }),
     }),
     getMyRequestViewing: builder.query({
-      query: () => ({
+      providesTags: ["requestInfo"],
+      query: (params) => ({
+        params,
         url: "/request-info/my-request",
         method: "GET",
       }),
       transformResponse: (res) => res.data,
     }),
     createBookingRequest: builder.mutation({
-      query: (bookingsBody) => ({
+      invalidatesTags: ["bookingView", "activity"],
+      query: (bookingsBody: BookPropertyForm) => ({
         url: "/bookings",
         method: "POST",
         body: bookingsBody,
       }),
     }),
     getMyBookingRequest: builder.query({
-      query: () => ({
+      providesTags: ["bookingView"],
+      query: (params) => ({
+        params,
         url: "/bookings/my-bookings",
         method: "GET",
       }),
       transformResponse: (res) => res.data,
     }),
     completeBooking: builder.mutation({
+      invalidatesTags: ["bookingView", "activity"],
       query: ({ id }) => ({
         url: `/bookings/${id}/status`,
         method: "PATCH",
@@ -77,6 +89,7 @@ const buyersApi = baseApi.injectEndpoints({
       invalidatesTags: ["user"],
     }),
     getBuyerRecentActivities: builder.query({
+      providesTags: ["activity"],
       query: () => ({
         url: `/buyers/recent-activity`,
         method: "GET",
@@ -93,7 +106,7 @@ const buyersApi = baseApi.injectEndpoints({
       transformResponse: (res) => res.data,
     }),
 
-    // check the success payment
+    // Check the success payment
     checkPaymentStatus: builder.query({
       query: ({ sessionId }) => ({
         url: `/bookings/payment-check/${sessionId}`,

@@ -114,13 +114,13 @@ export const PropertyStats = ({ property }: PropertyStatsProps) => {
             For {property.status === "sale" ? "Sale" : "Rent"}
           </span>
         </div>
-        {property.impressions && (
+        {(property.views ?? 0) > 0 && (
           <>
             <div className="w-px h-4 bg-[#235C47]/20 hidden sm:block" />
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-[#235C47]/60" />
               <span className="text-sm text-[#235C47]/70">
-                {property.impressions} views
+                {property.views} views
               </span>
             </div>
           </>

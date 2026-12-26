@@ -12,9 +12,10 @@ async function listen(handler) {
 }
 
 // Run against the production build with an isolated API. No user credentials required.
-test("browser sessions stay server-side and reject cross-origin writes", async t => {
+test("production frontend with an isolated API", async t => {
   const token = randomUUID();
   const user = { role: "user", name: "Test buyer" };
+  const listingId = "661000000000000000000001";
   const calls = [];
   const upstream = await listen((req, res) => {
     calls.push({ path: req.url, authorization: req.headers.authorization });
@@ -23,6 +24,15 @@ test("browser sessions stay server-side and reject cross-origin writes", async t
       res.end(JSON.stringify({ data: {
         user, accessToken: token, refreshToken: randomUUID(), expiresAt: Date.now() + 3600000,
       } }));
+    } else if (req.url === "/api/v1/properties/" + listingId + "?countView=false") {
+      res.end(JSON.stringify({ data: {
+        _id: listingId, title: "Hillside Cottage", status: "rent", type: "house",
+        location: "Lakeside", price: 825, area: 100, description: "Near the lake",
+      } }));
+    } else if (req.url === "/api/v1/admin/privacy-policy") {
+      res.end(JSON.stringify({ data: "Saved privacy text" }));
+    } else if (req.url === "/api/v1/admin/terms-conditions") {
+      res.end(JSON.stringify({ data: "Saved terms text" }));
     } else if (req.headers.authorization === "Bearer " + token) {
       res.end(JSON.stringify({ data: user }));
     } else {
@@ -37,26 +47,46 @@ test("browser sessions stay server-side and reject cross-origin writes", async t
   const server = await listen(app.getRequestHandler());
   t.after(() => server.close());
   const base = "http://localhost:" + server.address().port + "/api/v1";
-  const headers = { "x-haven-request": "1" };
-  const post = (path, extra) => fetch(base + path, { method: "POST", headers: extra });
-  assert.equal((await post("/auth/login", {})).status, 403);
-  assert.equal((await post("/auth/login", { ...headers, origin: "https://untrusted.example" })).status, 403);
-  assert.equal((await post("/bookings/webhook", headers)).status, 404);
-  assert.equal(calls.length, 0);
+  await t.test("browser sessions stay server-side and reject cross-origin writes", async () => {
+    const headers = { "x-haven-request": "1" };
+    const post = (path, extra) => fetch(base + path, { method: "POST", headers: extra });
+    assert.equal((await post("/auth/login", {})).status, 403);
+    assert.equal((await post("/auth/login", { ...headers, origin: "https://untrusted.example" })).status, 403);
+    assert.equal((await post("/bookings/webhook", headers)).status, 404);
+    assert.equal(calls.length, 0);
 
-  const login = await post("/auth/login", headers);
-  assert.equal(login.status, 200);
-  assert.deepEqual(await login.json(), { data: { user } });
-  const setCookie = login.headers.get("set-cookie");
-  for (const flag of ["HttpOnly", "Secure", "SameSite=lax", "Path=/"])
-    assert.ok(setCookie.toLowerCase().includes(flag.toLowerCase()), flag);
-  const cookie = setCookie.split(";")[0];
-  const profile = await fetch(base + "/session", {
-    headers: { ...headers, cookie, authorization: "Bearer ignored" },
+    const login = await post("/auth/login", headers);
+    assert.equal(login.status, 200);
+    assert.deepEqual(await login.json(), { data: { user } });
+    const setCookie = login.headers.get("set-cookie");
+    for (const flag of ["HttpOnly", "Secure", "SameSite=lax", "Path=/"])
+      assert.ok(setCookie.toLowerCase().includes(flag.toLowerCase()), flag);
+    const cookie = setCookie.split(";")[0];
+    const profile = await fetch(base + "/session", {
+      headers: { ...headers, cookie, authorization: "Bearer ignored" },
+    });
+    assert.deepEqual(await profile.json(), { data: user });
+    assert.equal(calls.at(-1).authorization, "Bearer " + token);
+    assert.match(profile.headers.get("cache-control"), /no-store/);
+    const logout = await post("/auth/logout", { ...headers, cookie });
+    assert.match(logout.headers.get("set-cookie"), /Max-Age=0/i);
   });
-  assert.deepEqual(await profile.json(), { data: user });
-  assert.equal(calls.at(-1).authorization, "Bearer " + token);
-  assert.match(profile.headers.get("cache-control"), /no-store/);
-  const logout = await post("/auth/logout", { ...headers, cookie });
-  assert.match(logout.headers.get("set-cookie"), /Max-Age=0/i);
+
+  await t.test("listing metadata reads the published listing without counting a view", async () => {
+    const page = await fetch(new URL("/listings/" + listingId, base));
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /<title>Hillside Cottage \| For Rent - \$825\/month/);
+    assert.ok(!calls.some(call => call.path === "/api/v1/properties/" + listingId));
+  });
+
+  await t.test("public pages render saved policy text", async () => {
+    for (const [path, expected] of [
+      ["/privacy-policy", "Saved privacy text"],
+      ["/terms-conditions", "Saved terms text"],
+    ]) {
+      const page = await fetch(new URL(path, base));
+      assert.equal(page.status, 200);
+      assert.ok((await page.text()).includes(expected), path);
+    }
+  });
 });

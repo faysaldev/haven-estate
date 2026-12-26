@@ -1,5 +1,7 @@
 "use client";
 
+import { PageControls } from "@/src/components/dashboard/PageControls";
+
 import { useGetMyRequestViewingQuery } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
 import {
@@ -41,14 +43,15 @@ interface RequestInfo {
   phone: string;
   message: string;
   property_id: Property | null;
-  status: "unread" | "read" | "responded";
+  status: "unread" | "read" | "responded" | "archived";
   createdAt: string;
   updatedAt: string;
   __v: number;
 }
 
 const RequestInfoPage = () => {
-  const { data, isLoading } = useGetMyRequestViewingQuery({});
+  const [page, setPage] = useState(1);
+  const { currentData: data, isFetching } = useGetMyRequestViewingQuery({ page, limit: 10 });
   const [selectedRequest, setSelectedRequest] = useState<RequestInfo | null>(null);
   const [showModal, setShowModal] = useState(false);
 
@@ -71,6 +74,8 @@ const RequestInfoPage = () => {
           icon: MailOpen,
           label: "Read",
         };
+      case "archived":
+        return { color: "bg-gray-100 text-gray-700 border-gray-200", icon: FileText, label: "Archived" };
       case "responded":
         return {
           color: "bg-green-50 text-green-700 border-green-200",
@@ -106,7 +111,7 @@ const RequestInfoPage = () => {
 
       {/* Requests List */}
       <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        {isLoading ? (
+        {isFetching && !data ? (
           <div className="flex flex-col items-center justify-center py-16">
             <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
             <p className="text-[#235C47]/70">Loading your requests...</p>
@@ -186,6 +191,8 @@ const RequestInfoPage = () => {
           </div>
         )}
       </div>
+
+      {data && <PageControls page={page} totalPages={data.pagination.totalPages} onChange={setPage} />}
 
       {/* Request Details Modal */}
       {showModal && selectedRequest && (
@@ -285,7 +292,7 @@ const RequestInfoPage = () => {
                     <p className="font-semibold text-green-700">Response Received</p>
                   </div>
                   <p className="text-green-700/80 text-sm">
-                    The agent has responded to your request. Check your email for details.
+                    The agent marked your request as answered.
                   </p>
                 </div>
               )}

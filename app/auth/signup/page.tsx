@@ -61,12 +61,12 @@ const SignUpPage = () => {
       newErrors.password = "Use at least 8 characters, including a letter and a number";
     }
 
-    if (!formData.name) {
-      newErrors.name = "Name is required";
+    if (formData.name.trim().length < 3) {
+      newErrors.name = "Enter at least 3 characters for your name";
     }
 
-    if (!formData.phoneNumber) {
-      newErrors.phoneNumber = "Phone number is required";
+    if (formData.phoneNumber.trim().length < 10) {
+      newErrors.phoneNumber = "Enter at least 10 characters for your phone number";
     }
 
     if (confirmPassword !== formData.password) {

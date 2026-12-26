@@ -51,7 +51,7 @@ export const ScheduleViewingDialog = ({
       };
 
       // Call the createScheduleView mutation
-      const result = await createScheduleView(scheduleData).unwrap();
+      await createScheduleView(scheduleData).unwrap();
 
       // Show success message
       toast.success("Viewing scheduled successfully!");

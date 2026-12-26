@@ -147,7 +147,7 @@ const Listings = () => {
             placeholder="Location or keyword..."
             className="pl-11 h-12 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]/20 rounded-xl bg-white"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 setPage(1);

@@ -1,5 +1,7 @@
 "use client";
 
+import { PageControls } from "@/src/components/dashboard/PageControls";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -42,7 +44,7 @@ interface Booking {
   _id: string;
   author: string;
   id: string;
-  property: Property;
+  property: Property | null;
   date: string;
   status:
     | "pending"
@@ -62,7 +64,8 @@ interface Booking {
 }
 
 const BookingsPage = () => {
-  const { data, isLoading } = useGetMyBookingRequestQuery({});
+  const [page, setPage] = useState(1);
+  const { currentData: data, isFetching } = useGetMyBookingRequestQuery({ page, limit: 10 });
   const [updateBooking, { isLoading: isUpdating }] =
     useCompleteBookingMutation();
   const router = useRouter();
@@ -117,7 +120,6 @@ const BookingsPage = () => {
           id: selectedBooking._id,
         }).unwrap();
         setShowModal(false);
-        window.location.reload();
       } catch (error) {
         console.error("Failed to update booking status:", error);
       }
@@ -148,7 +150,7 @@ const BookingsPage = () => {
 
       {/* Bookings List */}
       <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        {isLoading ? (
+        {isFetching && !data ? (
           <div className="flex flex-col items-center justify-center py-16">
             <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
             <p className="text-[#235C47]/70">Loading your bookings...</p>
@@ -172,12 +174,12 @@ const BookingsPage = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className="font-semibold text-lg text-[#235C47] truncate group-hover:text-[#1a4a38] transition-colors">
-                            {booking.property.title}
+                            {booking.property?.title ?? "Listing removed"}
                           </h3>
                           <div className="flex items-center gap-1.5 text-sm text-[#235C47]/60 mt-1">
                             <MapPin className="w-4 h-4" />
                             <span className="truncate">
-                              {booking.property.location}
+                              {booking.property?.location ?? "Location unavailable"}
                             </span>
                           </div>
                         </div>
@@ -248,6 +250,8 @@ const BookingsPage = () => {
         )}
       </div>
 
+      {data && <PageControls page={page} totalPages={data.pagination.totalPages} onChange={setPage} />}
+
       {/* Booking Details Modal */}
       {showModal && selectedBooking && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
@@ -280,10 +284,10 @@ const BookingsPage = () => {
                       Property
                     </p>
                     <p className="font-semibold text-[#235C47]">
-                      {selectedBooking.property.title}
+                      {selectedBooking.property?.title ?? "Listing removed"}
                     </p>
                     <p className="text-sm text-[#235C47]/60">
-                      {selectedBooking.property.location}
+                      {selectedBooking.property?.location ?? "Location unavailable"}
                     </p>
                   </div>
                 </div>

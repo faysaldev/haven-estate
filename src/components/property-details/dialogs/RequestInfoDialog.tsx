@@ -50,7 +50,7 @@ export const RequestInfoDialog = ({
       };
 
       // Call the createRequestInfo mutation
-      const result = await createRequestInfo(requestData).unwrap();
+      await createRequestInfo(requestData).unwrap();
 
       // Show success message
       toast.success("Information request sent successfully!");

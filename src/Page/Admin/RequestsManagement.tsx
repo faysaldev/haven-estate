@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { toast } from "sonner";
 import { useState } from "react";
 import { RequestList } from "@/src/components/requests/RequestList";
 import {
+  useDeleteRequestMutation,
   useGetAllRequestViewingQuery,
   useUpdateRequestViewingMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
@@ -17,19 +19,21 @@ import {
 
 const RequestsManagement = () => {
   const [page, setPage] = useState(1);
+  const [remove] = useDeleteRequestMutation();
   const {
-    data: requestViewing,
-    isLoading,
+    currentData: requestViewing,
+    isFetching,
     isError,
-  } = useGetAllRequestViewingQuery({ currentPage: page, itemsPerPage: 10 });
+  } = useGetAllRequestViewingQuery({ page, limit: 10 });
   const [updateRequestView] = useUpdateRequestViewingMutation();
 
-  const mapStatus = (apiStatus: string): "pending" | "responded" => {
-    switch (apiStatus.toLowerCase()) {
+  const mapStatus = (apiStatus: string): "pending" | "read" | "responded" | "archived" => {
+    const status = apiStatus.toLowerCase();
+    switch (status) {
+      case "responded":
       case "read":
-        return "responded";
       case "archived":
-        return "responded";
+        return status;
       default:
         return "pending";
     }
@@ -61,21 +65,26 @@ const RequestsManagement = () => {
     try {
       let apiStatus = "unread";
       if (status === "responded") {
-        apiStatus = "read";
+        apiStatus = "responded";
       }
       await updateRequestView({ id, body: { status: apiStatus } }).unwrap();
-    } catch (error) {
-      console.error("Failed to update request status:", error);
+    } catch {
+      toast.error("Failed to update request status.");
     }
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to delete this request?")) {
-      console.log("Delete functionality would go here");
+  const handleDelete = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this request?")) return;
+    try {
+      await remove(id).unwrap();
+      if (page > 1 && infoRequests.length === 1) setPage(page - 1);
+      toast.success("Request deleted.");
+    } catch {
+      toast.error("Could not delete this request. Try again.");
     }
   };
 
-  if (isLoading) {
+  if (isFetching && !requestViewing) {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}

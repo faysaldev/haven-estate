@@ -3,6 +3,7 @@ import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 
 interface AgentFormProps {
+  isSaving: boolean;
   agentName: string;
   agentNumber: string;
   agentEmail: string;
@@ -13,8 +14,8 @@ interface AgentFormProps {
   onCancel: () => void;
 }
 
-export const AgentForm = ({ agentName, agentNumber, agentEmail, onNameChange, onNumberChange, onEmailChange, onAddAgent, onCancel }: AgentFormProps) => {
-  const isFormValid = agentName && agentNumber && agentEmail;
+export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onNameChange, onNumberChange, onEmailChange, onAddAgent, onCancel }: AgentFormProps) => {
+  const isFormValid = agentName.trim() && agentNumber.length >= 10 && agentNumber.length <= 15 && agentEmail.trim();
   
   return (
     <div className="space-y-4 py-4">
@@ -52,6 +53,7 @@ export const AgentForm = ({ agentName, agentNumber, agentEmail, onNameChange, on
       <div className="flex justify-end space-x-3 pt-2">
         <Button
           variant="outline"
+          disabled={isSaving}
           onClick={onCancel}
           className="border-[#235C47] text-[#235C47]"
         >
@@ -60,9 +62,9 @@ export const AgentForm = ({ agentName, agentNumber, agentEmail, onNameChange, on
         <Button
           onClick={onAddAgent}
           className="bg-[#235C47] hover:bg-[#235C47]/90"
-          disabled={!isFormValid}
+          disabled={!isFormValid || isSaving}
         >
-          Add Agent
+          {isSaving ? "Adding…" : "Add Agent"}
         </Button>
       </div>
     </div>

@@ -23,7 +23,7 @@ const PropertyCard = memo(({ property }: PropertyCardProps) => {
   const imageUrl = useMemo(() =>
     property.images?.length
       ? property.images[0]
-      : property.image || "/placeholder-property.jpg",
+      : property.image || "/cta.jpg",
     [property.images, property.image]
   );
 
@@ -148,10 +148,10 @@ const PropertyCard = memo(({ property }: PropertyCardProps) => {
             </div>
 
             {/* Views indicator */}
-            {property.impressions !== undefined && property.impressions > 0 && (
+            {property.views !== undefined && property.views > 0 && (
               <div className="flex items-center gap-1 text-[#235C47]/50 text-xs">
                 <Eye className="w-3.5 h-3.5" />
-                <span>{property.impressions}</span>
+                <span>{property.views}</span>
               </div>
             )}
           </div>

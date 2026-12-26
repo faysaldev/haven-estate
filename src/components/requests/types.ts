@@ -5,6 +5,6 @@ export interface InfoRequest {
   userEmail: string;
   userPhone: string;
   message: string;
-  status: "pending" | "responded";
+  status: "pending" | "read" | "responded" | "archived";
   createdAt: string;
 }

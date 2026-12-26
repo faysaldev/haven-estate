@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const TermsConditions = () => {
+const TermsConditions = ({ content }: { content: string | null }) => {
   const sections = [
     {
       icon: Scale,
@@ -138,7 +138,11 @@ const TermsConditions = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
               <div className="space-y-8">
-                {sections.map((section, index) => {
+                {content ? (
+                  <article className="whitespace-pre-wrap break-words rounded-2xl bg-[#F9F7F6] p-6 leading-relaxed text-[#235C47] sm:p-8">
+                    {content}
+                  </article>
+                ) : sections.map((section, index) => {
                   const Icon = section.icon;
                   return (
                     <div

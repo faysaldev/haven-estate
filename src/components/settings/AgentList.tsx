@@ -2,7 +2,7 @@ import { Dialog, DialogTrigger } from "@/src/components/ui/dialog";
 import { User, Mail, Phone } from "lucide-react";
 
 interface Agent {
-  id: number;
+  id: string;
   name: string;
   number: string;
   email: string;
@@ -10,14 +10,16 @@ interface Agent {
 
 interface AgentListProps {
   agents: Agent[];
-  onAddAgent: () => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   dialogTrigger: React.ReactNode;
   dialogContent: React.ReactNode;
 }
 
 export const AgentList = ({
   agents,
-  onAddAgent,
+  open,
+  onOpenChange,
   dialogTrigger,
   dialogContent,
 }: AgentListProps) => {
@@ -26,7 +28,7 @@ export const AgentList = ({
       {/* Header with Add Button */}
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-[#235C47] text-lg">Current Agents</h3>
-        <Dialog>
+        <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>{dialogTrigger}</DialogTrigger>
           {dialogContent}
         </Dialog>

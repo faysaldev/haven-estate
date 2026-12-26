@@ -174,7 +174,7 @@ export const PropertyImageGallery = ({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [selectedMainImage, setSelectedMainImage] = useState(0);
 
-  const images = property.images?.length > 0 ? property.images : [property.image];
+  const images = property.images?.length > 0 ? property.images : [property.image || "/cta.jpg"];
 
   const openModal = (index: number) => {
     setCurrentImageIndex(index);

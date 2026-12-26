@@ -1,8 +1,6 @@
 import SuspenseWrapper from "./SuspenseWrapper";
 import { FAQJsonLd } from "@/src/components/SEO/JsonLd";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
-
 // FAQ data for homepage
 const homepageFAQs = [
   {

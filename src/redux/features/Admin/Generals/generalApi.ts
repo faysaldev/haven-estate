@@ -1,3 +1,4 @@
+import type { Agents } from "@/src/types/admin.type";
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 
 const generalApi = baseApi.injectEndpoints({
@@ -10,13 +11,13 @@ const generalApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["agents"],
     }),
-    getAgents: builder.query({
+    getAgents: builder.query<Agents[], void>({
       query: () => ({
         url: "/admin/agents",
         method: "GET",
       }),
       providesTags: ["agents"],
-      transformResponse: (response) => response.data,
+      transformResponse: (response: { data: Agents[] }) => response.data,
     }),
     updateTermsConditions: builder.mutation({
       query: (terms) => ({
@@ -26,13 +27,13 @@ const generalApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["termsConditions"],
     }),
-    getTermsConditions: builder.query({
+    getTermsConditions: builder.query<string, void>({
       query: () => ({
         url: "/admin/terms-conditions",
         method: "GET",
       }),
       providesTags: ["termsConditions"],
-      transformResponse: (response) => response.data,
+      transformResponse: (response: { data: string }) => response.data,
     }),
 
     updatePrivacyPolicy: builder.mutation({
@@ -43,13 +44,13 @@ const generalApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["privacyPolicy"],
     }),
-    getPrivacyPolicy: builder.query({
+    getPrivacyPolicy: builder.query<string, void>({
       query: () => ({
         url: "/admin/privacy-policy",
         method: "GET",
       }),
       providesTags: ["privacyPolicy"],
-      transformResponse: (response) => response.data,
+      transformResponse: (response: { data: string }) => response.data,
     }),
   }),
 });

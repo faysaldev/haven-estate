@@ -7,6 +7,7 @@ const dashboardApi = baseApi.injectEndpoints({
         url: "/admin/dashboard-stats",
         method: "GET",
       }),
+      providesTags: ["activity"],
       transformResponse: (res) => res.data,
     }),
     getRecentActivities: builder.query({
@@ -14,6 +15,7 @@ const dashboardApi = baseApi.injectEndpoints({
         url: "/admin/recent-activity",
         method: "GET",
       }),
+      providesTags: ["activity"],
       transformResponse: (res) => res.data,
     }),
     getTopPropertiesView: builder.query({
@@ -21,6 +23,7 @@ const dashboardApi = baseApi.injectEndpoints({
         url: "/admin/top-properties-views",
         method: "GET",
       }),
+      providesTags: ["activity"],
       transformResponse: (res) => res.data,
     }),
   }),

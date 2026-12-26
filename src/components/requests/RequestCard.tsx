@@ -35,6 +35,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
             variant="outline"
             size="sm"
             className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10"
+            aria-label="Delete request"
             onClick={() => onDelete(request.id)}
           >
             <Trash2 className="w-4 h-4" />
@@ -79,7 +80,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
             </p>
           </div>
 
-          {request.status === "pending" && (
+          {(request.status === "pending" || request.status === "read") && (
             <Button
               size="sm"
               className="bg-[#235C47] text-white hover:bg-[#235C47]/90"

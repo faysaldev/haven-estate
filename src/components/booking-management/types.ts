@@ -6,6 +6,7 @@ export interface Booking {
   userPhone: string;
   moveInDate: string;
   amount: number;
+  awaitingPayment: boolean;
   status: "pending" | "confirmed" | "completed" | "cancelled";
   createdAt: string;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { PageControls } from "@/src/components/dashboard/PageControls";
+
 import {
   useGetMyScheduleViewingQuery,
   useCancelScheduleViewingMutation,
@@ -18,7 +20,6 @@ import {
   Phone,
   Mail,
   User,
-  ArrowRight,
   AlertTriangle,
 } from "lucide-react";
 
@@ -51,7 +52,8 @@ interface ScheduleViewing {
 }
 
 const ScheduleViewingPage = () => {
-  const { data, isLoading, refetch } = useGetMyScheduleViewingQuery({});
+  const [page, setPage] = useState(1);
+  const { currentData: data, isFetching } = useGetMyScheduleViewingQuery({ page, limit: 10 });
   const [cancelScheduleViewing, { isLoading: isCancelling }] = useCancelScheduleViewingMutation();
   const [selectedViewing, setSelectedViewing] = useState<ScheduleViewing | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -72,7 +74,6 @@ const ScheduleViewingPage = () => {
     if (viewingToCancel) {
       try {
         await cancelScheduleViewing(viewingToCancel).unwrap();
-        refetch();
         setShowCancelModal(false);
         setViewingToCancel(null);
       } catch (error) {
@@ -135,7 +136,7 @@ const ScheduleViewingPage = () => {
 
       {/* Viewings List */}
       <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
-        {isLoading ? (
+        {isFetching && !data ? (
           <div className="flex flex-col items-center justify-center py-16">
             <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
             <p className="text-[#235C47]/70">Loading scheduled viewings...</p>
@@ -230,6 +231,8 @@ const ScheduleViewingPage = () => {
           </div>
         )}
       </div>
+
+      {data && <PageControls page={page} totalPages={data.pagination.totalPages} onChange={setPage} />}
 
       {/* Viewing Details Modal */}
       {showModal && selectedViewing && (

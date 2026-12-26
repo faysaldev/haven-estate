@@ -1,3 +1,4 @@
+import { getPolicy } from "@/lib/policies";
 import { Metadata } from "next";
 import TermsConditions from "@/src/Page/TermsConditions/TermsConditions";
 
@@ -23,6 +24,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TermsConditionsPage() {
-  return <TermsConditions />;
+export default async function TermsConditionsPage() {
+  return <TermsConditions content={await getPolicy("terms-conditions")} />;
 }

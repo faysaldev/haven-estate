@@ -33,6 +33,7 @@ export const BookingCard = ({
             variant="outline"
             size="sm"
             className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10 hover:text-[#235C47]"
+            aria-label="Delete booking"
             onClick={() => onDelete(booking.id)}
           >
             <Trash2 className="w-4 h-4" />
@@ -101,6 +102,7 @@ export const BookingCard = ({
         {booking.status === "pending" && (
           <BookingActions
             bookingId={booking.id}
+            awaitingPayment={booking.awaitingPayment}
             onStatusChange={onStatusChange}
           />
         )}

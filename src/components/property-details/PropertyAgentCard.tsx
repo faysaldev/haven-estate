@@ -56,7 +56,7 @@ export const PropertyAgentCard = ({ property }: PropertyAgentCardProps) => {
 
       <CardContent className="p-6 space-y-6">
         {/* Agent Info */}
-        <div className="flex items-start gap-4 p-4 bg-[#F9F7F6] rounded-xl">
+        {property.agent && <div className="flex items-start gap-4 p-4 bg-[#F9F7F6] rounded-xl">
           <div className="w-14 h-14 rounded-xl bg-[#235C47]/10 flex items-center justify-center flex-shrink-0">
             <User className="w-7 h-7 text-[#235C47]" />
           </div>
@@ -83,7 +83,7 @@ export const PropertyAgentCard = ({ property }: PropertyAgentCardProps) => {
               </span>
             </a>
           </div>
-        </div>
+        </div>}
 
         {/* Action Buttons */}
         <div className="space-y-3">

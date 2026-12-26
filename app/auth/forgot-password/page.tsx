@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForgetPasswordMutation, useResitPasswordMutation } from "@/src/redux/features/auth/authApi";
+import { useForgetPasswordMutation, useResetPasswordMutation } from "@/src/redux/features/auth/authApi";
 import { toast } from "sonner";
 import FormInput from "@/src/components/Auth/FormInput";
 import { Mail, ArrowRight, ArrowLeft, KeyRound, Loader2, CheckCircle } from "lucide-react";
@@ -18,7 +18,7 @@ const ForgotPasswordPage = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sendCode, { isLoading }] = useForgetPasswordMutation();
-  const [resetPassword, { isLoading: saving }] = useResitPasswordMutation();
+  const [resetPassword, { isLoading: saving }] = useResetPasswordMutation();
   const [code, setCode] = useState("");
   const [newPassword, setPassword] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);

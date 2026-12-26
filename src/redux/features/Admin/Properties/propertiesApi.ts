@@ -1,30 +1,33 @@
+import type { Property } from "@/src/utils/properties";
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 
 const propertiesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    createProperties: builder.mutation({
+    createProperties: builder.mutation<Property, FormData>({
       query: (propertiesBody) => ({
         url: "/properties",
         method: "POST",
         body: propertiesBody,
       }),
 
-      invalidatesTags: ["properties"],
+      transformResponse: (response: { data: Property }) => response.data,
+      invalidatesTags: ["properties", "activity"],
     }),
-    updateProperties: builder.mutation({
+    updateProperties: builder.mutation<Property, { id: string; data: FormData }>({
       query: ({ id, data }) => ({
         url: `/properties/${id}`,
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: ["properties"],
+      transformResponse: (response: { data: Property }) => response.data,
+      invalidatesTags: ["properties", "activity"],
     }),
     deleteProperties: builder.mutation({
       query: (propertiesId) => ({
         url: `/properties/${propertiesId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["properties"],
+      invalidatesTags: ["properties", "activity"],
     }),
     getProperties: builder.query({
       query: (params) => ({
@@ -42,6 +45,7 @@ const propertiesApi = baseApi.injectEndpoints({
         params: params || {},
       }),
       transformResponse: (response) => response.data,
+      providesTags: ["properties"],
     }),
     getAdminProperties: builder.query({
       query: (params) => ({
@@ -49,11 +53,12 @@ const propertiesApi = baseApi.injectEndpoints({
         method: "GET",
         params: params || {},
       }),
+      transformResponse: (response) => response.data,
       providesTags: ["properties"],
     }),
     getSingleProperties: builder.query({
       query: (propertyId) => ({
-        url: `/properties/${propertyId}`,
+        url: `/properties/${encodeURIComponent(propertyId)}`,
         method: "GET",
       }),
       transformResponse: (response) => response.data,

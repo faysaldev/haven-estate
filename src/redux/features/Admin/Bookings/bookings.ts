@@ -1,17 +1,26 @@
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 
-const buyersApi = baseApi.injectEndpoints({
+const adminBookingsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    deleteRequest: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/request-info/${id}`, method: "DELETE" }),
+      invalidatesTags: ["requestInfo", "activity", "properties"],
+    }),
+    deleteBooking: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/bookings/${id}`, method: "DELETE" }),
+      invalidatesTags: ["bookingView", "activity", "properties"],
+    }),
     updateScheduleViewing: builder.mutation({
       query: ({ id, status }) => ({
         url: `/schedule-views/${id}/status`,
         method: "PATCH",
         body: { status },
       }),
-      invalidatesTags: ["scheduleView"],
+      invalidatesTags: ["scheduleView", "activity", "properties"],
     }),
     getAllScheduleViewing: builder.query({
-      query: () => ({
+      query: (params) => ({
+        params,
         url: "/schedule-views",
         method: "GET",
       }),
@@ -24,7 +33,7 @@ const buyersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { status: "Cancelled" },
       }),
-      invalidatesTags: ["scheduleView"],
+      invalidatesTags: ["scheduleView", "activity", "properties"],
     }),
 
     deleteScheduleViewing: builder.mutation({
@@ -32,7 +41,7 @@ const buyersApi = baseApi.injectEndpoints({
         url: `/schedule-views/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["scheduleView"],
+      invalidatesTags: ["scheduleView", "activity", "properties"],
     }),
     updateRequestViewing: builder.mutation({
       query: ({ id, body }) => ({
@@ -40,10 +49,11 @@ const buyersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: body,
       }),
-      invalidatesTags: ["requestInfo"],
+      invalidatesTags: ["requestInfo", "activity", "properties"],
     }),
     getAllRequestViewing: builder.query({
-      query: () => ({
+      query: (params) => ({
+        params,
         url: "/request-info",
         method: "GET",
       }),
@@ -54,9 +64,9 @@ const buyersApi = baseApi.injectEndpoints({
       query: (params) => ({
         url: "/bookings",
         method: "GET",
-        params, // Pass pagination parameters
+        params,
       }),
-      transformResponse: (res) => res?.data, // Return full response to access pagination data
+      transformResponse: (res) => res.data,
       providesTags: ["bookingView"],
     }),
     updateBookingRequest: builder.mutation({
@@ -65,12 +75,14 @@ const buyersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { status },
       }),
-      invalidatesTags: ["bookingView"],
+      invalidatesTags: ["bookingView", "activity", "properties"],
     }),
   }),
 });
 
 export const {
+  useDeleteBookingMutation,
+  useDeleteRequestMutation,
   useUpdateScheduleViewingMutation,
   useGetAllScheduleViewingQuery,
   useAdminCancelScheduleViewingMutation,
@@ -79,4 +91,4 @@ export const {
   useGetAllBookingRequestQuery,
   useUpdateBookingRequestMutation,
   useDeleteScheduleViewingMutation,
-} = buyersApi;
+} = adminBookingsApi;

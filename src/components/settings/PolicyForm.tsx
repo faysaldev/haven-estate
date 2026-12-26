@@ -1,31 +1,21 @@
 import { Button } from "@/src/components/ui/button";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Save, Loader2 } from "lucide-react";
-import { useState } from "react";
 
 interface PolicyFormProps {
   title: string;
   content: string;
   placeholder: string;
-  onSave: (content: string) => void;
+  isSaving: boolean;
+  onSave: () => void;
   onChange: (content: string) => void;
 }
 
-export const PolicyForm = ({ title, content, placeholder, onSave, onChange }: PolicyFormProps) => {
-  const [isSaving, setIsSaving] = useState(false);
-
-  const handleSave = async () => {
-    setIsSaving(true);
-    try {
-      await onSave(content);
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
+export const PolicyForm = ({ title, isSaving, content, placeholder, onSave, onChange }: PolicyFormProps) => {
   return (
     <div className="space-y-6">
       <Textarea
+        aria-label={title}
         value={content}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -33,7 +23,7 @@ export const PolicyForm = ({ title, content, placeholder, onSave, onChange }: Po
       />
       <div className="pb-4">
         <Button
-          onClick={handleSave}
+          onClick={onSave}
           disabled={isSaving}
           className="bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-105 active:scale-95 transition-all duration-300 rounded-xl px-6 py-2.5 h-auto"
         >

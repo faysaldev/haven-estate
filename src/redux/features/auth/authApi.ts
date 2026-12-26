@@ -29,7 +29,7 @@ const authApi = baseApi.injectEndpoints({
       }),
     }),
 
-    resitPassword: builder.mutation({
+    resetPassword: builder.mutation({
       query: (data) => ({
         url: `/auth/reset-password`,
         method: "POST",
@@ -37,7 +37,7 @@ const authApi = baseApi.injectEndpoints({
       }),
     }),
 
-    changePassword: builder.mutation({
+    changePassword: builder.mutation<unknown, { oldPassword: string; newPassword: string }>({
       query: (data) => ({
         url: `/auth/change-password`,
         method: "POST",
@@ -59,12 +59,6 @@ const authApi = baseApi.injectEndpoints({
       }),
     }),
 
-    checkUserExist: builder.mutation({
-      query: ({ email }) => ({
-        url: `/auth//check-user/${email}`,
-        method: "GET",
-      }),
-    }),
   }),
 });
 
@@ -73,9 +67,8 @@ export const {
   useLogoutMutation,
   useRegisterMutation,
   useForgetPasswordMutation,
-  useResitPasswordMutation,
+  useResetPasswordMutation,
   useChangePasswordMutation,
   useVerifyEmailMutation,
   useResendVerificationMutation,
-  useCheckUserExistMutation,
 } = authApi;

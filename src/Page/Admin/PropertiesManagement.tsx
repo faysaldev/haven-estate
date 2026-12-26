@@ -31,15 +31,15 @@ const PropertiesManagement = () => {
   const [deleteProperties, { isLoading: isDeleting }] =
     useDeletePropertiesMutation();
   const {
-    data: allProperties,
-    isLoading,
+    currentData: allProperties,
+    isFetching,
     isError,
   } = useGetAdminPropertiesQuery({
     page: currentPage,
     limit: 10,
   });
 
-  const pagination = allProperties?.data?.pagination || {
+  const pagination = allProperties?.pagination || {
     currentPage: 1,
     totalPages: 1,
     totalItems: 0,
@@ -74,6 +74,7 @@ const PropertiesManagement = () => {
     if (propertyToDelete) {
       try {
         await deleteProperties(propertyToDelete).unwrap();
+        if (currentPage > 1 && allProperties?.data.length === 1) setCurrentPage(currentPage - 1);
         setDeleteModalOpen(false);
         setPropertyToDelete(null);
       } catch (error) {
@@ -100,7 +101,7 @@ const PropertiesManagement = () => {
     }
   };
 
-  if (isLoading) {
+  if (isFetching && !allProperties) {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
@@ -218,7 +219,7 @@ const PropertiesManagement = () => {
       {/* Properties List */}
       <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
         <PropertyList
-          properties={allProperties?.data?.data || []}
+          properties={allProperties?.data || []}
           onEdit={handleEdit}
           onDelete={handleDelete}
         />

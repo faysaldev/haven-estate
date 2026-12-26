@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useRef, ChangeEvent, KeyboardEvent } from "react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -12,7 +11,6 @@ import {
   SelectValue,
 } from "@/src/components/ui/select";
 import { Property } from "@/src/utils/properties";
-import { AgentsResponse } from "./Agent";
 import {
   useCreatePropertiesMutation,
   useUpdatePropertiesMutation,
@@ -37,12 +35,11 @@ export const PropertyForm = ({
     data: allAgents,
     isLoading: agentsLoading,
     isError: agentsError,
-  } = useGetAgentsQuery({});
-  const [selectedAgentId, setSelectedAgentId] = useState(
-    property?.agent?._id || ""
-  );
-  const [createProperties] = useCreatePropertiesMutation();
-  const [updateProperty] = useUpdatePropertiesMutation();
+  } = useGetAgentsQuery();
+  const originalAgentId = typeof property?.agent === "string" ? property.agent : property?.agent?._id;
+  const [selectedAgentId, setSelectedAgentId] = useState(originalAgentId ?? "");
+  const [createProperties, { isLoading: creating }] = useCreatePropertiesMutation();
+  const [updateProperty, { isLoading: updating }] = useUpdatePropertiesMutation();
 
   const [title, setTitle] = useState(property?.title || "");
   const [price, setPrice] = useState(property?.price?.toString() || "");
@@ -60,9 +57,8 @@ export const PropertyForm = ({
   const [featureInput, setFeatureInput] = useState("");
   const [features, setFeatures] = useState<string[]>(property?.features || []);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
-  const [imagePreviews, setImagePreviews] = useState<string[]>(
-    property?.images || (property?.image ? [property.image] : [])
-  );
+  const originalImages = property?.images || (property?.image ? [property.image] : []);
+  const [imagePreviews, setImagePreviews] = useState<string[]>(originalImages);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -111,7 +107,9 @@ export const PropertyForm = ({
 
     // Remove the preview and file
     newImagePreviews.splice(index, 1);
-    newImageFiles.splice(index, 1);
+    // Existing URLs precede local files. Only local previews have a File entry.
+    const fileIndex = index - (imagePreviews.length - imageFiles.length);
+    if (fileIndex >= 0) newImageFiles.splice(fileIndex, 1);
 
     setImagePreviews(newImagePreviews);
     setImageFiles(newImageFiles);
@@ -154,151 +152,36 @@ export const PropertyForm = ({
       return;
     }
 
-    // Find the selected agent
-    const selectedAgent = allAgents.find(
-      (agent: any) => agent._id === selectedAgentId
-    );
-
-    if (!selectedAgent) {
+    if (!allAgents?.some(agent => agent._id === selectedAgentId)) {
       alert("Please select an agent");
       return;
     }
 
-    // If editing, log the changes
-    if (isEditing && property) {
-      const changes: Record<string, any> = {};
-
-      if (title !== property.title) changes.title = title;
-      if (price !== property.price?.toString()) changes.price = price;
-      if (location !== property.location) changes.location = location;
-      if (type !== property.type) changes.type = type;
-      if (status !== property.status) changes.status = status;
-      if (bedrooms !== property.bedrooms?.toString())
-        changes.bedrooms = bedrooms;
-      if (bathrooms !== property.bathrooms?.toString())
-        changes.bathrooms = bathrooms;
-      if (area !== property.area?.toString()) changes.area = area;
-      if (description !== property.description)
-        changes.description = description;
-      if (JSON.stringify(features) !== JSON.stringify(property.features))
-        changes.features = features;
-      if (selectedAgentId !== property.agent?._id)
-        changes.agent = selectedAgent._id;
-
-      // Check if images have changed
-      if (imageFiles.length > 0) {
-        changes.images = imageFiles; // New images added
-      } else if (
-        JSON.stringify(imagePreviews) !==
-        JSON.stringify(
-          property?.images || (property?.image ? [property.image] : [])
-        )
-      ) {
-        changes.images = imagePreviews; // Images were modified
+    const data = new FormData();
+    const fields = { title, price, location, type, status, bedrooms, bathrooms, area, description };
+    for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+      if (!property || fields[key] !== String(property[key] ?? "")) {
+        data.append(key, fields[key]);
       }
-
     }
+    if (!property || JSON.stringify(features) !== JSON.stringify(property.features)) {
+      data.append("features", JSON.stringify(features));
+    }
+    if (selectedAgentId !== originalAgentId) data.append("agent", selectedAgentId);
+    if (property && (imageFiles.length || imagePreviews.length !== originalImages.length)) {
+      data.append("retainedImages", JSON.stringify(imagePreviews.slice(0, imagePreviews.length - imageFiles.length)));
+    }
+    for (const file of imageFiles) data.append("image", file);
 
     try {
-      if (isEditing && property) {
-        // For updates, only send changed fields
-        const formData = new FormData();
-        const changes: Record<string, any> = {};
-
-        if (title !== property.title) {
-          formData.append("title", title);
-          changes.title = title;
-        }
-        if (price !== property.price?.toString()) {
-          formData.append("price", price);
-          changes.price = price;
-        }
-        if (location !== property.location) {
-          formData.append("location", location);
-          changes.location = location;
-        }
-        if (type !== property.type) {
-          formData.append("type", type);
-          changes.type = type;
-        }
-        if (status !== property.status) {
-          formData.append("status", status);
-          changes.status = status;
-        }
-        if (bedrooms !== property.bedrooms?.toString()) {
-          formData.append("bedrooms", bedrooms);
-          changes.bedrooms = bedrooms;
-        }
-        if (bathrooms !== property.bathrooms?.toString()) {
-          formData.append("bathrooms", bathrooms);
-          changes.bathrooms = bathrooms;
-        }
-        if (area !== property.area?.toString()) {
-          formData.append("area", area);
-          changes.area = area;
-        }
-        if (description !== property.description) {
-          formData.append("description", description);
-          changes.description = description;
-        }
-        if (JSON.stringify(features) !== JSON.stringify(property.features)) {
-          formData.append("features", JSON.stringify(features));
-          changes.features = features;
-        }
-        if (selectedAgentId !== property.agent?._id) {
-          formData.append("agent", selectedAgent._id);
-          changes.agent = selectedAgent._id;
-        }
-
-        // Check if images have changed
-        if (imageFiles.length > 0) {
-          // New images added
-          imageFiles.forEach((file) => {
-            formData.append("image", file);
-          });
-          changes.images = imageFiles;
-        } else if (
-          JSON.stringify(imagePreviews) !==
-          JSON.stringify(
-            property?.images || (property?.image ? [property.image] : [])
-          )
-        ) {
-          // Images were modified (some removed)
-          changes.images = imagePreviews;
-        }
-
-        // Call the updateProperty mutation with only changed fields
-        const result = await updateProperty({
-          id: property._id,
-          data: formData,
-        }).unwrap();
-        onSave(result); // Call onSave with the updated property
-      } else {
-        // For creates, send all fields
-        const formData = new FormData();
-
-        // Add text fields to FormData
-        formData.append("title", title);
-        formData.append("price", price);
-        formData.append("location", location);
-        formData.append("type", type);
-        formData.append("status", status);
-        formData.append("bedrooms", bedrooms);
-        formData.append("bathrooms", bathrooms);
-        formData.append("area", area);
-        formData.append("description", description);
-        formData.append("features", JSON.stringify(features));
-        formData.append("agent", selectedAgent._id);
-
-        // Add image files to FormData
-        imageFiles.forEach((file) => {
-          formData.append("image", file);
-        });
-
-        // Call the createProperties mutation
-        const result = await createProperties(formData).unwrap();
-        onSave(result); // Call onSave with the created property
+      if (property && !data.keys().next().value) {
+        onSave(property);
+        return;
       }
+      const saved = property
+        ? await updateProperty({ id: property._id, data }).unwrap()
+        : await createProperties(data).unwrap();
+      onSave(saved);
     } catch (error) {
       console.error(
         isEditing ? "Failed to update property:" : "Failed to create property:",
@@ -313,7 +196,7 @@ export const PropertyForm = ({
   };
 
   if (agentsLoading) return <div>Loading agents...</div>;
-  if (agentsError) return <div>Error loading agents</div>;
+  if (agentsError || !allAgents) return <div>Error loading agents</div>;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -436,7 +319,7 @@ export const PropertyForm = ({
               ref={fileInputRef}
               onChange={handleImageChange}
               className="hidden"
-              accept="image/*"
+              accept="image/jpeg,image/png"
               multiple
             />
           </div>
@@ -523,7 +406,7 @@ export const PropertyForm = ({
             <SelectValue placeholder="Select an agent" />
           </SelectTrigger>
           <SelectContent className="bg-white border-[#235C47]/20">
-            {allAgents.map((agent: AgentsResponse) => (
+            {allAgents.map((agent) => (
               <SelectItem key={agent._id} value={agent._id}>
                 {agent.name} - {agent.email?.trim()}
               </SelectItem>
@@ -543,6 +426,7 @@ export const PropertyForm = ({
         </Button>
         <Button
           type="submit"
+          disabled={creating || updating}
           className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
         >
           {isEditing ? "Update Property" : "Add Property"}

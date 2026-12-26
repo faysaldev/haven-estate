@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+import { useState } from "react";
+import { PageControls } from "@/src/components/dashboard/PageControls";
 import { ViewingList } from "@/src/components/viewings/ViewingList";
 import {
   useDeleteScheduleViewingMutation,
@@ -14,13 +16,14 @@ import {
 } from "lucide-react";
 
 const ViewingsManagement = () => {
+  const [page, setPage] = useState(1);
   const {
-    data: scheduledView,
-    isLoading,
+    currentData: scheduledView,
+    isFetching,
     isError,
-  } = useGetAllScheduleViewingQuery({});
+  } = useGetAllScheduleViewingQuery({ page, limit: 10 });
   const [updateScheduleView] = useUpdateScheduleViewingMutation();
-  const [deleteSheduleView] = useDeleteScheduleViewingMutation();
+  const [deleteScheduleView] = useDeleteScheduleViewingMutation();
 
   const scheduledViewings =
     scheduledView?.data?.map((view: any) => ({
@@ -53,14 +56,15 @@ const ViewingsManagement = () => {
 
   const handleDelete = async (id: string) => {
     try {
-      await deleteSheduleView(id).unwrap();
+      await deleteScheduleView(id).unwrap();
+      if (page > 1 && scheduledViewings.length === 1) setPage(page - 1);
       toast.success("Viewing deleted successfully!");
     } catch (error: any) {
       toast.error(error?.data?.error || "Failed to delete viewing");
     }
   };
 
-  if (isLoading) {
+  if (isFetching && !scheduledView) {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
@@ -132,7 +136,7 @@ const ViewingsManagement = () => {
           <div className="flex items-center gap-4">
             <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
               <p className="text-xs text-white/60">Total Viewings</p>
-              <p className="text-2xl font-bold">{scheduledViewings.length}</p>
+              <p className="text-2xl font-bold">{scheduledView?.pagination.totalItems ?? scheduledViewings.length}</p>
             </div>
           </div>
         </div>
@@ -146,6 +150,7 @@ const ViewingsManagement = () => {
           onDelete={handleDelete}
         />
       </div>
+      <PageControls page={page} totalPages={scheduledView?.pagination.totalPages ?? 0} onChange={setPage} />
     </div>
   );
 };

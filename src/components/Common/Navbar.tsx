@@ -3,7 +3,7 @@ import { Button } from "@/src/components/ui/button";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { Home, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
 import { throttle } from "@/src/utils/helpers";

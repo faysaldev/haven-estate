@@ -305,7 +305,7 @@ const Dashboard = () => {
                 >
                   <div className="relative">
                     <Image
-                      src={property.image || "/placeholder-property.jpg"}
+                      src={property.image || "/cta.jpg"}
                       alt={property.title}
                       className="w-16 h-16 rounded-xl object-cover"
                       width={64}

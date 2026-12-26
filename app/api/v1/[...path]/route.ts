@@ -30,7 +30,7 @@ async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...
   if (type) headers.set("content-type", type);
   const target = new URL(route, apiBase());
   target.search = request.nextUrl.search;
-  const logout = route === "auth/logout" && request.method === "POST";
+  const logout = route.toLowerCase() === "auth/logout" && request.method === "POST";
   const responseHeaders = { "Cache-Control": "private, no-store" };
   try {
     const upstream = await fetch(target, {
@@ -44,7 +44,7 @@ async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...
     if (login) {
       answer.cookies.set(cookieName, payload.data.accessToken,
         { ...cookie, expires: new Date(payload.data.expiresAt) });
-    } else if (logout || (token && upstream.status === 401 && !route.startsWith("auth/"))) {
+    } else if (logout || (route.toLowerCase() === "auth/change-password" && upstream.ok) || (token && upstream.status === 401 && !route.startsWith("auth/"))) {
       answer.cookies.set(cookieName, "", { ...cookie, maxAge: 0 });
     }
     return answer;

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useState } from "react";
 import { BookingList } from "@/src/components/booking-management/BookingList";
 import {
+  useDeleteBookingMutation,
   useGetAllBookingRequestQuery,
   useUpdateBookingRequestMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
@@ -17,10 +18,11 @@ import {
 
 const BookingsManagement = () => {
   const [page, setPage] = useState(1);
+  const [remove] = useDeleteBookingMutation();
 
   const {
-    data: bookingViewing,
-    isLoading,
+    currentData: bookingViewing,
+    isFetching,
     isError,
   } = useGetAllBookingRequestQuery({ page, limit: 10 });
   const [updateBookingView] = useUpdateBookingRequestMutation();
@@ -52,6 +54,7 @@ const BookingsManagement = () => {
         ? new Date(booking.date).toISOString().split("T")[0]
         : "",
       amount: booking.amount,
+      awaitingPayment: booking.awaitingPayment,
       status: mapStatus(booking.status),
       createdAt: booking.createdAt,
     })) || [];
@@ -74,13 +77,18 @@ const BookingsManagement = () => {
     }
   };
 
-  const handleDelete = () => {
-    if (confirm("Are you sure you want to delete this booking?")) {
-      console.log("Delete functionality would go here");
+  const handleDelete = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this booking?")) return;
+    try {
+      await remove(id).unwrap();
+      if (page > 1 && bookings.length === 1) setPage(page - 1);
+      toast.success("Booking deleted.");
+    } catch {
+      toast.error("Could not delete this booking. Try again.");
     }
   };
 
-  if (isLoading) {
+  if (isFetching && !bookingViewing) {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}

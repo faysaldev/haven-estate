@@ -2,6 +2,7 @@ import { Button } from "@/src/components/ui/button";
 
 interface BookingActionsProps {
   bookingId: string;
+  awaitingPayment: boolean;
   onStatusChange: (
     id: string,
     status: "pending" | "confirmed" | "completed" | "cancelled"
@@ -10,6 +11,7 @@ interface BookingActionsProps {
 
 export const BookingActions = ({
   bookingId,
+  awaitingPayment,
   onStatusChange,
 }: BookingActionsProps) => {
   return (
@@ -21,12 +23,16 @@ export const BookingActions = ({
       >
         Cancel Booking
       </Button>
-      <Button
-        className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
-        onClick={() => onStatusChange(bookingId, "confirmed")}
-      >
-        Confirm Booking
-      </Button>
+      {awaitingPayment ? (
+        <span className="self-center text-sm text-[#235C47]">Awaiting payment</span>
+      ) : (
+        <Button
+          className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+          onClick={() => onStatusChange(bookingId, "confirmed")}
+        >
+          Confirm Booking
+        </Button>
+      )}
     </div>
   );
 };

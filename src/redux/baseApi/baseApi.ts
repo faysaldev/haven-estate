@@ -11,7 +11,8 @@ export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: async (args, api, options) => {
     const result = await request(args, api, options);
-    if (result.error?.status === 401 && api.endpoint !== "login") {
+    if ((result.error?.status === 401 && api.endpoint !== "login") ||
+        (api.endpoint === "changePassword" && !result.error)) {
       api.dispatch(logout());
       api.dispatch(baseApi.util.resetApiState());
     }
@@ -26,6 +27,7 @@ export const baseApi = createApi({
     "requestInfo",
     "scheduleView",
     "bookingView",
+    "activity",
   ],
   endpoints: () => ({}),
 });

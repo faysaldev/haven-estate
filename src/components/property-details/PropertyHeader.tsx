@@ -36,7 +36,7 @@ export const PropertyHeader = ({ property }: PropertyHeaderProps) => {
           {property.type}
         </Badge>
 
-        {property.impressions && property.impressions > 100 && (
+        {(property.views ?? 0) > 100 && (
           <Badge className="px-4 py-2 text-sm font-medium bg-rose-50 text-rose-600 border border-rose-200">
             <TrendingUp className="w-3.5 h-3.5 mr-1.5" />
             Popular

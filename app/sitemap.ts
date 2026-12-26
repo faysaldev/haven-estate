@@ -1,22 +1,29 @@
+import { apiBase } from "@/lib/session";
 import { MetadataRoute } from "next";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
 
-// Function to fetch all property IDs for dynamic sitemap generation
 async function getPropertyIds(): Promise<string[]> {
+  const ids = new Set<string>();
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://haven-server.vercel.app/api/v1";
-    const response = await fetch(`${apiUrl}/property`, {
-      next: { revalidate: 3600 }, // Revalidate every hour
-    });
-
-    if (!response.ok) return [];
-
-    const data = await response.json();
-    return data?.data?.map((property: { _id: string }) => property._id) || [];
+    let page = 1;
+    while (true) {
+      const url = new URL(`properties?page=${page}&limit=100`, apiBase());
+      const response = await fetch(url, { next: { revalidate: 3600 } });
+      if (!response.ok) break;
+      const { data } = await response.json();
+      if (!Array.isArray(data?.data) || !data.data.length) break;
+      const previousSize = ids.size;
+      for (const property of data.data) {
+        if (typeof property._id === "string") ids.add(property._id);
+      }
+      if (ids.size === previousSize || !(page < data.pagination?.totalPages)) break;
+      page++;
+    }
   } catch {
-    return [];
+    // Static pages and already loaded listings remain available if the API is offline.
   }
+  return [...ids];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -158,7 +158,8 @@ export const BookPropertyDialog = ({
                 className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
                 placeholder="Enter amount"
                 min="1"
-                max={property.price.toString()}
+                step="0.01"
+                max={Math.min(property.price, 999999.99)}
                 required
               />
             </div>

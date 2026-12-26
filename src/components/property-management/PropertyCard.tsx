@@ -20,7 +20,7 @@ export const PropertyCard = ({
         <div className="flex gap-6">
           <div className="relative w-48 h-32 flex-shrink-0">
             <Image
-              src={property.images[0]}
+              src={property.images?.[0] || property.image || "/cta.jpg"}
               alt={property.title}
               className="w-full h-full object-cover rounded-lg"
               fill
@@ -66,7 +66,7 @@ export const PropertyCard = ({
             </div>
             <div className="flex items-center gap-2 text-sm text-[#235C47]/70">
               <Eye className="w-4 h-4" />
-              <span>{property?.impressions} views</span>
+              <span>{property.views ?? 0} views</span>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { getPolicy } from "@/lib/policies";
 import { Metadata } from "next";
 import PrivacyPolicy from "@/src/Page/PrivacyPolicy/PrivacyPolicy";
 
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   },
 };
 
-const PrivacyPolicyPage = () => {
-  return <PrivacyPolicy />;
+const PrivacyPolicyPage = async () => {
+  return <PrivacyPolicy content={await getPolicy("privacy-policy")} />;
 };
 
 export default PrivacyPolicyPage;
