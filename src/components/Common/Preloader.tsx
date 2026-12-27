@@ -1,39 +1,12 @@
-"use client";
+import { BrandLogo } from "./BrandLogo";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-
-const Preloader = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    // Hide preloader after a minimum time to ensure smooth transition
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 3000); // Minimum 1.5 seconds to show the preloader
-
-    return () => clearTimeout(timer);
-  }, [pathname]); // Re-run when route changes
-
-  if (!isLoading) return null;
-
+export default function Preloader() {
   return (
-    <div className="fixed inset-0 z-[9999] bg-white flex items-center justify-center">
-      <div className="w-[500px] h-[400px] flex items-center justify-center">
-        <video
-          autoPlay
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-          onEnded={() => {}}
-        >
-          <source src="/preloader.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[9999] grid place-items-center bg-white motion-reduce:hidden motion-safe:animate-[haven-intro_700ms_ease-out_forwards]"
+    >
+      <BrandLogo className="w-64 sm:w-80" />
     </div>
   );
-};
-
-export default Preloader;
+}

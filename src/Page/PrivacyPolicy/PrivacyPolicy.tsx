@@ -24,7 +24,7 @@ const PrivacyPolicy = ({ content }: { content: string | null }) => {
       number: "1",
       title: "Introduction",
       content:
-        'Haven Estates ("us", "we", or "our") operates the Haven Estates website and mobile application (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.',
+        'Haven Estate ("us", "we", or "our") operates the Haven Estate website and mobile application (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.',
     },
     {
       icon: Database,
@@ -45,7 +45,7 @@ const PrivacyPolicy = ({ content }: { content: string | null }) => {
       icon: User,
       number: "3",
       title: "How We Use Your Data",
-      content: "Haven Estates uses the collected data for various purposes:",
+      content: "Haven Estate uses the collected data for various purposes:",
       list: [
         "To provide and maintain our Service",
         "To notify you about changes to our Service",
@@ -248,7 +248,7 @@ const PrivacyPolicy = ({ content }: { content: string | null }) => {
               {/* CTA */}
               <div className="mt-8 sm:mt-12 text-center">
                 <p className="text-sm sm:text-base text-[#235C47]/60 mb-4 sm:mb-6 px-4">
-                  By using Haven Estates, you acknowledge that you have read and understood this Privacy Policy.
+                  By using Haven Estate, you acknowledge that you have read and understood this Privacy Policy.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                   <Link

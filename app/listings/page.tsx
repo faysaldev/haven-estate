@@ -17,26 +17,27 @@ export const metadata: Metadata = {
     "real estate listings",
   ],
   openGraph: {
-    title: "Property Listings | Haven Estates",
+    title: "Property Listings | Haven Estate",
     description:
       "Explore premium properties for sale and rent. Houses, apartments, condos, and land in Bangladesh's best locations.",
     url: `${siteUrl}/listings`,
     type: "website",
+    siteName: "Haven Estate",
     images: [
       {
-        url: `${siteUrl}/og-listings.jpg`,
+        url: `${siteUrl}/social/listings.png`,
         width: 1200,
         height: 630,
-        alt: "Haven Estates Property Listings",
+        alt: "Haven Estate Property Listings",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Property Listings | Haven Estates",
+    title: "Property Listings | Haven Estate",
     description:
       "Explore premium properties for sale and rent in Bangladesh.",
-    images: [`${siteUrl}/og-listings.jpg`],
+    images: [`${siteUrl}/social/listings.png`],
   },
   alternates: {
     canonical: `${siteUrl}/listings`,

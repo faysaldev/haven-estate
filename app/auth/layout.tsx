@@ -2,13 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Home, Building2, Shield, Star, ChevronRight } from "lucide-react";
+import { BrandLogo } from "@/src/components/Common/BrandLogo";
+import { Building2, Shield, Star, ChevronRight } from "lucide-react";
 
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-screen bg-[#F9F7F6]">
       {/* Left Side - Decorative Panel (Hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-[#235C47] via-[#1a4a38] to-[#0f2e23]">
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-haven-deep via-haven-navy to-[#081e35]">
         {/* Animated background patterns */}
         <div className="absolute inset-0">
           {/* Gradient orbs */}
@@ -29,11 +30,8 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
-              <Home className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-sans font-bold text-white">Haven Estate</span>
+          <Link href="/" className="inline-flex shrink-0 items-center">
+            <BrandLogo inverted className="w-60" />
           </Link>
 
           {/* Main content */}
@@ -106,12 +104,9 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
       {/* Right Side - Auth Form */}
       <div className="flex-1 flex flex-col">
         {/* Mobile header */}
-        <div className="lg:hidden p-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-[#235C47] flex items-center justify-center">
-              <Home className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-xl font-sans font-bold text-[#235C47]">Haven Estate</span>
+        <div className="lg:hidden p-4 sm:p-6 flex items-center justify-between gap-2">
+          <Link href="/" className="inline-flex shrink-0 items-center">
+            <BrandLogo className="w-36 sm:w-48" />
           </Link>
           <Link
             href="/"

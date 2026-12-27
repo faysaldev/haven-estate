@@ -130,7 +130,7 @@ const About = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-6 border border-white/20 animate-fade-in-down">
-                About Haven Estates
+                About Haven Estate
               </span>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-sans font-bold mb-6 animate-fade-in-up">
                 Building Dreams,
@@ -160,7 +160,7 @@ const About = () => {
                     Making Real Estate Simple & Accessible
                   </h2>
                   <p className="text-lg text-[#235C47]/80 leading-relaxed">
-                    At Haven Estates, we{`'`}re committed to making real estate
+                    At Haven Estate, we{`'`}re committed to making real estate
                     simple, transparent, and accessible for everyone. We believe
                     that finding your dream property should be an exciting
                     journey, not a stressful process.

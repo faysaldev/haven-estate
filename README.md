@@ -1,10 +1,10 @@
-# Haven Estates - Premium Real Estate Platform
+# Haven Estate - Premium Real Estate Platform
 
 **Live Demo**: [https://haven-estate.vercel.app](https://haven-estate.vercel.app)
 
-Haven Estates is a comprehensive real estate platform that connects property buyers, sellers, and agents in a seamless digital experience. Our platform offers advanced property search, booking capabilities, viewing scheduling, and information request features to make real estate transactions effortless.
+Haven Estate is a comprehensive real estate platform that connects property buyers, sellers, and agents in a seamless digital experience. Our platform offers advanced property search, booking capabilities, viewing scheduling, and information request features to make real estate transactions effortless.
 
-<img src="./public/haven-estate.gif" alt="Haven Estates Demo" width="100%" />
+<img src="./public/haven-estate.gif" alt="Haven Estate Demo" width="100%" />
 
 ## Features
 
@@ -159,7 +159,7 @@ This application is optimized for deployment on Vercel:
 
 ## Contributing
 
-We welcome contributions to improve Haven Estates! Please follow these steps:
+We welcome contributions to improve Haven Estate! Please follow these steps:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)

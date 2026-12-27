@@ -618,3 +618,14 @@ body {
 .container-padding {
   @apply px-4 sm:px-6 lg:px-8;
 }
+
+@theme {
+  --color-glass-blue: #007cdb;
+  --color-haven-navy: #102f50;
+  --color-haven-deep: #005fa9;
+}
+
+@keyframes haven-intro {
+  0%, 55% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}

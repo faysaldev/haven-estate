@@ -1,6 +1,5 @@
 "use client";
 import {
-  Home,
   Mail,
   Phone,
   MapPin,
@@ -10,6 +9,7 @@ import {
   Send,
 } from "lucide-react";
 import Link from "next/link";
+import { BrandLogo } from "@/src/components/Common/BrandLogo";
 import { useState } from "react";
 
 const Footer = () => {
@@ -39,7 +39,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-[#235C47] to-[#1a4a38] text-white relative overflow-hidden">
+    <footer className="bg-gradient-to-b from-haven-navy to-[#081e35] text-white relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl" />
@@ -59,16 +59,16 @@ const Footer = () => {
             <div className="w-full md:w-auto">
               <div className="flex gap-2">
                 <div className="relative flex-1 md:w-72">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#235C47]" />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-haven-navy" />
                   <input
                     type="email"
                     placeholder="Enter your email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-[#235C47] placeholder:text-[#235C47]/50 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all duration-300"
+                    className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-haven-navy placeholder:text-haven-navy/50 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all duration-300"
                   />
                 </div>
-                <button className="px-6 py-3.5 bg-white text-[#235C47] rounded-xl font-semibold hover:bg-[#F9F7F6] transition-all duration-300 flex items-center gap-2 group shadow-lg hover:shadow-white/20">
+                <button className="px-6 py-3.5 bg-white text-haven-navy rounded-xl font-semibold hover:bg-[#F9F7F6] transition-all duration-300 flex items-center gap-2 group shadow-lg hover:shadow-white/20">
                   <span className="hidden sm:inline">Subscribe</span>
                   <Send className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
@@ -83,18 +83,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Section */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-lg">
-                <Home className="w-7 h-7 text-[#235C47]" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-sans font-bold tracking-tight">
-                  Haven
-                </span>
-                <span className="text-xs font-medium text-white/70 -mt-1 tracking-widest uppercase">
-                  Estates
-                </span>
-              </div>
+            <Link href="/" className="inline-flex shrink-0 items-center">
+              <BrandLogo inverted className="w-52" />
             </Link>
             <p className="text-white/70 leading-relaxed">
               Your trusted partner in finding the perfect property. Excellence
@@ -106,7 +96,7 @@ const Footer = () => {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white hover:text-[#235C47] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white hover:text-haven-navy flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -170,7 +160,7 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="group">
                 <div className="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300">
-                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-[#235C47] transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-haven-navy transition-all duration-300">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -186,7 +176,7 @@ const Footer = () => {
                   href="tel:+8801646177169"
                   className="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-[#235C47] transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-haven-navy transition-all duration-300">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -200,7 +190,7 @@ const Footer = () => {
                   href="mailto:faysalworkspace@gmail.com"
                   className="flex items-start gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-300"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-[#235C47] transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white group-hover:text-haven-navy transition-all duration-300">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -219,7 +209,7 @@ const Footer = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
             <p className="text-white/60 text-sm">
-              &copy; {new Date().getFullYear()} Haven Estates. All rights
+              &copy; {new Date().getFullYear()} Haven Estate. All rights
               reserved.
             </p>
             <p className="text-white/60 text-sm">

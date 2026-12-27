@@ -52,7 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const imageUrl = property.images?.[0] || property.image || `${siteUrl}/og-property.jpg`;
+  const photo = property.images?.[0] || property.image;
+  const imageUrl = photo || `${siteUrl}/social/property.png`;
   const statusText = property.status === "rent" ? "For Rent" : "For Sale";
   const priceText = property.status === "rent"
     ? `$${property.price.toLocaleString()}/month`
@@ -81,13 +82,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          ...(!photo && { width: 1200, height: 630 }),
           alt: property.title,
         },
       ],
       locale: "en_US",
-      siteName: "Haven Estates",
+      siteName: "Haven Estate",
     },
     twitter: {
       card: "summary_large_image",

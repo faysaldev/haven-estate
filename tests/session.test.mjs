@@ -75,8 +75,38 @@ test("production frontend with an isolated API", async t => {
   await t.test("listing metadata reads the published listing without counting a view", async () => {
     const page = await fetch(new URL("/listings/" + listingId, base));
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /<title>Hillside Cottage \| For Rent - \$825\/month/);
+    const html = await page.text();
+    assert.match(html, /<title>Hillside Cottage \| For Rent - \$825\/month/);
+    assert.match(html, /property="og:image"[^>]+\/social\/property\.png/);
     assert.ok(!calls.some(call => call.path === "/api/v1/properties/" + listingId));
+  });
+
+  await t.test("the manifest and share cards reference available icons and artwork", async () => {
+    const get = path => fetch(new URL(path, base));
+    const manifest = await (await get("/manifest.webmanifest")).json();
+    assert.equal(manifest.name, "Haven Estate");
+    assert.equal(manifest.theme_color, "#007CDB");
+    for (const icon of [...manifest.icons, ...manifest.shortcuts.flatMap(s => s.icons)]) {
+      const file = await get(icon.src);
+      assert.equal(file.status, 200, icon.src);
+      const png = Buffer.from(await file.arrayBuffer());
+      assert.equal(png.readUInt32BE(16) + "x" + png.readUInt32BE(20), icon.sizes);
+    }
+    for (const path of ["/favicon.ico", "/favicon.svg", "/apple-touch-icon.png", "/logo.svg", "/logo-white.svg"]) {
+      assert.equal((await get(path)).status, 200, path);
+    }
+    for (const path of ["/", "/about", "/contact", "/listings", "/privacy-policy", "/terms-conditions"]) {
+      const html = await (await get(path)).text();
+      for (const field of ["og:image", "twitter:image"]) {
+        const src = html.match(new RegExp('(?:name|property)="' + field + '"[^>]+content="([^"]+)"'))?.[1];
+        assert.ok(src, path + " " + field);
+        const image = await get(new URL(src).pathname);
+        assert.equal(image.status, 200, src);
+        const png = Buffer.from(await image.arrayBuffer());
+        assert.equal(png.readUInt32BE(16), 1200);
+        assert.equal(png.readUInt32BE(20), path === "/" && field === "twitter:image" ? 600 : 630);
+      }
+    }
   });
 
   await t.test("public pages render saved policy text", async () => {

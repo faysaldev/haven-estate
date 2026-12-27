@@ -2,6 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/src/components/Common/BrandLogo";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
@@ -10,7 +11,6 @@ import {
   Calendar,
   MessageSquare,
   CreditCard,
-  Home,
   Settings,
   LogOut,
   Menu,
@@ -55,11 +55,8 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
         >
           <Menu className="w-6 h-6 text-[#235C47]" />
         </button>
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#235C47] to-[#1a4a38] flex items-center justify-center">
-            <Home className="w-4 h-4 text-white" />
-          </div>
-          <span className="font-sans font-bold text-[#235C47]">Haven</span>
+        <Link href="/" className="inline-flex shrink-0 items-center">
+          <BrandLogo className="w-40" />
         </Link>
         <button className="p-2 rounded-xl hover:bg-[#235C47]/5 transition-colors relative">
           <Bell className="w-5 h-5 text-[#235C47]" />
@@ -85,19 +82,11 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
         {/* Sidebar Header */}
         <div className="p-6 border-b border-[#235C47]/10">
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] flex items-center justify-center shadow-lg shadow-[#235C47]/20 group-hover:scale-105 transition-transform">
-                <Home className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <span className="font-sans font-bold text-[#235C47] text-lg">
-                  Haven Estate
-                </span>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <Shield className="w-3 h-3 text-[#235C47]/60" />
-                  <p className="text-xs text-[#235C47]/60">Admin Panel</p>
-                </div>
-              </div>
+            <Link href="/" className="flex flex-col gap-1">
+              <BrandLogo className="w-44" />
+              <span className="ml-10 flex items-center gap-1 text-xs text-haven-navy">
+                <Shield className="size-3" /> Admin Panel
+              </span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}

@@ -7,17 +7,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel
 export const metadata: Metadata = {
   title: "Terms & Conditions | Service Agreement",
   description:
-    "Read Haven Estates' terms and conditions. Understand your rights and responsibilities when using our real estate services and platform.",
+    "Read Haven Estate’s terms and conditions. Understand your rights and responsibilities when using our real estate services and platform.",
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: "Terms & Conditions | Haven Estates",
+    title: "Terms & Conditions | Haven Estate",
     description:
-      "Our service agreement and terms of use for Haven Estates platform.",
+      "Our service agreement and terms of use for the Haven Estate platform.",
     url: `${siteUrl}/terms-conditions`,
     type: "website",
+    siteName: "Haven Estate",
+    images: [{ url: `${siteUrl}/social/terms.png`, width: 1200, height: 630, alt: "Haven Estate – Terms and conditions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms and conditions | Haven Estate",
+    images: [`${siteUrl}/social/terms.png`],
   },
   alternates: {
     canonical: `${siteUrl}/terms-conditions`,

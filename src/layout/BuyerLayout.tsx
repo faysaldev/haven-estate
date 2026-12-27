@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/src/components/Common/BrandLogo";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
@@ -10,7 +11,6 @@ import {
   Calendar,
   MessageSquare,
   CreditCard,
-  Home,
   Settings,
 } from "lucide-react";
 interface BuyerLayoutProps {
@@ -34,12 +34,8 @@ const BuyerLayout = ({ children }: BuyerLayoutProps) => {
       {/* Sidebar */}
       <aside className="w-64 border-r border-[#235C47]/20 bg-[#F9F7F6] fixed h-full">
         <div className="p-6 border-b border-[#235C47]/20">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-2xl font-sans font-bold text-[#235C47]"
-          >
-            <Home className="w-6 h-6" />
-            Haven Estates
+          <Link href="/" className="inline-flex shrink-0 items-center">
+            <BrandLogo className="w-44" />
           </Link>
           <p className="text-sm text-[#235C47]/70 mt-1">Admin Panel</p>
         </div>

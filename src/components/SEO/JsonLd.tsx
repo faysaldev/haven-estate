@@ -18,9 +18,9 @@ interface OrganizationJsonLdProps {
 }
 
 export const OrganizationJsonLd = ({
-  name = "Haven Estates",
-  url = "https://haven-estate.vercel.app",
-  logo = "https://haven-estate.vercel.app/cta.jpg",
+  name = "Haven Estate",
+  url = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app",
+  logo = new URL("/icons/organization.png", url).href,
   description = "Premier real estate company offering exceptional properties and investment opportunities in Bangladesh. Professional services with transparency and excellence.",
   email = "faysalworkspace@gmail.com",
   phone = "+8801646177169",
@@ -94,9 +94,9 @@ interface WebsiteJsonLdProps {
 }
 
 export const WebsiteJsonLd = ({
-  name = "Haven Estates",
-  url = "https://haven-estate.vercel.app",
-  description = "Find your dream property with Haven Estates - Bangladesh's premier real estate platform offering houses, apartments, condos, and land for sale and rent.",
+  name = "Haven Estate",
+  url = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app",
+  description = "Find your dream property with Haven Estate - Bangladesh's premier real estate platform offering houses, apartments, condos, and land for sale and rent.",
 }: WebsiteJsonLdProps) => {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -304,9 +304,9 @@ interface LocalBusinessJsonLdProps {
 }
 
 export const LocalBusinessJsonLd = ({
-  name = "Haven Estates",
-  url = "https://haven-estate.vercel.app",
-  image = "https://haven-estate.vercel.app/cta.jpg",
+  name = "Haven Estate",
+  url = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app",
+  image = new URL("/social/home.png", url).href,
   telephone = "+8801646177169",
   email = "faysalworkspace@gmail.com",
 }: LocalBusinessJsonLdProps) => {

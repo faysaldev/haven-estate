@@ -21,8 +21,8 @@ const siteUrl =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#235C47" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a4a38" },
+    { media: "(prefers-color-scheme: light)", color: "#007CDB" },
+    { media: "(prefers-color-scheme: dark)", color: "#102F50" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -34,17 +34,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Haven Estates | Premium Real Estate Properties in Bangladesh",
-    template: "%s | Haven Estates",
+    default: "Haven Estate | Premium Real Estate Properties in Bangladesh",
+    template: "%s | Haven Estate",
   },
   description:
-    "Discover exceptional homes and investment opportunities with Haven Estates. Bangladesh's premier real estate platform for houses, apartments, condos, and land. Find your dream property today!",
-  applicationName: "Haven Estates",
+    "Discover exceptional homes and investment opportunities with Haven Estate. Bangladesh's premier real estate platform for houses, apartments, condos, and land. Find your dream property today!",
+  applicationName: "Haven Estate",
   referrer: "origin-when-cross-origin",
   icons: {
-    icon: "/cta.jpg",
-    shortcut: "/cta.jpg",
-    apple: "/cta.jpg",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   keywords: [
     "real estate Bangladesh",
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
     "real estate investment Bangladesh",
     "condos for sale",
     "land for sale Bangladesh",
-    "Haven Estates",
+    "Haven Estate",
     "property listings",
     "house hunting",
     "dream home",
@@ -66,36 +70,36 @@ export const metadata: Metadata = {
     "ঢাকা বাড়ি বিক্রয়",
   ],
   authors: [
-    { name: "Haven Estates", url: siteUrl },
+    { name: "Haven Estate", url: siteUrl },
     { name: "Faysal Mridha", url: "https://linkedin.com/in/faysaldev" },
   ],
-  creator: "Haven Estates",
-  publisher: "Haven Estates",
+  creator: "Haven Estate",
+  publisher: "Haven Estate",
   formatDetection: {
     email: true,
     address: true,
     telephone: true,
   },
   openGraph: {
-    title: "Haven Estates | Premium Real Estate Properties in Bangladesh",
+    title: "Haven Estate | Premium Real Estate Properties in Bangladesh",
     description:
-      "Find your dream property with Haven Estates. Bangladesh's leading real estate platform offering houses, apartments, condos, and land for sale and rent.",
+      "Find your dream property with Haven Estate. Bangladesh's leading real estate platform offering houses, apartments, condos, and land for sale and rent.",
     url: siteUrl,
-    siteName: "Haven Estates",
+    siteName: "Haven Estate",
     images: [
       {
-        url: `${siteUrl}/og-image.jpg`,
+        url: `${siteUrl}/social/home.png`,
         width: 1200,
         height: 630,
-        alt: "Haven Estates - Find Your Dream Property",
-        type: "image/jpeg",
+        alt: "Haven Estate – Homes for sale and rent in Bangladesh",
+        type: "image/png",
       },
       {
-        url: `${siteUrl}/og-image-square.jpg`,
-        width: 600,
-        height: 600,
-        alt: "Haven Estates Logo",
-        type: "image/jpeg",
+        url: `${siteUrl}/social/square.png`,
+        width: 1200,
+        height: 1200,
+        alt: "Haven Estate Logo",
+        type: "image/png",
       },
     ],
     locale: "en_US",
@@ -104,10 +108,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Haven Estates | Premium Real Estate Properties",
+    title: "Haven Estate | Premium Real Estate Properties",
     description:
-      "Find your dream property with Haven Estates. Houses, apartments, condos & land for sale and rent in Bangladesh.",
-    images: [`${siteUrl}/twitter-image.jpg`],
+      "Find your dream property with Haven Estate. Houses, apartments, condos & land for sale and rent in Bangladesh.",
+    images: [`${siteUrl}/social/twitter.png`],
     creator: "@faysaldev",
     site: "@HavenEstates",
   },
@@ -151,7 +155,7 @@ export const metadata: Metadata = {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "Haven Estates",
+    "apple-mobile-web-app-title": "Haven Estate",
   },
 };
 
@@ -163,6 +167,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr">
       <head>
+        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#007CDB" />
         {/* Preconnect to external domains for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

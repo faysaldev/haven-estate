@@ -96,7 +96,7 @@ const Dashboard = () => {
         {/* Welcome Section */}
         <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
           <h1 className="text-3xl md:text-4xl font-sans font-bold">Dashboard</h1>
-          <p className="text-white/70 mt-2">Haven Estates Admin Panel</p>
+          <p className="text-white/70 mt-2">Haven Estate Admin Panel</p>
         </div>
 
         {/* Error State */}

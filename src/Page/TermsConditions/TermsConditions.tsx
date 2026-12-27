@@ -23,7 +23,7 @@ const TermsConditions = ({ content }: { content: string | null }) => {
       number: "1",
       title: "Agreement to Terms",
       content:
-        "By accessing and using Haven Estates, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the service.",
+        "By accessing and using Haven Estate, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the service.",
     },
     {
       icon: User,
@@ -64,7 +64,7 @@ const TermsConditions = ({ content }: { content: string | null }) => {
       number: "5",
       title: "Intellectual Property",
       content:
-        "The service and its original content, features, and functionality are owned by Haven Estates and are protected by international copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or reverse engineer any part of our service without permission.",
+        "The service and its original content, features, and functionality are owned by Haven Estate and are protected by international copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or reverse engineer any part of our service without permission.",
     },
     {
       icon: AlertCircle,
@@ -78,7 +78,7 @@ const TermsConditions = ({ content }: { content: string | null }) => {
       number: "7",
       title: "Limitation of Liability",
       content:
-        "Haven Estates shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service. We are not responsible for any transactions between users or for the quality, safety, or legality of properties listed.",
+        "Haven Estate shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service. We are not responsible for any transactions between users or for the quality, safety, or legality of properties listed.",
     },
     {
       icon: AlertCircle,
@@ -99,7 +99,7 @@ const TermsConditions = ({ content }: { content: string | null }) => {
       number: "10",
       title: "Governing Law",
       content:
-        "These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Haven Estates operates, without regard to its conflict of law provisions.",
+        "These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Haven Estate operates, without regard to its conflict of law provisions.",
     },
   ];
 
@@ -227,7 +227,7 @@ const TermsConditions = ({ content }: { content: string | null }) => {
               {/* CTA */}
               <div className="mt-12 text-center">
                 <p className="text-[#235C47]/60 mb-6">
-                  By using Haven Estates, you acknowledge that you have read and understood these terms.
+                  By using Haven Estate, you acknowledge that you have read and understood these terms.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
