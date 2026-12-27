@@ -1,246 +1,179 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { useState } from "react";
+import { format } from "date-fns";
+import { Loader2, MessageSquare, Send } from "lucide-react";
 import { toast } from "sonner";
-import { isManager } from "@/src/utils/roles";
+import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
+import { InquiryStatus, ListingSummary, OpenRow, Person, Section, useOpenRow } from "@/src/components/dashboard/inquiries";
+import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { PageControls } from "@/src/components/dashboard/PageControls";
+import { Table } from "@/src/components/finance/parts";
+import { Choice, field, fresh, SearchBox } from "@/src/components/leads/fields";
+import { Button } from "@/src/components/ui/button";
+import { Drawer } from "@/src/components/ui/drawer";
+import { Label } from "@/src/components/ui/label";
+import { Textarea } from "@/src/components/ui/textarea";
+import {
+  useDeleteRequestMutation, useGetAllRequestViewingQuery, useReplyToRequestMutation, useUpdateRequestViewingMutation,
+} from "@/src/redux/features/Admin/Bookings/bookings";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
-import { useState } from "react";
-import { RequestList } from "@/src/components/requests/RequestList";
-import {
-  useDeleteRequestMutation,
-  useGetAllRequestViewingQuery,
-  useUpdateRequestViewingMutation,
-} from "@/src/redux/features/Admin/Bookings/bookings";
-import {
-  MessageSquare,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  AlertCircle,
-} from "lucide-react";
+import type { InfoRequest } from "@/src/types/inquiry.type";
+import { apiError } from "@/src/utils/apiError";
+import { isManager } from "@/src/utils/roles";
 
-const RequestsManagement = () => {
+const statuses = { all: "All statuses", unread: "New", read: "Read", responded: "Responded", archived: "Archived" };
+const when = (date: string) => format(new Date(date), "d MMM yyyy, h:mm a");
+
+export default function RequestsManagement() {
+  const manages = isManager(useAppSelector(selectCurrentUser)?.role);
   const [page, setPage] = useState(1);
-  const canDelete = isManager(useAppSelector(selectCurrentUser)?.role);
+  const [status, setStatus] = useState("all");
+  const [search, setSearch] = useState("");
+  const { data, currentData, isFetching, refetch } = useGetAllRequestViewingQuery(
+    { page, limit: 10, search: search || undefined, status: status === "all" ? undefined : status }, fresh);
+  const [updateStatus, { isLoading: updating }] = useUpdateRequestViewingMutation();
   const [remove] = useDeleteRequestMutation();
-  const {
-    currentData: requestViewing,
-    isFetching,
-    isError,
-  } = useGetAllRequestViewingQuery({ page, limit: 10 });
-  const [updateRequestView] = useUpdateRequestViewingMutation();
+  const drawer = useOpenRow(currentData?.data);
+  const [deleting, setDeleting] = useState<InfoRequest>();
+  const request = drawer.row;
 
-  const mapStatus = (apiStatus: string): "pending" | "read" | "responded" | "archived" => {
-    const status = apiStatus.toLowerCase();
-    switch (status) {
-      case "responded":
-      case "read":
-      case "archived":
-        return status;
-      default:
-        return "pending";
-    }
+  const open = (row: InfoRequest) => {
+    drawer.open(row);
+    // If someone else already moved it on, the server keeps their status.
+    if (row.status === "unread")
+      updateStatus({ id: row._id, body: { status: "read", from: "unread" } }).unwrap()
+        .then(() => drawer.patch({ status: "read" })).catch(() => {});
   };
-
-  const infoRequests =
-    requestViewing?.data?.map((request: any) => ({
-      id: request._id,
-      propertyTitle: request.property_id?.title || "N/A",
-      userName: request.name,
-      userEmail: request.email,
-      userPhone: request.phone,
-      message: request.message,
-      status: mapStatus(request.status),
-      createdAt: request.createdAt,
-    })) || [];
-
-  const pagination = requestViewing?.pagination || {
-    currentPage: 1,
-    totalPages: 1,
-    totalItems: infoRequests.length,
-    itemsPerPage: 10,
-  };
-
-  const handleStatusChange = async (
-    id: string,
-    status: "pending" | "responded"
-  ) => {
+  const change = async (id: string, next: InfoRequest["status"]) => {
     try {
-      let apiStatus = "unread";
-      if (status === "responded") {
-        apiStatus = "responded";
-      }
-      await updateRequestView({ id, body: { status: apiStatus } }).unwrap();
-    } catch {
-      toast.error("Failed to update request status.");
+      await updateStatus({ id, body: { status: next } }).unwrap();
+      drawer.patch({ status: next });
+      toast.success("Request marked as " + statuses[next].toLowerCase());
+    } catch (error) {
+      toast.error(apiError(error, "Could not update this request. Try again."));
     }
   };
-
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this request?")) return;
-    try {
-      await remove(id).unwrap();
-      if (page > 1 && infoRequests.length === 1) setPage(page - 1);
-      toast.success("Request deleted.");
-    } catch {
-      toast.error("Could not delete this request. Try again.");
-    }
-  };
-
-  if (isFetching && !requestViewing) {
-    return (
-      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-        {/* Header */}
-        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-          <div className="relative z-10 flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <MessageSquare className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Requests Management</h1>
-              <p className="text-white/95 mt-1">Manage property information requests</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-haven-navy/10 p-16">
-          <div className="flex flex-col items-center justify-center">
-            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
-            <p className="text-haven-muted">Loading requests...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-        {/* Header */}
-        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-          <div className="relative z-10 flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <MessageSquare className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Requests Management</h1>
-              <p className="text-white/95 mt-1">Manage property information requests</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
-          <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-red-700 mb-2">Error Loading Requests</h3>
-          <p className="text-red-600">Unable to load request data. Please try refreshing the page.</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-      {/* Header */}
-      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <MessageSquare className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Requests Management</h1>
-              <p className="text-white/95 mt-1">Manage property information requests</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-              <p className="text-xs text-white/90">Total Requests</p>
-              <p className="text-2xl font-bold">{pagination.totalItems}</p>
-            </div>
-          </div>
-        </div>
+      <PageBanner
+        icon={MessageSquare} title="Information Requests" description="Read and answer questions about your properties"
+        count={data && { label: "Total Requests", value: data.pagination.totalItems }}
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <SearchBox label="Search name, phone or property" value="" onSearch={(text) => { setSearch(text); setPage(1); }} />
+        <Choice label="Filter by status" value={status} options={statuses} onChange={(value) => { setStatus(value); setPage(1); }} />
       </div>
 
-      {/* Requests List */}
-      <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
-        <RequestList
-          requests={infoRequests}
-          onStatusChange={handleStatusChange}
-          onDelete={canDelete ? handleDelete : undefined}
-        />
-      </div>
-
-      {/* Pagination Controls */}
-      {pagination.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-haven-navy/10 p-4">
-          <p className="text-sm text-haven-muted">
-            Showing page <span className="font-semibold text-haven-navy">{pagination.currentPage}</span> of{" "}
-            <span className="font-semibold text-haven-navy">{pagination.totalPages}</span>
-            <span className="text-haven-muted"> ({pagination.totalItems} total requests)</span>
-          </p>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-              disabled={page <= 1}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
-                page <= 1
-                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
-                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
-              }`}
-            >
-              <ChevronLeft className="w-4 h-4" />
-              Previous
-            </button>
-
-            <div className="hidden sm:flex items-center gap-1">
-              {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
-                let pageNum;
-                if (pagination.totalPages <= 5) {
-                  pageNum = i + 1;
-                } else if (page <= 3) {
-                  pageNum = i + 1;
-                } else if (page >= pagination.totalPages - 2) {
-                  pageNum = pagination.totalPages - 4 + i;
-                } else {
-                  pageNum = page - 2 + i;
-                }
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => setPage(pageNum)}
-                    className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
-                      page === pageNum
-                        ? "bg-haven-action text-white"
-                        : "bg-haven-deep/5 text-haven-navy hover:bg-haven-deep/10"
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              onClick={() => setPage((prev) => Math.min(prev + 1, pagination.totalPages || 1))}
-              disabled={page >= (pagination.totalPages || 1)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
-                page >= (pagination.totalPages || 1)
-                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
-                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
-              }`}
-            >
-              Next
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+      {!currentData ? (
+        <PageState loading={isFetching} message="Requests could not be loaded." onRetry={refetch} />
+      ) : (
+        <>
+          <Table title="All requests" heads={["From", "Property", "Message", "Received", "Status"]} empty="No requests match.">
+            {currentData.data.map((row) => (
+              <OpenRow key={row._id} name={row.name} note={row.email} onOpen={() => open(row)}>
+                <td className="min-w-40 wrap-anywhere">{row.property_id?.title ?? "Property deleted"}</td>
+                <td className="min-w-52"><p className="line-clamp-2 max-w-xs text-haven-muted wrap-anywhere">{row.message}</p></td>
+                <td className="whitespace-nowrap">{format(new Date(row.createdAt), "d MMM yyyy")}</td>
+                <td><InquiryStatus status={row.status} /></td>
+              </OpenRow>
+            ))}
+          </Table>
+          <PageControls page={page} totalPages={currentData.pagination.totalPages} onChange={setPage} />
+        </>
       )}
+
+      {request && (
+        <Drawer
+          title={request.name} open={drawer.isOpen} onClose={drawer.close}
+          subtitle={<span className="flex flex-wrap items-center gap-2"><InquiryStatus status={request.status} /> {when(request.createdAt)}</span>}
+          footer={
+            <>
+              {manages && (
+                <Button variant="ghost" className="mr-auto text-red-700 hover:bg-red-50 hover:text-red-700" onClick={() => setDeleting(request)}>Delete</Button>
+              )}
+              {request.status === "archived" ? (
+                <Button variant="outline" disabled={updating} onClick={() => change(request._id, request.replies?.length ? "responded" : "read")}>Restore</Button>
+              ) : (
+                <>
+                  <Button variant="outline" disabled={updating} onClick={() => change(request._id, "archived")}>Archive</Button>
+                  {request.status !== "responded" && (
+                    <Button variant="outline" disabled={updating} onClick={() => change(request._id, "responded")}>Mark as Responded</Button>
+                  )}
+                </>
+              )}
+            </>
+          }
+        >
+          <Person name={request.name} email={request.email} phone={request.phone} />
+          <Section title="Property"><ListingSummary listing={request.property_id} /></Section>
+          <Section title="Message">
+            <p className="rounded-xl bg-haven-mist p-4 text-sm leading-relaxed whitespace-pre-line wrap-anywhere">{request.message}</p>
+          </Section>
+          {!!request.replies?.length && (
+            <Section title="Your replies">
+              <ul className="space-y-3">
+                {request.replies.map((reply) => (
+                  <li key={reply.sentAt} className="ml-6 rounded-xl bg-haven-action/10 p-4 text-sm">
+                    <p className="leading-relaxed whitespace-pre-line wrap-anywhere">{reply.text}</p>
+                    <p className="mt-2 text-xs text-haven-muted">{reply.by?.name ?? "Former staff"}, {when(reply.sentAt)}</p>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          <ReplyForm key={request._id} request={request} onSent={() => drawer.patch({ status: "responded" })} />
+        </Drawer>
+      )}
+      <ConfirmDialog
+        onClose={() => setDeleting(undefined)}
+        ask={deleting && {
+          title: "Delete this request?", text: "This cannot be undone. To keep a record, archive it instead.",
+          button: "Delete", done: "Request deleted",
+          about: { name: deleting.name, note: deleting.property_id?.title },
+          run: async () => {
+            await remove(deleting._id).unwrap();
+            drawer.close();
+            if (page > 1 && currentData?.data.length === 1) setPage(page - 1);
+          },
+        }}
+      />
     </div>
   );
-};
+}
 
-export default RequestsManagement;
+function ReplyForm({ request, onSent }: { request: InfoRequest; onSent: () => void }) {
+  const [message, setMessage] = useState("");
+  const [reply, { isLoading }] = useReplyToRequestMutation();
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (!message.trim()) return;
+        try {
+          await reply({ id: request._id, message: message.trim() }).unwrap();
+          setMessage("");
+          onSent();
+          toast.success("Reply sent to " + request.email);
+        } catch (error) {
+          toast.error(apiError(error, "Could not send your reply. Try again."));
+        }
+      }}
+    >
+      <Label htmlFor="reply" className="text-haven-muted">{request.replies?.length ? "Write another reply" : "Write a reply"}</Label>
+      <Textarea
+        id="reply" required maxLength={5000} value={message} disabled={isLoading} className={field + " min-h-32"}
+        onChange={(event) => setMessage(event.target.value)}
+      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-haven-muted wrap-anywhere">Sent by email to {request.email}</p>
+        <Button type="submit" disabled={isLoading || !message.trim()}>
+          {isLoading ? <Loader2 className="animate-spin" /> : <Send />} {isLoading ? "Sending…" : "Send Reply"}
+        </Button>
+      </div>
+    </form>
+  );
+}

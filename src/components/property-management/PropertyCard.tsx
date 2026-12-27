@@ -6,17 +6,19 @@ import { Pencil, Trash2, Eye } from "lucide-react";
 
 interface PropertyCardProps {
   property: Property;
+  onOpen: (property: Property) => void;
   onEdit: (property: Property) => void;
-  onDelete: (id: string) => void;
+  onDelete: (property: Property) => void;
 }
 
 export const PropertyCard = ({
   property,
+  onOpen,
   onEdit,
   onDelete,
 }: PropertyCardProps) => {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all duration-200 hover:shadow-md">
+    <div className="relative bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all duration-200 hover:border-haven-action/40 hover:shadow-md">
       <div className="p-4 sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row">
           <div className="relative w-full h-48 sm:w-48 sm:h-32 flex-shrink-0">
@@ -32,7 +34,10 @@ export const PropertyCard = ({
             <div className="flex flex-wrap justify-between items-start gap-2">
               <div>
                 <h3 className="text-xl font-sans font-bold text-haven-navy">
-                  {property.title}
+                  {/* The button covers the card, so a click anywhere opens the details. */}
+                  <button className="text-left after:absolute after:inset-0" onClick={() => onOpen(property)}>
+                    {property.title}
+                  </button>
                 </h3>
                 <p className="text-haven-muted">{property.location}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-haven-muted">
@@ -45,7 +50,7 @@ export const PropertyCard = ({
                   )}
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="relative z-10 flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -60,7 +65,7 @@ export const PropertyCard = ({
                   size="sm"
                   className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10"
                   aria-label={"Delete " + property.title}
-                  onClick={() => onDelete(property._id)}
+                  onClick={() => onDelete(property)}
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>
@@ -71,8 +76,8 @@ export const PropertyCard = ({
               {property.status === "rent" ? "/month" : ""}
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-haven-muted">
-              <span>{property.bedrooms} beds</span>
-              <span>{property.bathrooms} baths</span>
+              {!!property.bedrooms && <span>{property.bedrooms} beds</span>}
+              {!!property.bathrooms && <span>{property.bathrooms} baths</span>}
               <span>{property.area} sq ft</span>
               <span className="capitalize">{property.type}</span>
             </div>

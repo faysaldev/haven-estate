@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Choice, field, SearchBox } from "@/src/components/leads/fields";
+import { Choice, field, Picker, type Option } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -13,38 +13,6 @@ import { useGetCustomersQuery, useGetLeadStaffQuery } from "@/src/redux/features
 import type { Terms } from "@/src/types/finance.type";
 import { apiError } from "@/src/utils/apiError";
 import { money, showDay, todayKey, unitName } from "@/src/utils/finance";
-
-interface Option { id: string; label: string; note?: string }
-
-function Picker({ label, chosen, options, loading, onSearch, onChoose }: {
-  label: string; chosen?: Option; options: Option[]; loading: boolean; onSearch: (text: string) => void; onChoose: (option?: Option) => void;
-}) {
-  if (chosen) return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-haven-navy">{label}</p>
-      <div className="flex items-center justify-between gap-3 rounded-xl bg-haven-mist p-3 text-sm text-haven-navy">
-        <span className="wrap-anywhere">{chosen.label} {chosen.note && <span className="text-haven-muted">· {chosen.note}</span>}</span>
-        <Button type="button" size="sm" variant="outline" onClick={() => onChoose(undefined)}>Change</Button>
-      </div>
-    </div>
-  );
-  return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-haven-navy">{label} *</p>
-      <SearchBox label={"Search " + label.toLowerCase()} value="" onSearch={onSearch} />
-      <ul className="max-h-40 divide-y divide-haven-navy/10 overflow-y-auto rounded-xl border border-haven-navy/10">
-        {!options.length && <li className="p-3 text-sm text-haven-muted">{loading ? "Loading…" : "Nothing found."}</li>}
-        {options.map((option) => (
-          <li key={option.id}>
-            <button type="button" className="w-full p-3 text-left text-sm text-haven-navy wrap-anywhere hover:bg-haven-mist" onClick={() => onChoose(option)}>
-              {option.label} {option.note && <span className="text-haven-muted">· {option.note}</span>}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 const every = { 1: "Every month", 2: "Every 2 months", 3: "Every 3 months", 6: "Every 6 months", 12: "Every year" };
 const nextMonth = (day: string) => {

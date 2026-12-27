@@ -1,4 +1,12 @@
 import { baseApi } from "@/src/redux/baseApi/baseApi";
+import type { Booking, InfoRequest, Listing, Viewing } from "@/src/types/inquiry.type";
+
+interface Paged<T> {
+  data: T[];
+  pagination: { currentPage: number; totalPages: number; totalItems: number; itemsPerPage: number };
+}
+interface Filters { page: number; limit: number; search?: string; status?: string }
+export interface ViewingInput { name: string; email: string; phone: string; property_id: string; view_date: string; view_time: string }
 
 const adminBookingsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -10,40 +18,44 @@ const adminBookingsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/bookings/${id}`, method: "DELETE" }),
       invalidatesTags: ["bookingView", "activity", "properties", "projects"],
     }),
-    updateScheduleViewing: builder.mutation({
+    updateScheduleViewing: builder.mutation<unknown, { id: string; status: Viewing["status"] }>({
       query: ({ id, status }) => ({
         url: `/schedule-views/${id}/status`,
         method: "PATCH",
         body: { status },
       }),
-      invalidatesTags: ["scheduleView", "activity", "properties"],
+      invalidatesTags: ["scheduleView", "activity", "properties", "leads"],
     }),
-    getAllScheduleViewing: builder.query({
+    getAllScheduleViewing: builder.query<Paged<Viewing>, Filters & { from?: string; to?: string }>({
       query: (params) => ({
         params,
         url: "/schedule-views",
         method: "GET",
       }),
       providesTags: ["scheduleView"],
-      transformResponse: (res) => res.data,
+      transformResponse: (res: { data: never }) => res.data,
     }),
-    adminCancelScheduleViewing: builder.mutation({
-      query: (id) => ({
-        url: `/schedule-views/${id}/status`,
-        method: "PATCH",
-        body: { status: "Cancelled" },
-      }),
-      invalidatesTags: ["scheduleView", "activity", "properties"],
+    getViewableListings: builder.query<Listing[], string | undefined>({
+      query: (search) => ({ url: "/schedule-views/listings", params: { search } }),
+      transformResponse: (res: { data: Listing[] }) => res.data,
+      providesTags: ["properties"],
     }),
-
-    deleteScheduleViewing: builder.mutation({
+    addViewing: builder.mutation<unknown, ViewingInput>({
+      query: (body) => ({ url: "/schedule-views/staff", method: "POST", body }),
+      invalidatesTags: ["scheduleView", "activity", "leads"],
+    }),
+    replyToRequest: builder.mutation<unknown, { id: string; message: string }>({
+      query: ({ id, message }) => ({ url: `/request-info/${id}/reply`, method: "POST", body: { message } }),
+      invalidatesTags: ["requestInfo", "activity", "leads"],
+    }),
+    deleteScheduleViewing: builder.mutation<unknown, string>({
       query: (id) => ({
         url: `/schedule-views/${id}`,
         method: "DELETE",
       }),
       invalidatesTags: ["scheduleView", "activity", "properties"],
     }),
-    updateRequestViewing: builder.mutation({
+    updateRequestViewing: builder.mutation<unknown, { id: string; body: { status: InfoRequest["status"]; from?: InfoRequest["status"] } }>({
       query: ({ id, body }) => ({
         url: `/request-info/${id}/status`,
         method: "PATCH",
@@ -51,25 +63,25 @@ const adminBookingsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["requestInfo", "activity", "properties"],
     }),
-    getAllRequestViewing: builder.query({
+    getAllRequestViewing: builder.query<Paged<InfoRequest>, Filters>({
       query: (params) => ({
         params,
         url: "/request-info",
         method: "GET",
       }),
-      transformResponse: (res) => res.data,
+      transformResponse: (res: { data: never }) => res.data,
       providesTags: ["requestInfo"],
     }),
-    getAllBookingRequest: builder.query({
+    getAllBookingRequest: builder.query<Paged<Booking>, Filters>({
       query: (params) => ({
         url: "/bookings",
         method: "GET",
         params,
       }),
-      transformResponse: (res) => res.data,
+      transformResponse: (res: { data: never }) => res.data,
       providesTags: ["bookingView"],
     }),
-    updateBookingRequest: builder.mutation({
+    updateBookingRequest: builder.mutation<unknown, { id: string; status: Booking["status"] }>({
       query: ({ id, status }) => ({
         url: `/bookings/${id}/status`,
         method: "PATCH",
@@ -85,7 +97,9 @@ export const {
   useDeleteRequestMutation,
   useUpdateScheduleViewingMutation,
   useGetAllScheduleViewingQuery,
-  useAdminCancelScheduleViewingMutation,
+  useGetViewableListingsQuery,
+  useAddViewingMutation,
+  useReplyToRequestMutation,
   useUpdateRequestViewingMutation,
   useGetAllRequestViewingQuery,
   useGetAllBookingRequestQuery,

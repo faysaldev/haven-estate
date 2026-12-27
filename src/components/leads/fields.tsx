@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { Mail, Phone, Search } from "lucide-react";
 import { Badge } from "@/src/components/ui/badge";
+import { Button } from "@/src/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/src/components/ui/dialog";
 import { Input } from "@/src/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/src/components/ui/select";
@@ -111,5 +112,37 @@ export function LeadLink({ id, children }: { id: string; children: React.ReactNo
     <Link href={"/admin/leads/" + id} className="font-semibold text-haven-navy wrap-anywhere hover:underline">
       {children}
     </Link>
+  );
+}
+
+export interface Option { id: string; label: string; note?: string }
+
+export function Picker({ label, chosen, options, loading, onSearch, onChoose }: {
+  label: string; chosen?: Option; options: Option[]; loading: boolean; onSearch: (text: string) => void; onChoose: (option?: Option) => void;
+}) {
+  if (chosen) return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-haven-navy">{label}</p>
+      <div className="flex items-center justify-between gap-3 rounded-xl bg-haven-mist p-3 text-sm text-haven-navy">
+        <span className="wrap-anywhere">{chosen.label} {chosen.note && <span className="text-haven-muted">· {chosen.note}</span>}</span>
+        <Button type="button" size="sm" variant="outline" onClick={() => onChoose(undefined)}>Change</Button>
+      </div>
+    </div>
+  );
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-haven-navy">{label} *</p>
+      <SearchBox label={"Search " + label.toLowerCase()} value="" onSearch={onSearch} />
+      <ul className="max-h-40 divide-y divide-haven-navy/10 overflow-y-auto rounded-xl border border-haven-navy/10">
+        {!options.length && <li className="p-3 text-sm text-haven-muted">{loading ? "Loading…" : "Nothing found."}</li>}
+        {options.map((option) => (
+          <li key={option.id}>
+            <button type="button" className="w-full p-3 text-left text-sm text-haven-navy wrap-anywhere hover:bg-haven-mist" onClick={() => onChoose(option)}>
+              {option.label} {option.note && <span className="text-haven-muted">· {option.note}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

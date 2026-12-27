@@ -1,160 +1,193 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+
 import { useState } from "react";
-import { PageControls } from "@/src/components/dashboard/PageControls";
-import { ViewingList } from "@/src/components/viewings/ViewingList";
-import {
-  useDeleteScheduleViewingMutation,
-  useGetAllScheduleViewingQuery,
-  useUpdateScheduleViewingMutation,
-} from "@/src/redux/features/Admin/Bookings/bookings";
+import { addDays, addMonths, format } from "date-fns";
+import { CalendarDays, ChevronLeft, ChevronRight, List, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { isManager } from "@/src/utils/roles";
+import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
+import { InquiryStatus, ListingSummary, OpenRow, Person, useOpenRow } from "@/src/components/dashboard/inquiries";
+import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { PageControls } from "@/src/components/dashboard/PageControls";
+import { Table } from "@/src/components/finance/parts";
+import { Choice, FormDialog, fresh, panel, SearchBox } from "@/src/components/leads/fields";
+import { Button } from "@/src/components/ui/button";
+import { Drawer } from "@/src/components/ui/drawer";
+import { ViewingForm } from "@/src/components/viewings/ViewingForm";
+import { calendarDays, dayKey, showTime, ViewingsCalendar, type Span } from "@/src/components/viewings/ViewingsCalendar";
+import {
+  useDeleteScheduleViewingMutation, useGetAllScheduleViewingQuery, useUpdateScheduleViewingMutation,
+} from "@/src/redux/features/Admin/Bookings/bookings";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
-import {
-  Calendar,
-  Loader2,
-  AlertCircle,
-} from "lucide-react";
+import type { Viewing } from "@/src/types/inquiry.type";
+import { apiError } from "@/src/utils/apiError";
+import { showDay, todayKey } from "@/src/utils/finance";
+import { isManager } from "@/src/utils/roles";
 
-const ViewingsManagement = () => {
+const statuses = { all: "All statuses", Scheduled: "Scheduled", Completed: "Completed", Cancelled: "Cancelled" };
+const startOfToday = () => new Date(todayKey() + "T00:00");
+const LIMIT = 500;
+
+export default function ViewingsManagement() {
+  const manages = isManager(useAppSelector(selectCurrentUser)?.role);
+  const [view, setView] = useState<"calendar" | "table">("calendar");
+  const [span, setSpan] = useState<Span>("month");
+  const [anchor, setAnchor] = useState(startOfToday);
+  const [status, setStatus] = useState("all");
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const canDelete = isManager(useAppSelector(selectCurrentUser)?.role);
-  const {
-    currentData: scheduledView,
-    isFetching,
-    isError,
-  } = useGetAllScheduleViewingQuery({ page, limit: 10 });
-  const [updateScheduleView] = useUpdateScheduleViewingMutation();
-  const [deleteScheduleView] = useDeleteScheduleViewingMutation();
+  const [day, setDay] = useState({ open: false, key: todayKey() });
+  const [adding, setAdding] = useState<string>();
+  const [deleting, setDeleting] = useState<Viewing>();
+  const [updateStatus, { isLoading: updating }] = useUpdateScheduleViewingMutation();
+  const [remove] = useDeleteScheduleViewingMutation();
 
-  const scheduledViewings =
-    scheduledView?.data?.map((view: any) => ({
-      id: view._id,
-      propertyTitle: view.property_id?.title || "N/A",
-      userName: view.name,
-      userEmail: view.email,
-      userPhone: view.phone,
-      date: view.view_date
-        ? new Date(view.view_date).toISOString().split("T")[0]
-        : "",
-      time: view.view_time,
-      status: view.status,
-      createdAt: view.createdAt,
-    })) || [];
+  const calendar = view === "calendar";
+  const days = calendarDays(anchor, span);
+  const { currentData, isFetching, refetch } = useGetAllScheduleViewingQuery({
+    status: status === "all" ? undefined : status,
+    ...(calendar ? { page: 1, limit: LIMIT, from: dayKey(days[0]), to: dayKey(days[days.length - 1]) }
+      : { page, limit: 10, search: search || undefined }),
+  }, fresh);
+  const viewings = currentData?.data;
+  const chosen = useOpenRow(viewings);
+  const ofDay = viewings?.filter(({ view_date }) => view_date.slice(0, 10) === day.key) ?? [];
 
-  const handleStatusChange = async (
-    id: string,
-    status: "Scheduled" | "Completed" | "Cancelled"
-  ) => {
+  const change = async (viewing: Viewing, next: Viewing["status"]) => {
     try {
-      const apiStatus = status.charAt(0).toUpperCase() + status.slice(1);
-      await updateScheduleView({ id, status: apiStatus }).unwrap();
-      toast.success("Status updated successfully");
+      await updateStatus({ id: viewing._id, status: next }).unwrap();
+      chosen.patch({ status: next });
+      toast.success("Viewing marked as " + next.toLowerCase());
     } catch (error) {
-      console.error("Failed to update viewing status:", error);
-      toast.error("Failed to update status");
+      toast.error(apiError(error, "Could not update this viewing. Try again."));
     }
   };
+  const move = (by: number) => setAnchor(span === "month" ? addMonths(new Date(anchor.getFullYear(), anchor.getMonth(), 1), by) : addDays(anchor, by * 7));
+  const title = span === "month" ? format(anchor, "MMMM yyyy") : `${format(days[0], "d MMM")} to ${format(days[6], "d MMM yyyy")}`;
 
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteScheduleView(id).unwrap();
-      if (page > 1 && scheduledViewings.length === 1) setPage(page - 1);
-      toast.success("Viewing deleted successfully!");
-    } catch (error: any) {
-      toast.error(error?.data?.error || "Failed to delete viewing");
-    }
-  };
-
-  if (isFetching && !scheduledView) {
-    return (
-      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-        {/* Header */}
-        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-          <div className="relative z-10 flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <Calendar className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-haven-navy/10 p-16">
-          <div className="flex flex-col items-center justify-center">
-            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
-            <p className="text-haven-muted">Loading scheduled viewings...</p>
-          </div>
-        </div>
+  const details = (viewing: Viewing) => (
+    <article key={viewing._id} className={panel + " space-y-4 p-4"}>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-lg font-semibold">{showTime(viewing.view_time)}</h3>
+        <InquiryStatus status={viewing.status} />
       </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-        {/* Header */}
-        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-          <div className="relative z-10 flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <Calendar className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
-          <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-red-700 mb-2">Error Loading Viewings</h3>
-          <p className="text-red-600">Unable to load viewing data. Please try refreshing the page.</p>
-        </div>
+      <Person name={viewing.name} email={viewing.email} phone={viewing.phone} />
+      <ListingSummary listing={viewing.property_id} />
+      <div className="flex flex-wrap gap-2">
+        {viewing.status === "Scheduled" ? (
+          <>
+            <Button size="sm" disabled={updating} onClick={() => change(viewing, "Completed")}>Mark Completed</Button>
+            <Button size="sm" variant="outline" disabled={updating} onClick={() => change(viewing, "Cancelled")}>Cancel Viewing</Button>
+          </>
+        ) : (
+          <Button size="sm" variant="outline" disabled={updating} onClick={() => change(viewing, "Scheduled")}>Schedule Again</Button>
+        )}
+        {manages && (
+          <Button size="sm" variant="ghost" className="ml-auto text-red-700 hover:bg-red-50 hover:text-red-700" onClick={() => setDeleting(viewing)}>Delete</Button>
+        )}
       </div>
-    );
-  }
+    </article>
+  );
 
   return (
-    <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-      {/* Header */}
-      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
+    <div className="space-y-6 animate-[fadeIn_0.5s_ease-out]">
+      <PageBanner icon={CalendarDays} title="Viewings Management" description="Manage property viewing appointments" />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <Calendar className="w-8 h-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
-            </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Toggle
+          label="View" value={view} onChange={(next) => { setView(next); chosen.close(); }}
+          options={[["table", "Table", List], ["calendar", "Calendar", CalendarDays]]}
+        />
+        {!calendar && <SearchBox label="Search name, phone or property" value={search} onSearch={(text) => { setSearch(text); setPage(1); }} />}
+        {!calendar && <Choice label="Filter by status" value={status} options={statuses} onChange={(value) => { setStatus(value); setPage(1); }} />}
+        <Button className="ml-auto h-auto rounded-xl px-6 py-3" onClick={() => setAdding(todayKey())}><Plus className="w-5 h-5" /> Add Viewing</Button>
+      </div>
+
+      {calendar && (
+        <div className={panel + " flex flex-wrap items-center gap-3 p-3"}>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" aria-label={"Previous " + span} onClick={() => move(-1)}><ChevronLeft /></Button>
+            <Button variant="outline" onClick={() => setAnchor(startOfToday())}>Today</Button>
+            <Button variant="outline" size="icon" aria-label={"Next " + span} onClick={() => move(1)}><ChevronRight /></Button>
           </div>
-
-          <div className="flex items-center gap-4">
-            <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-              <p className="text-xs text-white/90">Total Viewings</p>
-              <p className="text-2xl font-bold">{scheduledView?.pagination.totalItems ?? scheduledViewings.length}</p>
-            </div>
+          <h2 aria-live="polite" className="text-lg font-semibold text-haven-navy">{title}</h2>
+          <div className="flex flex-wrap items-center gap-3 sm:ml-auto">
+            <Choice label="Filter by status" value={status} options={statuses} onChange={(value) => { setStatus(value); setPage(1); }} />
+            <Toggle label="Calendar size" value={span} onChange={setSpan} options={[["month", "Month"], ["week", "Week"]]} />
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Viewings List */}
-      <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
-        <ViewingList
-          viewings={scheduledViewings}
-          onStatusChange={handleStatusChange}
-          onDelete={canDelete ? handleDelete : undefined}
-        />
-      </div>
-      <PageControls page={page} totalPages={scheduledView?.pagination.totalPages ?? 0} onChange={setPage} />
+      {!viewings ? (
+        <PageState loading={isFetching} message="Viewings could not be loaded." onRetry={refetch} />
+      ) : calendar ? (
+        <>
+          <ViewingsCalendar anchor={anchor} span={span} viewings={viewings} onOpen={(key) => setDay({ open: true, key })} onAdd={setAdding} />
+          {currentData.pagination.totalItems > LIMIT && (
+            <p className="text-sm text-haven-muted">Only the first {LIMIT} viewings are shown. Choose Week to see them all.</p>
+          )}
+        </>
+      ) : (
+        <>
+          <Table title="All viewings" heads={["Customer", "Property", "Date", "Time", "Status"]} empty="No viewings match.">
+            {viewings.map((viewing) => (
+              <OpenRow key={viewing._id} name={viewing.name} note={viewing.phone} onOpen={() => chosen.open(viewing)}>
+                <td className="min-w-40 wrap-anywhere">{viewing.property_id?.title ?? "Property deleted"}</td>
+                <td className="whitespace-nowrap">{showDay(viewing.view_date.slice(0, 10))}</td>
+                <td className="whitespace-nowrap">{showTime(viewing.view_time)}</td>
+                <td><InquiryStatus status={viewing.status} /></td>
+              </OpenRow>
+            ))}
+          </Table>
+          <PageControls page={page} totalPages={currentData.pagination.totalPages} onChange={setPage} />
+        </>
+      )}
+
+      <Drawer
+        open={day.open} onClose={() => setDay({ ...day, open: false })} title={format(new Date(day.key + "T00:00"), "EEEE, d MMMM yyyy")}
+        subtitle={`${ofDay.length || "No"} viewing${ofDay.length === 1 ? "" : "s"}${status === "all" ? "" : ", " + status.toLowerCase() + " only"}`}
+        footer={<Button onClick={() => setAdding(day.key)}><Plus /> Add Viewing</Button>}
+      >
+        {ofDay.length ? ofDay.map(details) : (
+          <p className="py-16 text-center text-haven-muted">Nothing is planned for this day.</p>
+        )}
+      </Drawer>
+      {chosen.row && (
+        <Drawer open={chosen.isOpen} onClose={chosen.close} title="Viewing details" subtitle={showDay(chosen.row.view_date.slice(0, 10))}>
+          {details(chosen.row)}
+        </Drawer>
+      )}
+      <FormDialog title="Add Viewing" open={!!adding} onClose={() => setAdding(undefined)}>
+        {adding && <ViewingForm day={adding} onDone={() => setAdding(undefined)} />}
+      </FormDialog>
+      <ConfirmDialog
+        onClose={() => setDeleting(undefined)}
+        ask={deleting && {
+          title: "Delete this viewing?", text: "This cannot be undone. To keep a record, cancel the viewing instead.",
+          button: "Delete", done: "Viewing deleted",
+          about: { name: deleting.name, note: `${showDay(deleting.view_date.slice(0, 10))}, ${showTime(deleting.view_time)}` },
+          run: async () => {
+            await remove(deleting._id).unwrap();
+            chosen.close();
+            if (!calendar && page > 1 && viewings?.length === 1) setPage(page - 1);
+          },
+        }}
+      />
     </div>
   );
-};
+}
 
-export default ViewingsManagement;
+function Toggle<T extends string>({ label, value, options, onChange }: {
+  label: string; value: T; onChange: (value: T) => void;
+  options: [value: T, label: string, icon?: React.ComponentType][];
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex gap-1 rounded-full border border-haven-navy/10 bg-white p-1">
+      {options.map(([key, text, Icon]) => (
+        <Button key={key} size="sm" className="rounded-full" aria-pressed={value === key} variant={value === key ? "default" : "ghost"} onClick={() => onChange(key)}>
+          {Icon && <Icon />} {text}
+        </Button>
+      ))}
+    </div>
+  );
+}

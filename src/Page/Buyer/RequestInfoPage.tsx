@@ -44,6 +44,7 @@ interface RequestInfo {
   message: string;
   property_id: Property | null;
   status: "unread" | "read" | "responded" | "archived";
+  replies?: { text: string; sentAt: string }[];
   createdAt: string;
   updatedAt: string;
   __v: number;
@@ -289,9 +290,13 @@ const RequestInfoPage = () => {
                     <CheckCircle className="w-5 h-5 text-green-600" />
                     <p className="font-semibold text-green-700">Response Received</p>
                   </div>
-                  <p className="text-green-700/80 text-sm">
-                    The agent marked your request as answered.
-                  </p>
+                  {selectedRequest.replies?.length ? selectedRequest.replies.map((reply) => (
+                    <p key={reply.sentAt} className="mt-2 text-green-800 text-sm whitespace-pre-line wrap-anywhere">{reply.text}</p>
+                  )) : (
+                    <p className="text-green-700/80 text-sm">
+                      The agent marked your request as answered.
+                    </p>
+                  )}
                 </div>
               )}
             </div>

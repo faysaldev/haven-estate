@@ -47,13 +47,16 @@ const propertiesApi = baseApi.injectEndpoints({
       transformResponse: (response) => response.data,
       providesTags: ["properties"],
     }),
-    getAdminProperties: builder.query({
+    getAdminProperties: builder.query<{
+      data: Property[];
+      pagination: { currentPage: number; totalPages: number; totalItems: number; itemsPerPage: number };
+    }, { page: number; limit: number; availability?: string; search?: string; project?: string }>({
       query: (params) => ({
         url: "/properties/admin",
         method: "GET",
         params: params || {},
       }),
-      transformResponse: (response) => response.data,
+      transformResponse: (response: { data: never }) => response.data,
       providesTags: ["properties"],
     }),
     getSingleProperties: builder.query({
