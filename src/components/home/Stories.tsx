@@ -152,38 +152,88 @@ export function Services() {
   const scroll = useRef<Trigger>(null);
   const item = services[index];
 
-  // On screens with enough room the section holds still, and scrolling moves through the services.
-  useMotion(section, ({ gsap, ScrollTrigger }) => {
-    const showcase = section.current!.querySelector(`.${styles.showcase}`);
-    gsap.fromTo(showcase, { clipPath: "inset(10% 12% 10% 12% round 48px)", "--zoom": 1.3 }, {
-      clipPath: "inset(0% 0% 0% 0% round 24px)", "--zoom": 1, ease: "none",
-      scrollTrigger: { trigger: section.current, start: "top 75%", end: "top top", scrub: 0.6 },
-    });
-    gsap.matchMedia().add("(min-height: 600px)", () => {
-      const pick = ({ progress }: Trigger) =>
-        setIndex(Math.min(services.length - 1, Math.floor(progress * services.length)));
-      scroll.current = ScrollTrigger.create({
-        trigger: section.current, start: "top top", end: "bottom bottom", onUpdate: pick, onRefresh: pick,
+  useMotion(section, ({ gsap }) => {
+    const root = section.current!;
+    const showcase = root.querySelector<HTMLElement>(`.${styles.showcase}`)!;
+    gsap.fromTo(
+      showcase,
+      { clipPath: "inset(10% 12% 10% 12% round 48px)", "--zoom": 1.24 },
+      {
+        clipPath: "inset(0% 0% 0% 0% round 24px)",
+        "--zoom": 1,
+        ease: "power1.out",
+        scrollTrigger: { trigger: root, start: "top 76%", end: "top top", scrub: 0.35 },
+      },
+    );
+
+    // Keep the ordinary carousel for short screens. A single continuous
+    // timeline controls both the photo wipes and the blue position marker.
+    const media = gsap.matchMedia();
+    media.add("(min-height: 710px), (min-height: 640px) and (min-width: 761px)", () => {
+      root.dataset.guided = "";
+      const images = showcase.querySelectorAll("img");
+      const marker = root.querySelector(`.${styles.track} div`);
+      let current = -1;
+      const sync = ({ progress }: Trigger) => {
+        const next = Math.round(progress * (services.length - 1));
+        if (current !== next) {
+          current = next;
+          setIndex(next);
+        }
+      };
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: sync,
+          onRefresh: sync,
+        },
       });
+      timeline.fromTo(
+        marker,
+        { xPercent: 0 },
+        { xPercent: 100 * (images.length - 1), duration: images.length - 1 },
+        0,
+      );
+      images.forEach((photo, i) => {
+        if (!i) return;
+        timeline.fromTo(
+          photo,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power1.inOut" },
+          i - 0.75,
+        );
+      });
+      scroll.current = timeline.scrollTrigger!;
       return () => {
         scroll.current = null;
+        delete root.dataset.guided;
       };
     });
+    return () => media.revert();
   });
 
   const step = (delta: number) => {
     const next = (index + delta + services.length) % services.length;
     if (!scroll.current) return setIndex(next);
     const { start, end } = scroll.current;
-    window.scrollTo({ top: start + ((next + 0.5) / services.length) * (end - start), behavior: "smooth" });
+    const position = Math.max(0.06, Math.min(0.94, next / (services.length - 1)));
+    window.scrollTo({ top: start + position * (end - start), behavior: "smooth" });
   };
 
   return (
     <section ref={section} id="services" className={`${styles.section} ${styles.services}`}>
       <div className={styles.stage}>
         <div className={styles.between}>
-          <h2 data-live key={item.title} className={styles.swap}>
-            {item.title} <span>{item.emphasis}</span>
+          <h2 data-live className={styles.serviceCopy}>
+            {services.map(({ title, emphasis }, i) => (
+              <span key={title} aria-hidden={i !== index}>
+                {title} <span>{emphasis}</span>
+              </span>
+            ))}
           </h2>
           <span className={styles.label}>Our services</span>
         </div>
@@ -195,19 +245,23 @@ export function Services() {
               alt={i === index ? alt : ""}
               data-shown={i <= index}
               fill
+              loading="eager"
+              fetchPriority="low"
               sizes="94vw"
             />
           ))}
           <Film id={item.video} title={item.action} />
         </div>
         <div className={styles.track}>
-          <div style={{ transform: `translateX(${index * 100}%)` }} />
+          <div style={{ "--position": `${index * 100}%` } as React.CSSProperties} />
         </div>
         <div className={styles.between}>
-          <p aria-live="polite">
-            <span key={item.title} className={styles.swap}>
-              {item.body}
-            </span>
+          <p aria-live="polite" className={styles.serviceCopy}>
+            {services.map(({ title, body }, i) => (
+              <span key={title} aria-hidden={i !== index}>
+                {body}
+              </span>
+            ))}
           </p>
           <Pager subject="service" step={step} />
         </div>

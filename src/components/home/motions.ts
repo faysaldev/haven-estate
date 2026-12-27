@@ -4,7 +4,7 @@ import type { Motion } from "./useMotion";
 const find = ({ gsap }: Motion, selector: string) => gsap.utils.toArray<HTMLElement>(selector);
 
 /** What every public page shares: headings, questions, the closing banner and the footer name. */
-export function sharedMotion(motion: Motion) {
+export function sharedMotion(motion: Motion, landing = false) {
   const { gsap, SplitText } = motion;
 
   // Headings fill in word by word, at reading speed.
@@ -16,9 +16,10 @@ export function sharedMotion(motion: Motion) {
       type: "words",
       onSplit: ({ words }) =>
         gsap.from(words, {
+          ...(landing ? { yPercent: 45 } : {}),
           opacity: 0.12,
           stagger: 0.1,
-          ease: "none",
+          ease: landing ? "power1.out" : "none",
           scrollTrigger: {
             trigger: heading,
             start: "clamp(top 90%)",

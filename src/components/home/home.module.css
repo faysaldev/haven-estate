@@ -33,6 +33,15 @@
     transform 0.22s,
     border-color 0.22s;
 }
+/* Do not put a second transition on ScrollTrigger transforms. */
+.hero .intro a,
+.hero .aside a,
+.sheet .columns a,
+.sheet .filters a,
+.sheet .review button,
+.sheet .cta a {
+  transition-property: background-color, color, border-color;
+}
 .page h2 {
   font-size: clamp(32px, 3.23vw, 62px);
   font-weight: 500;
@@ -190,8 +199,7 @@
 .hero {
   height: clamp(650px, 83svh, 69vw);
   min-height: 45vw;
-  position: sticky;
-  top: 0;
+  position: relative;
   isolation: isolate;
   background: linear-gradient(110deg, #216bb6, #0c61b2);
   color: white;
@@ -200,7 +208,7 @@
 .scene {
   position: absolute;
   inset: 8% 0 -8%;
-  transform-origin: 58% 30%;
+  transform-origin: 58.43% 42%;
   z-index: -2;
   pointer-events: none;
 }
@@ -236,6 +244,44 @@
   background: white;
   box-shadow: 0 -20px 50px #05213f26;
 }
+/* Leave a short opening beat before the stats rise over the building.
+   Short landscape screens keep their natural scroll so controls stay reachable. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  .page > .hero {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100dvh;
+  }
+  .hero + .sheet {
+    margin-top: clamp(200px, 40svh, 460px);
+  }
+  .hero .scroll {
+    bottom: 6%;
+  }
+  @media (max-width: 760px) {
+    .hero .intro {
+      bottom: 6%;
+    }
+  }
+}
+.facade,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.facade {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
+}
+.shade {
+  background: var(--color-haven-navy);
+  opacity: 0;
+}
 /* Clip only the lettering to the photographed parapet. Both share the image coordinate system. */
 .sky {
   position: absolute;
@@ -260,11 +306,27 @@
   position: absolute;
   inset: 10.5% 4% auto;
   height: 36%;
+  scale: var(--type-scale, 1);
+  translate: 0 var(--travel, 0%);
+  transform-origin: 59% center;
   color: #fff;
   mask-image: linear-gradient(#ffffffdb, #ffffff8a 58%, #ffffff12);
   animation: arrive 1s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scroll svg {
+    animation: cue 2s ease-in-out 1s 3;
+  }
+  @keyframes cue {
+    0%,
+    45%,
+    100% {
+      translate: 0 0;
+    }
+    22% {
+      translate: 0 4px;
+    }
+  }
   .scene img {
     animation: focusBuilding 0.95s 0.32s ease-out backwards;
   }
@@ -275,7 +337,7 @@
   .category {
     animation: fadeIn 0.35s ease-out;
   }
-  .swap {
+  .serviceCopy > [aria-hidden="false"] {
     animation: arrive 0.45s ease-out;
   }
   .enter > *,
@@ -536,6 +598,9 @@
   transition: transform 0.6s;
 }
 /* The scroll animations set these, so they also reach photos that are swapped later. */
+.category:nth-child(2) {
+  translate: 0 var(--offset, 0%);
+}
 .category img {
   scale: 1.16;
   translate: 0 var(--shift, 0%);
@@ -607,18 +672,30 @@
   width: 33.333%;
   height: 100%;
   transition: transform 0.4s;
+  transform: translateX(var(--position, 0%));
   background: var(--color-glass-blue);
 }
 
-.swap {
-  display: block;
+/* Size the stage to the longest copy so wrapping never shifts a photo mid-wipe. */
+.serviceCopy {
+  display: grid;
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-  .services {
+.serviceCopy > span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.page h2.serviceCopy > span {
+  color: inherit;
+}
+.serviceCopy > [aria-hidden="true"] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .services[data-guided] {
     height: 290svh;
     padding-block: 0;
   }
-  .stage {
+  .services[data-guided] .stage {
     position: sticky;
     top: 0;
     height: 100svh;
@@ -626,7 +703,7 @@
     flex-direction: column;
     padding: 100px 0 32px;
   }
-  .stage .showcase {
+  .services[data-guided] .stage .showcase {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -1251,11 +1328,77 @@
     bottom: 24px;
   }
 }
-@media (max-width:639px) {
-  .rows .listing > a {display:grid;grid-template-columns: 30% 1fr;gap:8px}
-  .rows .photo {height:100%;aspect-ratio:auto}
-  .rows .photo > span {top:6px;left:4px;padding:4px 6px;font-size:12px}
-  .rows .details {padding:6px 0 6px 2px}
-  .rows .detailLink {grid-column:span 2}
-  .rows .listing > button {left:17px;top:auto;bottom:70px}
+@media (max-width: 639px) {
+  .rows .listing > a {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 8px;
+  }
+  .rows .photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .rows .photo > span {
+    top: 6px;
+    left: 4px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .rows .details {
+    padding: 6px 0 6px 2px;
+  }
+  .rows .detailLink {
+    grid-column: span 2;
+  }
+  .rows .listing > button {
+    left: 17px;
+    top: auto;
+    bottom: 70px;
+  }
+}
+
+.services[data-guided] :is(.showcase img, .track div) {
+  transition: none;
+}
+.services[data-guided] .track div {
+  transform: none;
+}
+.services[data-guided] .stage > .between:first-child {
+  flex-wrap: nowrap;
+}
+@media (max-width: 760px) {
+  .services[data-guided] .stage {
+    padding-block: 92px 24px;
+  }
+  .services[data-guided] .stage > .between:first-child {
+    flex-direction: column-reverse;
+  }
+  .services[data-guided] h2 {
+    font-size: clamp(26px, 7vw, 32px);
+  }
+  .services[data-guided] .track {
+    margin: 18px 0;
+  }
+  .services[data-guided] .between p {
+    font-size: 15px;
+  }
+}
+.sheet .categories:focus-within,
+.sheet .cta:focus-within,
+.services .showcase:focus-within {
+  clip-path: none !important;
+}
+/* Never move a pointer target on mouse-down. Keyboard users need the
+   focused control in its final position even at the edge of the viewport. */
+.sheet
+  :is(.listing, details, .review, .searchRow, .about > div, .columns, .cta):has(:focus-visible),
+.sheet :is(a, button):focus-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.sheet details[open] summary + p {
+  animation: rise 0.35s ease-out;
+}
+.sheet details svg {
+  transition: rotate 0.28s;
 }

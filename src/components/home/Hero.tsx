@@ -29,25 +29,112 @@ export function HavenLetters() {
   );
 }
 
+// Traced in the photograph's 960 × 540 coordinate system. The lines share the
+// photograph's transform and aspect ratio, including when its edges are cropped.
+function FacadeLight() {
+  return (
+    <svg
+      viewBox="0 0 960 540"
+      preserveAspectRatio="none"
+      className={styles.facade}
+      aria-hidden="true"
+      fill="none"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    >
+      {[
+        "M561 153 L253 247 Q220 256 221 286",
+        "M561 153 L760 333",
+        "M561 240 L246 315 Q210 324 209 350",
+        "M561 240 L763 405",
+        "M561 323 L239 382 Q200 391 199 418",
+        "M561 323 L768 472",
+        "M561 405 L227 453 Q190 461 189 487",
+        "M561 153 L565 540",
+      ].map((d) => (
+        <path key={d} d={d} pathLength={1} />
+      ))}
+    </svg>
+  );
+}
+
 export function Hero() {
   const hero = useRef<HTMLElement>(null);
 
-  // The hero stays in place while the page slides over it. Meanwhile the camera moves up to the
-  // building, the name goes down behind its roof and the text makes way to both sides.
   useMotion(hero, ({ gsap }) => {
-    const part = (name: string) => `.${name}`;
-    const desktop = window.matchMedia("(min-width: 761px)").matches;
-    const letters = gsap.utils.toArray<SVGPathElement>(`${part(styles.sky)} path`);
-    gsap
-      .timeline({
-        defaults: { ease: "none", duration: 1 },
-        scrollTrigger: { start: 0, end: () => hero.current!.offsetHeight, scrub: 0.6, invalidateOnRefresh: true },
-      })
-      .to(part(styles.scene), { scale: 1.7, yPercent: -7 }, 0)
-      .to(letters, { y: (i) => [70, 125, 190, 125, 70][i], duration: 0.6 }, 0)
-      .to(part(styles.intro), { ...(desktop ? { xPercent: -45 } : { y: -70 }), autoAlpha: 0, duration: 0.45 }, 0.05)
-      .to(part(styles.aside), { xPercent: 45, autoAlpha: 0, duration: 0.45 }, 0.05)
-      .to(part(styles.scroll), { autoAlpha: 0, duration: 0.15 }, 0);
+    const root = hero.current!;
+    // The sheet is a stable measuring point. The hero itself is sticky.
+    const sheet = root.nextElementSibling!;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    // On short screens the hero scrolls normally so visitors can reach its links.
+    const media = gsap.matchMedia();
+    media.add("(min-height: 620px)", () => {
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: sheet,
+          start: 0,
+          end: "top top",
+          scrub: 0.32,
+          invalidateOnRefresh: true,
+        },
+      });
+      timeline
+        .to(
+          root.querySelector(`.${styles.scene}`),
+          {
+            scale: () => (mobile.matches ? 1.4 : 1.73),
+            yPercent: () => (mobile.matches ? -10 : -14),
+            duration: 1,
+            ease: "power1.inOut",
+          },
+          0,
+        )
+        .to(root.querySelector(`.${styles.scroll}`), { autoAlpha: 0, duration: 0.1 }, 0)
+        .to(
+          root.querySelectorAll(`.${styles.intro} > *, .${styles.aside} > *`),
+          {
+            xPercent: (_, el) =>
+              mobile.matches ? 0 : el.parentElement.classList.contains(styles.intro) ? -28 : 28,
+            y: () => (mobile.matches ? -38 : 0),
+            autoAlpha: 0,
+            duration: 0.17,
+            stagger: 0.012,
+          },
+          0.025,
+        )
+        .fromTo(
+          root.querySelector(`.${styles.title}`),
+          { "--type-scale": 1, "--travel": "0%" },
+          {
+            "--type-scale": () => (mobile.matches ? 0.86 : 0.76),
+            "--travel": () => (mobile.matches ? "115%" : "46%"),
+            duration: 0.47,
+            ease: "power1.in",
+          },
+          0,
+        )
+        .to(
+          root.querySelectorAll(`.${styles.sky} path`),
+          {
+            y: 100,
+            duration: 0.39,
+            stagger: { each: 0.045, from: "center" },
+            ease: "power1.in",
+          },
+          0,
+        )
+        .to(root.querySelector(`.${styles.sky}`), { opacity: 0, duration: 0.23 }, 0.26)
+        .fromTo(
+          root.querySelectorAll(`.${styles.facade} path`),
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: -1, duration: 0.39, stagger: 0.034, ease: "power1.inOut" },
+          0.1,
+        )
+        .to(root.querySelector(`.${styles.shade}`), { opacity: 0.55, duration: 0.38 }, 0.62);
+    });
+    return () => media.revert();
   });
 
   return (
@@ -56,7 +143,14 @@ export function Hero() {
       <section ref={hero} aria-label="Welcome" className={styles.hero}>
         <div className={styles.scene}>
           {/* A phone shows the middle of this wide photo at full height, so it needs more than the screen's width. */}
-          <Image src="/home/residence.webp" alt="Modern white apartment building with glass balconies" fill preload sizes="(max-width: 760px) 200vw, 100vw" />
+          <Image
+            src="/home/residence.webp"
+            alt="Modern white apartment building with glass balconies"
+            fill
+            preload
+            sizes="(max-width: 760px) 200vw, 100vw"
+          />
+          <FacadeLight />
           <div className={styles.sky}>
             <h1 className={styles.title}>
               <span className="sr-only">Haven Estate – Homes for sale and rent in Bangladesh</span>
@@ -64,6 +158,7 @@ export function Hero() {
             </h1>
           </div>
         </div>
+        <div className={styles.shade} aria-hidden="true" />
         <div className={styles.intro}>
           <Building2 aria-hidden size={32} strokeWidth={1.7} />
           <p>Find a home to buy or rent in Bangladesh, from city apartments to family houses.</p>

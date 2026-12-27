@@ -12,13 +12,15 @@ let library: Promise<Motion> | undefined;
 
 // Loaded after the page is on screen, so the animations never delay the first view.
 function load() {
-  library ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("gsap/SplitText")]).then(
-    ([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
-      gsap.registerPlugin(ScrollTrigger, SplitText);
-      ScrollTrigger.config({ ignoreMobileResize: true });
-      return { gsap, ScrollTrigger, SplitText };
-    },
-  );
+  library ??= Promise.all([
+    import("gsap"),
+    import("gsap/ScrollTrigger"),
+    import("gsap/SplitText"),
+  ]).then(([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    return { gsap, ScrollTrigger, SplitText };
+  });
   library.catch(() => (library = undefined));
   return library;
 }
@@ -27,34 +29,50 @@ function load() {
  * Runs scroll animations for the elements inside `scope` and undoes them when it leaves the page.
  * Without JavaScript, or when the visitor prefers less motion, everything simply stays in place.
  */
-export function useMotion(scope: RefObject<HTMLElement | null>, setup: (motion: Motion) => void, ready: unknown = true) {
+export function useMotion(
+  scope: RefObject<HTMLElement | null>,
+  setup: (motion: Motion) => void,
+  ready: unknown = true,
+) {
   const latest = useRef(setup);
   useEffect(() => {
     latest.current = setup;
   });
   useEffect(() => {
     const root = scope.current;
-    if (!ready || !root || !window.matchMedia(allowed).matches) return;
+    if (!ready || !root) return;
+    const preference = window.matchMedia(allowed);
     let active = true;
     let undo = () => {};
-    load().then((motion) => {
-      if (!active) return;
-      const media = motion.gsap.matchMedia(root);
-      media.add(allowed, () => latest.current(motion));
-      // Loaded listings and opened questions move everything below them.
-      let timer = 0;
-      const resized = new ResizeObserver(() => {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => motion.ScrollTrigger.refresh(true), 150);
-      });
-      resized.observe(root);
-      undo = () => {
-        window.clearTimeout(timer);
-        resized.disconnect();
-        media.revert();
-      };
-    }, () => {});
+    const init = () => {
+      if (!preference.matches) return;
+      preference.removeEventListener("change", init);
+      load().then(
+        (motion) => {
+          if (!active) return;
+          const media = motion.gsap.matchMedia(root);
+          media.add(allowed, () => latest.current(motion));
+          // Loaded listings and opened questions move everything below them.
+          let timer = 0;
+          const resized = new ResizeObserver(() => {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => motion.ScrollTrigger.refresh(true), 150);
+          });
+          resized.observe(root);
+          undo = () => {
+            window.clearTimeout(timer);
+            resized.disconnect();
+            media.revert();
+          };
+        },
+        () => {},
+      );
+    };
+    // Listen until the first opt-in. GSAP handles later changes and reverts styles.
+    preference.addEventListener("change", init);
+    init();
     return () => {
+      preference.removeEventListener("change", init);
       active = false;
       undo();
     };
