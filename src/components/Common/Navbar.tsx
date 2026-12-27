@@ -1,221 +1,140 @@
 "use client";
-import { Button } from "@/src/components/ui/button";
-import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { BrandLogo } from "@/src/components/Common/BrandLogo";
-import { useState, useEffect, useCallback } from "react";
-import { useSelector } from "react-redux";
+
 import { usePathname } from "next/navigation";
-import { throttle } from "@/src/utils/helpers";
+import Link from "next/link";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import { BrandLogo } from "@/src/components/Common/BrandLogo";
+import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/src/components/ui/dialog";
+import { CategoryLinks, PropertySearch } from "../home/Search";
+import styles from "../home/home.module.css";
 
-// Move static data outside component to prevent recreation on each render
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/listings", label: "Properties" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const;
+const navigation = [
+  ["Home", "#home"],
+  ["About us", "/about"],
+  ["Properties", "/listings"],
+  ["Services", "#services"],
+];
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+export default function Navbar({overlay=false}: {overlay?: boolean}) {
+ const path=usePathname();
+ const home = path==="/";
   const user = useSelector(selectCurrentUser);
-  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [search, setSearch] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleScroll = throttle(() => {
-      setIsScrolled(window.scrollY > 20);
-    }, 100);
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const update = () => setScrolled(window.scrollY > 50);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-  const isActiveLink = useCallback((href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  }, [pathname]);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: Event) => {
+      if (!header.current?.contains(e.target as Node)) setMenu(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+    };
+  }, [menu]);
 
-  const closeMenu = useCallback(() => {
-    setIsMenuOpen(false);
-  }, []);
-
-  const toggleMenu = useCallback(() => {
-    setIsMenuOpen(prev => !prev);
-  }, []);
+  const solid = !overlay || menu || scrolled;
+  const account = user ? (
+    <Link href={user.role === "admin" ? "/admin" : "/buyer"}>Dashboard</Link>
+  ) : (
+    <>
+      <Link href="/auth/signin">Sign In</Link>
+      <Link className={styles.join} href="/auth/signup">
+        Get Started <ArrowUpRight size={16} />
+      </Link>
+    </>
+  );
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-haven-navy/10"
-          : "bg-white/95 backdrop-blur-sm border-b border-transparent"
-      }`}
+    <header
+      ref={header}
+      className={styles.header} data-interior={!overlay}
+      data-solid={solid}
+      onKeyDown={(e) => {
+        if (menu && e.key === "Escape") {
+          setMenu(false);
+          toggle.current?.focus();
+        }
+      }}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="inline-flex shrink-0 items-center">
-            <BrandLogo className="w-44 md:w-40 lg:w-52" />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative px-2 lg:px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                  isActiveLink(link.href)
-                    ? "text-haven-navy"
-                    : "text-haven-navy/70 hover:text-haven-navy"
-                }`}
-              >
-                <span className="relative z-10">{link.label}</span>
-                {/* Hover Background */}
-                <span
-                  className={`absolute inset-0 rounded-lg transition-all duration-300 ${
-                    isActiveLink(link.href)
-                      ? "bg-haven-navy/10"
-                      : "bg-transparent group-hover:bg-haven-navy/5"
-                  }`}
-                />
-                {/* Active Indicator */}
-                <span
-                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-glass-blue rounded-full transition-all duration-300 ${
-                    isActiveLink(link.href) ? "w-6" : "w-0 group-hover:w-4"
-                  }`}
-                />
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            {user ? (
-              <Button
-                asChild
-                className="group relative px-3 lg:px-6 bg-gradient-to-r from-haven-deep to-haven-navy hover:from-haven-navy hover:to-haven-deep text-white shadow-lg hover:shadow-haven-navy/30 transition-all duration-300 overflow-hidden"
-              >
-                <Link href="/buyer" className="flex items-center gap-2">
-                  <span>Dashboard</span>
-                  <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            ) : (
-              <>
-                <Button
-                  variant="ghost"
-                  asChild
-                  className="px-3 lg:px-5 text-haven-navy hover:text-haven-navy hover:bg-haven-navy/10 transition-all duration-300"
-                >
-                  <Link href="/auth/signin">Sign In</Link>
-                </Button>
-                <Button
-                  asChild
-                  className="group relative px-3 lg:px-6 bg-gradient-to-r from-haven-deep to-haven-navy hover:from-haven-navy hover:to-haven-deep text-white shadow-lg hover:shadow-haven-navy/30 transition-all duration-300 overflow-hidden btn-shine"
-                >
-                  <Link href="/auth/signup" className="flex items-center gap-2">
-                    <span>Get Started</span>
-                    <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden relative p-2.5 text-haven-navy hover:bg-haven-navy/10 rounded-xl transition-all duration-300"
-            onClick={toggleMenu}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+      <div className={styles.bar}>
+        <Link href={home ? "#home":"/"} onClick={() => setMenu(false)}>
+          <BrandLogo inverted={!solid} className="w-40 lg:w-44" />
+        </Link>
+        <nav aria-label="Main" className={styles.nav}>
+          {navigation.map(([name, href]) => (
+            <Link key={href} aria-current={path===href?"page":undefined} href={href.startsWith("#")&&!home?"/"+href:href}>
+              {name}
+            </Link>
+          ))}
+          <Link href="/contact" aria-current={path==="/contact"?"page":undefined}>Contact</Link>
+        </nav>
+        <div className="flex items-center gap-2 lg:gap-4">
+          <Dialog
+            open={search}
+            onOpenChange={(value) => {
+              setSearch(value);
+              setMenu(false);
+            }}
           >
-            <div className="relative w-6 h-6">
-              <span
-                className={`absolute left-0 block h-0.5 w-6 bg-haven-navy transform transition-all duration-300 ${
-                  isMenuOpen ? "top-3 rotate-45" : "top-1"
-                }`}
-              />
-              <span
-                className={`absolute left-0 top-3 block h-0.5 bg-haven-navy transform transition-all duration-300 ${
-                  isMenuOpen ? "w-0 opacity-0" : "w-6 opacity-100"
-                }`}
-              />
-              <span
-                className={`absolute left-0 block h-0.5 w-6 bg-haven-navy transform transition-all duration-300 ${
-                  isMenuOpen ? "top-3 -rotate-45" : "top-5"
-                }`}
-              />
-            </div>
+            <DialogTrigger className={styles.searchIcon} aria-label="Search properties">
+              <Search size={20} />
+            </DialogTrigger>
+            <DialogContent
+              aria-describedby={undefined}
+              className="border-none bg-white p-6 text-haven-navy sm:max-w-xl sm:p-8"
+            >
+              <DialogTitle className="mb-2 text-2xl">Find a property</DialogTitle>
+              <PropertySearch onSubmit={()=>setSearch(false)} />
+              <CategoryLinks onSelect={()=>setSearch(false)}/>
+            </DialogContent>
+          </Dialog>
+          <div className={styles.account}>{account}</div>
+          <button
+            type="button"
+            ref={toggle}
+            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-expanded={menu}
+            aria-controls={menu ? "mobile-nav" : undefined}
+            className={styles.menuToggle}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
           </button>
         </div>
-
-        {/* Mobile Navigation */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-            isMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div className="py-6 space-y-2 border-t border-haven-navy/10">
-            {NAV_LINKS.map((link, index) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 ${
-                  isActiveLink(link.href)
-                    ? "bg-haven-navy/10 text-haven-navy"
-                    : "text-haven-navy/70 hover:bg-haven-navy/5 hover:text-haven-navy"
-                }`}
-                onClick={closeMenu}
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                <span className="font-medium">{link.label}</span>
-                <ChevronRight
-                  className={`w-4 h-4 transition-transform duration-300 ${
-                    isActiveLink(link.href) ? "translate-x-1" : ""
-                  }`}
-                />
-              </Link>
-            ))}
-
-            <div className="pt-4 mt-4 border-t border-haven-navy/10 space-y-3">
-              {user ? (
-                <Button
-                  asChild
-                  className="w-full bg-gradient-to-r from-haven-deep to-haven-navy text-white shadow-lg"
-                >
-                  <Link href="/buyer" onClick={closeMenu}>
-                    Go to Dashboard
-                  </Link>
-                </Button>
-              ) : (
-                <>
-                  <Button
-                    variant="outline"
-                    asChild
-                    className="w-full border-haven-navy/30 text-haven-navy hover:bg-haven-navy/10"
-                  >
-                    <Link href="/auth/signin" onClick={closeMenu}>
-                      Sign In
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    className="w-full bg-gradient-to-r from-haven-deep to-haven-navy text-white shadow-lg"
-                  >
-                    <Link href="/auth/signup" onClick={closeMenu}>
-                      Get Started
-                    </Link>
-                  </Button>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
       </div>
-    </nav>
+      {menu && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className={styles.menu}
+          onClick={() => setMenu(false)}
+        >
+          {navigation.map(([name, href]) => (
+            <Link key={href} aria-current={path===href?"page":undefined} href={href.startsWith("#")&&!home?"/"+href:href}>
+              {name}
+            </Link>
+          ))}
+          <Link href="/contact" aria-current={path==="/contact"?"page":undefined}>Contact</Link>
+          {account}
+        </nav>
+      )}
+    </header>
   );
-};
+}
 
-export default Navbar;

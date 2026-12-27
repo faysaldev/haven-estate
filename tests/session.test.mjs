@@ -72,6 +72,24 @@ test("production frontend with an isolated API", async t => {
     assert.match(logout.headers.get("set-cookie"), /Max-Age=0/i);
   });
 
+  await t.test("homepage renders public navigation, search and all listing filters", async () => {
+    const response = await fetch(new URL("/", base));
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    for (const path of [
+      "/about", "/contact", "/listings", "/auth/signin", "/auth/signup",
+      "/listings?status=sale", "/listings?status=rent",
+      ...["apartment", "condo", "house", "land"].map(type => "/listings?type=" + type),
+    ]) {
+      assert.ok(html.includes('href="' + path + '"'), path);
+    }
+    assert.match(html, /aria-label="Search properties"/);
+    for (const id of ["overview", "services", "properties"]) {
+      assert.ok(html.includes('id="' + id + '"'), id);
+    }
+    assert.match(html, /src="\/home\/residence\.webp"/);
+  });
+
   await t.test("listing metadata reads the published listing without counting a view", async () => {
     const page = await fetch(new URL("/listings/" + listingId, base));
     assert.equal(page.status, 200);
