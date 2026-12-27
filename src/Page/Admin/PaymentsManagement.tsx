@@ -95,7 +95,7 @@ function LinkedPayment({ actions }: { actions: (payment: PaymentWithDeal) => Rea
             ["Method", methodLabels[shown.method]],
             ["Reference", shown.reference || "None"],
             ["Recorded by", shown.recordedBy?.name ?? "Paid by the buyer"],
-            ["Receipt", shown.receiptNo ? <Link className="underline underline-offset-4" href={"/receipts/" + shown._id}>{shown.receiptNo}</Link> : "After approval"],
+            ["Receipt", shown.receiptNo ? <Link className="underline underline-offset-4" href={"/receipts/" + shown._id}>{shown.receiptNo}</Link> : shown.status === "pending" ? "After approval" : "None"],
           ]} />
           {(shown.reason || shown.note) && <p className="rounded-xl bg-haven-mist p-4 text-sm whitespace-pre-line wrap-anywhere">{shown.reason || shown.note}</p>}
         </>
