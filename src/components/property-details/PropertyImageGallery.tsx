@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "../ui/dialog";
+import styles from "../home/home.module.css";
 import type { Property } from "@/src/utils/properties";
 
 function Photo({
@@ -104,7 +105,8 @@ export function PropertyImageGallery({ property }: { property: Property }) {
     <Dialog>
       <div
         {...swipe}
-        className="relative h-[clamp(310px,39vw,720px)] overflow-hidden rounded-3xl bg-haven-mist"
+        data-motion="gallery"
+        className={styles.frame + " " + styles.doorway + " relative h-[clamp(310px,39vw,720px)] overflow-hidden rounded-3xl bg-haven-mist"}
       >
         <DialogTrigger
           className="absolute inset-0 size-full cursor-zoom-in"

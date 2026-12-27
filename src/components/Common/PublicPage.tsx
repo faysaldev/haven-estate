@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import styles from "../home/home.module.css";
+import PageMotion from "./PageMotion";
 
 export default function PublicPage({
   children,
@@ -11,12 +11,12 @@ export default function PublicPage({
   overlay?: boolean;
 }) {
   return (
-    <div id="home" className={styles.page}>
+    <PageMotion>
       <Navbar overlay={overlay} />
       <main className={overlay ? "" : "pt-24 lg:pt-28"}>{children}</main>
       <div className="border-t border-haven-navy/15">
         <Footer />
       </div>
-    </div>
+    </PageMotion>
   );
 }

@@ -278,6 +278,26 @@
   .swap {
     animation: arrive 0.45s ease-out;
   }
+  .enter > *,
+  .results > * {
+    animation: rise 0.6s calc(var(--turn, 0) * 70ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  :is(.enter, .results) > :nth-child(2) {
+    --turn: 1;
+  }
+  :is(.enter, .results) > :nth-child(3) {
+    --turn: 2;
+  }
+  :is(.enter, .results) > :nth-child(4) {
+    --turn: 3;
+  }
+  :is(.enter, .results) > :nth-child(n + 5) {
+    --turn: 4;
+  }
+  /* You step into the property through its front door. */
+  .doorway {
+    animation: openDoorway 1s cubic-bezier(0.65, 0, 0.2, 1);
+  }
 }
 @keyframes focusBuilding {
   from {
@@ -291,6 +311,20 @@
   }
   to {
     opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes openDoorway {
+  from {
+    clip-path: inset(8% 34% 0 34% round 300px 300px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 24px 24px 24px 24px);
   }
 }
 @keyframes arrive {
@@ -507,7 +541,8 @@
   translate: 0 var(--shift, 0%);
 }
 .showcase img,
-.cta img {
+.cta img,
+.frame img {
   scale: var(--zoom, 1);
 }
 .category:hover img,

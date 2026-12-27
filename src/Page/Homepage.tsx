@@ -15,29 +15,34 @@ export default function Homepage() {
     <div id="home" className={styles.page}>
       <Hero />
       <HomeMotion>
-      <main>
-        <Stats />
-        <AboutHomes />
-        <Services />
-        <Featured />
-        <Testimonials />
-        <Faqs items={homeFaqs}>
-          <Link href="/listings" className={styles.button}>
-            Browse properties
-          </Link>
-          <Link href="/contact" className={styles.label}>
-            Ask us anything
-          </Link>
-        </Faqs>
-        <section className={styles.cta}>
-          <Image src="/cta.jpg" fill alt="Apartment building lit up at night above the city" sizes="94vw" />
-          <h2>Ready to see a home in person?</h2>
-          <Link href="/contact" className={styles.lightButton}>
-            Get in touch <ArrowUpRight size={18} />
-          </Link>
-        </section>
-      </main>
-      <Footer />
+        <main>
+          <Stats />
+          <AboutHomes />
+          <Services />
+          <Featured />
+          <Testimonials />
+          <Faqs items={homeFaqs}>
+            <Link href="/listings" className={styles.button}>
+              Browse properties
+            </Link>
+            <Link href="/contact" className={styles.label}>
+              Ask us anything
+            </Link>
+          </Faqs>
+          <section className={styles.cta}>
+            <Image
+              src="/cta.jpg"
+              fill
+              alt="Apartment building lit up at night above the city"
+              sizes="94vw"
+            />
+            <h2>Ready to see a home in person?</h2>
+            <Link href="/contact" className={styles.lightButton}>
+              Get in touch <ArrowUpRight size={18} />
+            </Link>
+          </section>
+        </main>
+        <Footer />
       </HomeMotion>
     </div>
   );

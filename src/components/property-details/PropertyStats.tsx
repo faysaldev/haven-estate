@@ -15,7 +15,7 @@ export function PropertyStats({ property: p }: { property: Property }) {
         {stats
           .filter((s) => s.value)
           .map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex flex-col-reverse gap-1">
+            <div key={label} data-motion="fact" className="flex flex-col-reverse gap-1">
               <dt className="text-sm text-haven-muted">{label}</dt>
               <dd className="text-2xl tracking-tight capitalize">
                 <Icon className="mb-3 text-glass-blue" strokeWidth={1.55} />
