@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail, Phone, UserPlus, Users } from "lucide-react";
 import { toast } from "sonner";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { CardListSkeleton } from "@/src/components/dashboard/skeletons";
 import { Badge } from "@/src/components/ui/badge";
 import { Button } from "@/src/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/src/components/ui/dialog";
@@ -70,7 +71,7 @@ export default function StaffManagement() {
         icon={Users}
         title="Staff"
         description="Invite your team and choose what each person can do"
-        count={staff && { label: "Total Staff", value: staff.length }}
+        count={{ label: "Total Staff", value: staff?.length }} loading={isFetching}
       />
       <div className="flex justify-end">
         <Dialog open={open} onOpenChange={setOpen}>
@@ -92,7 +93,7 @@ export default function StaffManagement() {
       </div>
 
       {!staff ? (
-        <PageState loading={isFetching} message="Staff could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<CardListSkeleton avatar />} message="Staff could not be loaded." onRetry={refetch} />
       ) : (
         <ul className="grid gap-4">
           {staff.map((member) => (

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ConfirmDialog, type Confirmation } from "@/src/components/dashboard/ConfirmDialog";
 import { Facts, InquiryStatus, ListingSummary, OpenRow, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { TableSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
 import { Choice, fresh, SearchBox } from "@/src/components/leads/fields";
@@ -25,6 +26,8 @@ const statuses = { all: "All statuses", pending: "Pending", confirmed: "Confirme
 const day = (date: string) => format(new Date(date), "d MMM yyyy");
 const dollars = (amount: number) => "$" + amount.toLocaleString();
 const payment = ({ paidAt, awaitingPayment }: Booking) => (paidAt ? "Paid" : awaitingPayment ? "Awaiting payment" : "No online payment");
+
+const heads = ["Customer", "Property", "Advance", "Payment", "Booked", "Status"];
 
 export default function BookingsManagement() {
   const manages = isManager(useAppSelector(selectCurrentUser)?.role);
@@ -73,7 +76,7 @@ export default function BookingsManagement() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={CreditCard} title="Bookings Management" description="Manage property bookings and reservations"
-        count={data && { label: "Total Bookings", value: data.pagination.totalItems }}
+        count={{ label: "Total Bookings", value: data?.pagination.totalItems }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center gap-3">
         <SearchBox label="Search name, phone or property" value="" onSearch={(text) => { setSearch(text); setPage(1); }} />
@@ -81,10 +84,10 @@ export default function BookingsManagement() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Bookings could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<TableSkeleton title="All bookings" heads={heads} />} message="Bookings could not be loaded." onRetry={refetch} />
       ) : (
         <>
-          <Table title="All bookings" heads={["Customer", "Property", "Advance", "Payment", "Booked", "Status"]} empty="No bookings match.">
+          <Table title="All bookings" heads={heads} empty="No bookings match.">
             {currentData.data.map((row) => (
               <OpenRow key={row._id} name={row.name} note={row.email} onOpen={() => drawer.open(row)}>
                 <td className="min-w-40 wrap-anywhere">{row.property?.title ?? "Property deleted"}</td>

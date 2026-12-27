@@ -88,9 +88,11 @@ export function Table({ title, heads, children, empty, actions }: {
 }
 export const Amount = ({ children }: { children: number }) => <span className="whitespace-nowrap tabular-nums">{money(children)}</span>;
 
+export const scheduleHeads = ["Installment", "Due date", "Amount", "Paid", "Remaining", "Status"];
+
 export function ScheduleTable({ lines, onWaive }: { lines: Line[]; onWaive?: (line: Line) => void }) {
   return (
-    <Table title="Installments" heads={["Installment", "Due date", "Amount", "Paid", "Remaining", "Status"]} empty="No installments.">
+    <Table title="Installments" heads={scheduleHeads} empty="No installments.">
       {lines.map((line) => (
         <tr key={line.no}>
           <td className="min-w-32">{line.label}</td>

@@ -16,7 +16,6 @@ import {
   Activity,
   BarChart3,
   Clock,
-  Loader2,
   AlertCircle,
 } from "lucide-react";
 import {
@@ -24,6 +23,8 @@ import {
   useGetRecentActivitiesQuery,
   useGetTopPropertiesViewQuery,
 } from "@/src/redux/features/Admin/Dashboard/dashboardApi";
+import { DashboardSkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { useAppSelector } from "@/src/redux/hooks";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 
@@ -54,39 +55,7 @@ const Dashboard = () => {
 
   // Handle loading states
   if (statsLoading || activityLoading || propertiesLoading) {
-    return (
-      <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
-        {/* Welcome Section Skeleton */}
-        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
-          <div className="animate-pulse space-y-4">
-            <div className="h-4 bg-white/20 rounded w-32" />
-            <div className="h-10 bg-white/20 rounded w-64" />
-            <div className="h-4 bg-white/10 rounded w-96" />
-          </div>
-        </div>
-
-        {/* Stats Skeleton */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 border border-haven-navy/10 animate-pulse">
-              <div className="flex items-center justify-between">
-                <div className="space-y-3 flex-1">
-                  <div className="h-4 bg-haven-deep/10 rounded w-24" />
-                  <div className="h-8 bg-haven-deep/10 rounded w-16" />
-                </div>
-                <div className="w-14 h-14 bg-haven-deep/10 rounded-2xl" />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Loading indicator */}
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 text-haven-navy animate-spin" />
-          <span className="ml-3 text-haven-muted">Loading dashboard data...</span>
-        </div>
-      </div>
-    );
+    return <Loading><DashboardSkeleton /></Loading>;
   }
 
   // Handle error states

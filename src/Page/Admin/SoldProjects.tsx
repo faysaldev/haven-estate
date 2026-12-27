@@ -6,6 +6,7 @@ import { ArrowLeft, BadgeCheck } from "lucide-react";
 import { MonthChart } from "@/src/components/finance/MonthChart";
 import { Amount, DealLink, Figures, PaidBar, StatusBadge, Table } from "@/src/components/finance/parts";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { FinanceSkeleton, SoldProjectsSkeleton } from "@/src/components/dashboard/skeletons";
 import { Choice, fresh, panel } from "@/src/components/leads/fields";
 import { Badge } from "@/src/components/ui/badge";
 import { useGetProjectFinanceQuery, useGetSoldProjectsQuery } from "@/src/redux/features/Admin/Finance/financeApi";
@@ -22,10 +23,10 @@ export default function SoldProjects() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={BadgeCheck} title="Sold Projects" description="Units sold and money received, project by project"
-        count={data && { label: "Sold Out", value: data.projects.filter((project) => project.soldOut).length }}
+        count={{ label: "Sold Out", value: data?.projects.filter((project) => project.soldOut).length }} loading={isFetching}
       />
       <Choice label="Show" value={show} onChange={setShow} options={{ all: "All with sales", sold_out: "Sold out", selling: "Still selling" }} />
-      {!data || !list ? <PageState loading={isFetching} message="Projects could not be loaded." onRetry={refetch} /> : (
+      {!data || !list ? <PageState loading={isFetching} skeleton={<SoldProjectsSkeleton />} message="Projects could not be loaded." onRetry={refetch} /> : (
         <>
           {!list.length && <p className={panel + " p-16 text-center text-haven-muted"}>No projects here yet.</p>}
           <ul className="grid gap-4 xl:grid-cols-2">
@@ -63,6 +64,8 @@ export default function SoldProjects() {
   );
 }
 
+const unitHeads = ["Unit", "Status", "Buyer", "Price", "Paid", "Remaining", "Next due"];
+
 export function SoldProjectDetails({ id }: { id: string }) {
   const { data, isFetching, refetch } = useGetProjectFinanceQuery(id, fresh);
   return (
@@ -70,7 +73,7 @@ export function SoldProjectDetails({ id }: { id: string }) {
       <Link href="/admin/sold-projects" className="inline-flex items-center gap-2 text-sm text-haven-muted hover:text-haven-navy">
         <ArrowLeft className="size-4" /> All sold projects
       </Link>
-      {!data ? <PageState loading={isFetching} message="This project was not found." onRetry={refetch} /> : (
+      {!data ? <PageState loading={isFetching} skeleton={<FinanceSkeleton header title="Units and buyers" heads={unitHeads} />} message="This project was not found." onRetry={refetch} /> : (
         <>
           <header className={panel + " p-5 sm:p-6"}>
             <div className="flex flex-wrap items-center gap-3">
@@ -81,7 +84,7 @@ export function SoldProjectDetails({ id }: { id: string }) {
           </header>
           <Figures items={totalFigures(data.totals)} />
           <MonthChart months={data.months} />
-          <Table title="Units and buyers" heads={["Unit", "Status", "Buyer", "Price", "Paid", "Remaining", "Next due"]} empty="No units listed.">
+          <Table title="Units and buyers" heads={unitHeads} empty="No units listed.">
             {data.units.map(({ deal, ...unit }) => (
               <tr key={unit._id}>
                 <td className="min-w-24">{unit.unitNumber || unit.title}</td>

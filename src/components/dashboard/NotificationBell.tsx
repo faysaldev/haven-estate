@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, Bell } from "lucide-react";
 import { live, useGetNotificationsQuery, useGetUnreadCountQuery } from "@/src/redux/features/Admin/Notifications/notificationsApi";
 import { NotificationLink, rowClass, useIsBuyer } from "./notifications";
+import { NotificationsSkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 
 export function NotificationBell() {
   const { data: count = 0 } = useGetUnreadCountQuery(undefined, live);
@@ -73,9 +75,9 @@ function Latest({ id, count, onClose }: { id: string; count: number; onClose: ()
               <li key={item._id} className={rowClass(item)}><NotificationLink small item={item} onOpen={onClose} /></li>
             ))}
           </ul>
-        ) : (
+        ) : !data && isFetching ? <Loading><NotificationsSkeleton small /></Loading> : (
           <div role="status" className="px-4 py-10 text-center text-sm text-haven-muted">
-            {data ? "Nothing yet. New activity appears here." : isFetching ? "Loading…" : (
+            {data ? "Nothing yet. New activity appears here." : (
               <>Notifications could not be loaded. <button className="underline underline-offset-4" onClick={refetch}>Try again</button></>
             )}
           </div>

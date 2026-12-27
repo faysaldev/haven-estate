@@ -7,6 +7,8 @@ import { useGetFeaturedPropertiesQuery } from "@/src/redux/features/Admin/Proper
 
 import type { Property } from "@/src/utils/properties";
 import { CategoryLinks, PropertySearch } from "./Search";
+import { PropertyCardsSkeleton } from "@/src/components/Property/PropertySkeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import styles from "./home.module.css";
 
 import { listingMotion } from "./motions";
@@ -36,7 +38,7 @@ export function Featured() {
           <CategoryLinks />
         </div>
         {isLoading ? (
-          <p role="status">Loading featured properties…</p>
+          <Loading className={styles.grid}><PropertyCardsSkeleton /></Loading>
         ) : isError ? (
           <div className="flex flex-wrap items-center gap-4" role="status">
             Featured properties are unavailable.{" "}

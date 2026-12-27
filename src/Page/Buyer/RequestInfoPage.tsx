@@ -4,13 +4,15 @@ import { ListingSummary, Person, Section, useLinkedItem, useOpenRow } from "@/sr
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
 import { Drawer } from "@/src/components/ui/drawer";
+import { BuyerListSkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { useLazyGetRequestQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { InfoRequest } from "@/src/types/inquiry.type";
 
 import { useGetMyRequestViewingQuery } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
 import { format } from "date-fns";
-import { MessageSquare, Building2, MapPin, Eye, Clock, CheckCircle, Mail, MailOpen, Loader2, FileText, ArrowRight, Calendar } from "lucide-react";
+import { MessageSquare, Building2, MapPin, Eye, Clock, CheckCircle, Mail, MailOpen, FileText, ArrowRight, Calendar } from "lucide-react";
 
 const when = (date: string) => format(new Date(date), "d MMM yyyy, h:mm a");
 
@@ -83,10 +85,7 @@ const RequestInfoPage = () => {
       {/* Requests List */}
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         {isFetching && !data ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
-            <p className="text-haven-muted">Loading your requests...</p>
-          </div>
+          <Loading><BuyerListSkeleton /></Loading>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
             {data.data.map((row: InfoRequest) => {

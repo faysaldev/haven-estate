@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { Calendar, MessageSquare, Building2, ArrowRight, Clock, Activity } from "lucide-react";
+import { ActivitySkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { useGetBuyerRecentActivitiesQuery } from "@/src/redux/features/Buyer/buyers";
 import { useAppSelector } from "@/src/redux/hooks";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
@@ -113,17 +115,7 @@ const DashboardHome = () => {
 
         <div className="p-6">
           {isLoading ? (
-            <div className="space-y-4">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex items-start gap-4 animate-pulse">
-                  <div className="w-10 h-10 bg-haven-deep/10 rounded-xl" />
-                  <div className="flex-1 space-y-2">
-                    <div className="h-4 bg-haven-deep/10 rounded w-1/3" />
-                    <div className="h-3 bg-haven-deep/5 rounded w-2/3" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Loading><ActivitySkeleton rows={3} /></Loading>
           ) : recentActivities?.length > 0 ? (
             <div className="space-y-4">
               {recentActivities?.slice(0, 5).map(

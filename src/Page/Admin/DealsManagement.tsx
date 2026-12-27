@@ -5,6 +5,7 @@ import { FileText, Plus } from "lucide-react";
 import { DealForm } from "@/src/components/finance/DealForm";
 import { DealLink, dealStates, PaidBar, StatusBadge } from "@/src/components/finance/parts";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { CardListSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Choice, FormDialog, fresh, panel, SearchBox } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
@@ -28,7 +29,7 @@ export default function DealsManagement() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={FileText} title="Deals" description="Every unit sold, and what is still owed"
-        count={currentData && { label: "Deals", value: currentData.pagination.totalItems }}
+        count={{ label: "Deals", value: currentData?.pagination.totalItems }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center gap-3">
         <SearchBox label="Search deal, customer or unit" value="" onSearch={(text) => { setSearch(text); setPage(1); }} />
@@ -36,7 +37,7 @@ export default function DealsManagement() {
         {manages && <Button className="sm:ml-auto" onClick={() => setAdding(true)}><Plus /> New Deal</Button>}
       </div>
       {!currentData ? (
-        <PageState loading={isFetching} message="Deals could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<CardListSkeleton />} message="Deals could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>
           {search || state !== "all" ? "No deals match." : manages ? "No deals yet. Add one when a customer buys a unit." : "None of your sales have a deal yet."}

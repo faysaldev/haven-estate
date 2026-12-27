@@ -3,7 +3,9 @@
 import { useRef } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { PropertyDetailSkeleton } from "@/src/components/Property/PropertySkeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import PublicPage from "@/src/components/Common/PublicPage";
 import { PropertyImageGallery } from "@/src/components/property-details/PropertyImageGallery";
 import { PropertyHeader } from "@/src/components/property-details/PropertyHeader";
@@ -92,10 +94,7 @@ export default function PropertyDetail({ initial }: { initial?: Property }) {
         </Link>
         {!property ? (
           isFetching ? (
-            <div className="haven-empty" role="status">
-              <Loader2 className="motion-safe:animate-spin" />
-              Loading property…
-            </div>
+            <Loading><PropertyDetailSkeleton /></Loading>
           ) : (
             <div className="haven-empty" role="alert">
               <h1 className="text-4xl">Property unavailable</h1>

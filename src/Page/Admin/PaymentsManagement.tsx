@@ -8,6 +8,7 @@ import { Amount, DealLink, StatusBadge, Table } from "@/src/components/finance/p
 import { usePaymentActions } from "@/src/components/finance/usePaymentActions";
 import { Facts } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { FactsSkeleton, TableSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
@@ -18,6 +19,8 @@ import { money, showDay, unitName } from "@/src/utils/finance";
 
 const views: Record<PaymentStatus, string> = { pending: "Waiting", approved: "Approved", rejected: "Rejected", reversed: "Reversed" };
 
+const heads = ["Customer", "Received", "Amount", "Method", ""];
+
 export default function PaymentsManagement() {
   const [status, setStatus] = useState<PaymentStatus>("pending");
   const [page, setPage] = useState(1);
@@ -27,7 +30,7 @@ export default function PaymentsManagement() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={Wallet} title="Payments" description="Money counts as received once it is approved"
-        count={currentData && { label: views[status], value: currentData.pagination.totalItems }}
+        count={{ label: views[status], value: currentData?.pagination.totalItems }} loading={isFetching}
       />
       <div role="group" aria-label="Show" className="flex w-fit flex-wrap gap-1 rounded-2xl bg-white p-1 border border-haven-navy/10">
         {(Object.keys(views) as PaymentStatus[]).map((name) => (
@@ -39,9 +42,9 @@ export default function PaymentsManagement() {
           </Button>
         ))}
       </div>
-      {!currentData ? <PageState loading={isFetching} message="Payments could not be loaded." onRetry={refetch} /> : (
+      {!currentData ? <PageState loading={isFetching} skeleton={<TableSkeleton title={views[status] + " payments"} heads={heads} />} message="Payments could not be loaded." onRetry={refetch} /> : (
         <Table
-          title={views[status] + " payments"} heads={["Customer", "Received", "Amount", "Method", ""]}
+          title={views[status] + " payments"} heads={heads}
           empty={status === "pending" ? "Nothing is waiting for approval." : "None yet."}
         >
           {currentData.data.map((payment) => (
@@ -85,7 +88,7 @@ function LinkedPayment({ actions }: { actions: (payment: PaymentWithDeal) => Rea
       open={!!id} onClose={() => router.replace(pathname, { scroll: false })} title={shown ? money(shown.amount) : "Payment"}
       subtitle={shown && <StatusBadge status={shown.status} />} footer={shown && actions(shown)}
     >
-      {!shown || isError ? <PageState loading={isFetching} message="This payment could not be loaded." onRetry={refetch} /> : (
+      {!shown || isError ? <PageState loading={isFetching} skeleton={<FactsSkeleton />} message="This payment could not be loaded." onRetry={refetch} /> : (
         <>
           <Facts items={[
             ["Customer", shown.deal?.customer?.name ?? "Not known"],

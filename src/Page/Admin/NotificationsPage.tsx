@@ -5,6 +5,7 @@ import { Bell, Check, CheckCheck } from "lucide-react";
 import { toast } from "sonner";
 import { NotificationLink, rowClass, useIsBuyer } from "@/src/components/dashboard/notifications";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { NotificationsSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
@@ -28,7 +29,7 @@ export default function NotificationsPage() {
     <div className="space-y-6 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={Bell} title="Notifications" description={buyer ? "News about your viewings, requests, bookings and payments" : "New activity that needs you"}
-        count={data && { label: "Unread", value: data.unread }}
+        count={{ label: "Unread", value: data?.unread }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Show" className="flex gap-1 rounded-full border border-haven-navy/10 bg-white p-1">
@@ -50,7 +51,7 @@ export default function NotificationsPage() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Notifications could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<NotificationsSkeleton />} message="Notifications could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>{unreadOnly ? "You have read everything." : "Nothing yet. New activity appears here."}</p>
       ) : (

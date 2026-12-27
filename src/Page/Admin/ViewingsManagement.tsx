@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
 import { InquiryStatus, ListingSummary, OpenRow, Person, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { CalendarSkeleton, TableSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
 import { Choice, FormDialog, fresh, panel, SearchBox } from "@/src/components/leads/fields";
@@ -27,6 +28,8 @@ import { isManager } from "@/src/utils/roles";
 const statuses = { all: "All statuses", Scheduled: "Scheduled", Completed: "Completed", Cancelled: "Cancelled" };
 const startOfToday = () => new Date(todayKey() + "T00:00");
 const LIMIT = 500;
+
+const heads = ["Customer", "Property", "Date", "Time", "Status"];
 
 export default function ViewingsManagement() {
   const manages = isManager(useAppSelector(selectCurrentUser)?.role);
@@ -121,7 +124,7 @@ export default function ViewingsManagement() {
       )}
 
       {!viewings ? (
-        <PageState loading={isFetching} message="Viewings could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={calendar ? <CalendarSkeleton days={days.length} week={span === "week"} /> : <TableSkeleton title="All viewings" heads={heads} />} message="Viewings could not be loaded." onRetry={refetch} />
       ) : calendar ? (
         <>
           <ViewingsCalendar anchor={anchor} span={span} viewings={viewings} onOpen={(key) => setDay({ open: true, key })} onAdd={setAdding} />
@@ -131,7 +134,7 @@ export default function ViewingsManagement() {
         </>
       ) : (
         <>
-          <Table title="All viewings" heads={["Customer", "Property", "Date", "Time", "Status"]} empty="No viewings match.">
+          <Table title="All viewings" heads={heads} empty="No viewings match.">
             {viewings.map((viewing) => (
               <OpenRow key={viewing._id} name={viewing.name} note={viewing.phone} onOpen={() => chosen.open(viewing)}>
                 <td className="min-w-40 wrap-anywhere">{viewing.property_id?.title ?? "Property deleted"}</td>

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { MonthChart } from "@/src/components/finance/MonthChart";
 import { Amount, Figures, Table } from "@/src/components/finance/parts";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { FinanceSkeleton } from "@/src/components/dashboard/skeletons";
 import { Choice, field, fresh, panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -24,16 +25,18 @@ export const totalFigures = (totals: Totals) => [
     note: totals.kept ? `${money(totals.kept)} also held from cancelled deals` : undefined },
 ];
 
+const projectHeads = ["Project", "Deals", "Sales", "Received", "Remaining", "Overdue"];
+
 export default function FinanceOverview() {
   const { data, isFetching, refetch } = useGetFinanceQuery(undefined, fresh);
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner icon={ChartColumn} title="Finance" description="What was sold, what came in, and who still owes" />
-      {!data ? <PageState loading={isFetching} message="Finance could not be loaded." onRetry={refetch} /> : (
+      {!data ? <PageState loading={isFetching} skeleton={<FinanceSkeleton title="By project" heads={projectHeads} />} message="Finance could not be loaded." onRetry={refetch} /> : (
         <>
           <Figures items={totalFigures(data.totals)} />
           <MonthChart months={data.months} />
-          <Table title="By project" heads={["Project", "Deals", "Sales", "Received", "Remaining", "Overdue"]} empty="No deals yet.">
+          <Table title="By project" heads={projectHeads} empty="No deals yet.">
             {data.projects.map((row) => (
               <tr key={row._id}>
                 <td className="min-w-40"><Link className="font-semibold hover:underline" href={"/admin/sold-projects/" + row._id}>{row.name}</Link></td>

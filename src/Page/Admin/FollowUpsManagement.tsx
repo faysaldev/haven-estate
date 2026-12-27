@@ -4,6 +4,7 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { ListTodo } from "lucide-react";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { CardListSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Choice, ContactLinks, fresh, LeadLink, panel, StageBadge } from "@/src/components/leads/fields";
 import { FollowUpActions } from "@/src/components/leads/FollowUpForms";
@@ -36,7 +37,7 @@ export default function FollowUpsManagement() {
         icon={ListTodo}
         title="Follow-ups"
         description="Who to contact, and when"
-        count={counts && { label: "Due Now", value: counts.overdue + counts.today }}
+        count={{ label: "Due Now", value: counts && counts.overdue + counts.today }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Show" className="flex flex-wrap gap-1 rounded-2xl bg-white p-1 border border-haven-navy/10">
@@ -64,7 +65,7 @@ export default function FollowUpsManagement() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Follow-ups could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<CardListSkeleton />} message="Follow-ups could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>{views[view].empty}</p>
       ) : (

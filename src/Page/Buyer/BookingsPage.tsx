@@ -5,6 +5,8 @@ import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Drawer } from "@/src/components/ui/drawer";
+import { BuyerListSkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { useLazyGetBookingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { Booking } from "@/src/types/inquiry.type";
 import { apiError } from "@/src/utils/apiError";
@@ -18,7 +20,7 @@ import {
   useGetMyBookingRequestQuery,
   useCompleteBookingMutation,
 } from "@/src/redux/features/Buyer/buyers";
-import { CreditCard, Calendar, MapPin, Eye, CheckCircle, Clock, XCircle, AlertCircle, Building2, Loader2, ArrowRight, DollarSign } from "lucide-react";
+import { CreditCard, Calendar, MapPin, Eye, CheckCircle, Clock, XCircle, AlertCircle, Building2, ArrowRight, DollarSign } from "lucide-react";
 
 const day = (date: string) => format(new Date(date), "d MMM yyyy");
 
@@ -113,10 +115,7 @@ const BookingsPage = () => {
       {/* Bookings List */}
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         {isFetching && !data ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
-            <p className="text-haven-muted">Loading your bookings...</p>
-          </div>
+          <Loading><BuyerListSkeleton /></Loading>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
             {data.data.map((row: Booking) => {

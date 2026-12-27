@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import { LeadSkeleton } from "@/src/components/dashboard/skeletons";
 import { Choice, ContactLinks, field, FormDialog, fresh, panel, StageBadge } from "@/src/components/leads/fields";
 import { FollowUpActions, FollowUpForm } from "@/src/components/leads/FollowUpForms";
 import { LeadForm } from "@/src/components/leads/LeadForm";
@@ -52,7 +53,7 @@ export default function LeadDetails({ id }: { id: string }) {
   if (!lead || (error && "status" in error && error.status === 404)) return (
     <div className="space-y-6">
       {back}
-      <PageState loading={isFetching} message="This lead was not found, or it is assigned to someone else." onRetry={refetch} />
+      <PageState loading={isFetching} skeleton={<LeadSkeleton />} message="This lead was not found, or it is assigned to someone else." onRetry={refetch} />
     </div>
   );
 

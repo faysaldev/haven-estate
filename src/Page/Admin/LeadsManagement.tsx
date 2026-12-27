@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { format, formatDistanceToNow } from "date-fns";
 import { Columns3, List, Plus, UserSearch } from "lucide-react";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { Loading } from "@/src/components/ui/skeleton";
+import { CardListSkeleton, LeadCardsSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Choice, ContactLinks, FormDialog, fresh, LeadLink, panel, SearchBox, StageBadge } from "@/src/components/leads/fields";
 import { LeadForm } from "@/src/components/leads/LeadForm";
@@ -33,7 +35,7 @@ export default function LeadsManagement() {
   const get = (key: string) => params.get(key) || undefined;
   const view = get("view") === "board" ? "board" : "list";
   const filters: LeadFilters = { search: get("search"), source: get("source"), assignedTo: get("assignedTo") };
-  const { data: total } = useGetLeadsQuery({ ...filters, page: 1, limit: 1 }, fresh);
+  const { data: total, isFetching: counting } = useGetLeadsQuery({ ...filters, page: 1, limit: 1 }, fresh);
   const change = (changes: Record<string, string>) => {
     const next = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries({ page: "", ...changes }))
@@ -48,7 +50,7 @@ export default function LeadsManagement() {
         icon={UserSearch}
         title="Leads"
         description={manages ? "Follow every inquiry from first contact to sale" : "The people assigned to you"}
-        count={total && { label: "Total Leads", value: total.pagination.totalItems }}
+        count={{ label: "Total Leads", value: total?.pagination.totalItems }} loading={counting}
       />
       <div className="flex flex-wrap items-center gap-3">
         <SearchBox label="Search name, phone or email" value={filters.search ?? ""} onSearch={(search) => change({ search })} />
@@ -167,13 +169,11 @@ function BoardColumn({ stage, filters, busy, onMove }: { stage: Stage; filters: 
           {lead.stage !== "won" && <StageChoice lead={lead} busy={busy} onMove={onMove} className="w-full" />}
         </article>
       ))}
-      {!data && (
-        <p role="status" className="px-1 py-6 text-center text-sm text-haven-muted">
-          {isError && !isFetching
-            ? <button className="underline underline-offset-4" onClick={refetch}>Could not load. Try again</button>
-            : "Loading…"}
+      {!data && (isFetching ? <Loading><LeadCardsSkeleton /></Loading> : isError && (
+        <p role="alert" className="px-1 py-6 text-center text-sm text-haven-muted">
+          <button className="underline underline-offset-4" onClick={refetch}>Could not load. Try again</button>
         </p>
-      )}
+      ))}
       {data && !total && <p className="px-1 py-6 text-center text-sm text-haven-muted">No leads</p>}
       {total > limit && limit < 100 && (
         <Button variant="ghost" size="sm" disabled={isFetching} onClick={() => setLimit(limit + 20)}>Show more</Button>
@@ -195,7 +195,7 @@ function LeadTable({ filters, stage, page, busy, onMove, onChange }: {
         onChange={(value) => onChange({ stage: value })}
       />
       {!currentData ? (
-        <PageState loading={isFetching} message="Leads could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<CardListSkeleton />} message="Leads could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>No leads match. New website inquiries appear here by themselves.</p>
       ) : (

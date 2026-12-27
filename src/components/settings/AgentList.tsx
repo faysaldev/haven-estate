@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Pencil, Plus, Trash2, Users } from "lucide-react";
 import { ConfirmDialog, type Confirmation } from "@/src/components/dashboard/ConfirmDialog";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import { RowsSkeleton } from "@/src/components/dashboard/skeletons";
 import { ContactLinks } from "@/src/components/leads/fields";
 import { Section } from "@/src/components/profile/ProfileSections";
 import { AgentForm } from "@/src/components/settings/AgentForm";
@@ -27,7 +28,7 @@ export function AgentList() {
       title="Agents" text={agents?.length ? `${agents.length} ${agents.length === 1 ? "person" : "people"} shown as the contact on your properties` : "The contact people shown on your properties"}
       actions={<Button className="rounded-xl px-6" onClick={() => edit()}><Plus /> Add Agent</Button>}
     >
-      {!agents ? <PageState loading={isFetching} message="Agents could not be loaded." onRetry={refetch} /> : !agents.length ? (
+      {!agents ? <PageState loading={isFetching} skeleton={<RowsSkeleton action />} message="Agents could not be loaded." onRetry={refetch} /> : !agents.length ? (
         <div className="flex flex-col items-center rounded-xl border-2 border-dashed border-haven-navy/20 bg-haven-mist/50 px-6 py-12 text-center">
           <Users className="mb-3 size-10 text-haven-muted" />
           <p className="font-semibold text-haven-navy">No agents yet</p>

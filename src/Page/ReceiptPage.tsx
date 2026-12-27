@@ -4,6 +4,7 @@ import { ArrowLeft, Printer } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { BrandLogo } from "@/src/components/Common/BrandLogo";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import { ReceiptSkeleton } from "@/src/components/dashboard/skeletons";
 import { fresh, panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { useGetReceiptQuery } from "@/src/redux/features/Admin/Finance/financeApi";
@@ -20,7 +21,7 @@ export default function ReceiptPage({ id }: { id: string }) {
           <Button variant="outline" onClick={() => router.back()}><ArrowLeft /> Back</Button>
           {payment && <Button onClick={() => window.print()}><Printer /> Print or Save as PDF</Button>}
         </div>
-        {!payment ? <PageState loading={isFetching} message="This receipt was not found." onRetry={refetch} /> : (
+        {!payment ? <PageState loading={isFetching} skeleton={<ReceiptSkeleton />} message="This receipt was not found." onRetry={refetch} /> : (
           <article className={panel + " space-y-8 p-6 sm:p-10 print:border-0"}>
             <header className="flex flex-wrap items-start justify-between gap-4">
               <BrandLogo className="w-48" />

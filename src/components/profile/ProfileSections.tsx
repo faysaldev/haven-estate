@@ -6,6 +6,7 @@ import { Monitor, ShieldCheck, Smartphone, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog, type Confirmation } from "@/src/components/dashboard/ConfirmDialog";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import { ProfileSkeleton, RowsSkeleton } from "@/src/components/dashboard/skeletons";
 import type { Tab } from "@/src/components/dashboard/Tabs";
 import { field, fresh, panel } from "@/src/components/leads/fields";
 import { Badge } from "@/src/components/ui/badge";
@@ -35,7 +36,7 @@ function ProfileTab() {
   return (
     <div className="grid items-start gap-6 xl:grid-cols-2">
       {data ? <Details profile={data as Profile} /> : (
-        <PageState loading={isFetching} message="Your profile could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<ProfileSkeleton />} message="Your profile could not be loaded." onRetry={refetch} />
       )}
       <Password />
     </div>
@@ -210,7 +211,7 @@ function Devices() {
         })}>Sign Out All Others</Button>
       )}
     >
-      {!devices ? <PageState loading={isFetching} message="Your devices could not be loaded." onRetry={refetch} /> : (
+      {!devices ? <PageState loading={isFetching} skeleton={<RowsSkeleton action />} message="Your devices could not be loaded." onRetry={refetch} /> : (
         <ul className="divide-y divide-haven-navy/10">
           {devices.map((device) => {
             const { name, mobile } = describeDevice(device.userAgent);

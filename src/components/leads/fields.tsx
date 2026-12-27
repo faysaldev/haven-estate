@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/src/componen
 import { Input } from "@/src/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/src/components/ui/select";
 import { stageLabels, type Stage } from "@/src/types/lead.type";
+import { Bone, Loading } from "@/src/components/ui/skeleton";
 
 export const field = "border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue";
 export const panel = "bg-white rounded-2xl border border-haven-navy/10";
@@ -135,7 +136,9 @@ export function Picker({ label, chosen, options, loading, onSearch, onChoose }: 
       <p className="text-sm font-medium text-haven-navy">{label} *</p>
       <SearchBox label={"Search " + label.toLowerCase()} value="" onSearch={onSearch} />
       <ul className="max-h-40 divide-y divide-haven-navy/10 overflow-y-auto rounded-xl border border-haven-navy/10">
-        {!options.length && <li className="p-3 text-sm text-haven-muted">{loading ? "Loading…" : "Nothing found."}</li>}
+        {!options.length && (loading
+          ? <li className="p-3"><Loading className="space-y-4 py-0.5">{["w-52", "w-40", "w-60"].map((width) => <Bone key={width} className={width} />)}</Loading></li>
+          : <li className="p-3 text-sm text-haven-muted">Nothing found.</li>)}
         {options.map((option) => (
           <li key={option.id}>
             <button type="button" className="w-full p-3 text-left text-sm text-haven-navy wrap-anywhere hover:bg-haven-mist" onClick={() => onChoose(option)}>

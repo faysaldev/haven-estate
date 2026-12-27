@@ -8,6 +8,7 @@ import { PaymentForm } from "@/src/components/finance/PaymentForm";
 import { Amount, Figures, heading, PaidBar, ReasonDialog, ScheduleTable, StatusBadge, Table, type Question } from "@/src/components/finance/parts";
 import { usePaymentActions } from "@/src/components/finance/usePaymentActions";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import { DealSkeleton } from "@/src/components/dashboard/skeletons";
 import { ContactLinks, FormDialog, fresh, panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import {
@@ -19,6 +20,8 @@ import { methodLabels, type DealFull } from "@/src/types/finance.type";
 import { apiError } from "@/src/utils/apiError";
 import { money, showDay, unitName } from "@/src/utils/finance";
 import { canApprove, isManager } from "@/src/utils/roles";
+
+const paymentHeads = ["Received", "Amount", "Method", "Status", ""];
 
 export default function DealDetails({ id }: { id: string }) {
   const { data: deal, isFetching, error, refetch } = useGetDealQuery(id, fresh);
@@ -38,7 +41,7 @@ export default function DealDetails({ id }: { id: string }) {
   if (!deal || (error && "status" in error && error.status === 404)) return (
     <div className="space-y-6">
       {back}
-      <PageState loading={isFetching} message="This deal was not found, or it belongs to someone else." onRetry={refetch} />
+      <PageState loading={isFetching} skeleton={<DealSkeleton payments={paymentHeads} />} message="This deal was not found, or it belongs to someone else." onRetry={refetch} />
     </div>
   );
   const { statement } = deal;
@@ -89,7 +92,7 @@ export default function DealDetails({ id }: { id: string }) {
         }) : undefined}
       />
 
-      <Table title="Payments" heads={["Received", "Amount", "Method", "Status", ""]} empty="No payments yet.">
+      <Table title="Payments" heads={paymentHeads} empty="No payments yet.">
         {deal.payments.map((payment) => (
           <tr key={payment._id}>
             <td className="whitespace-nowrap">{showDay(payment.receivedOn)}</td>

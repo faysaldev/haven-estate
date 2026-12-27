@@ -6,6 +6,8 @@ import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Drawer } from "@/src/components/ui/drawer";
+import { BuyerListSkeleton } from "@/src/components/dashboard/skeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { useLazyGetViewingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { Viewing } from "@/src/types/inquiry.type";
 
@@ -15,7 +17,7 @@ import {
 } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
 import { format } from "date-fns";
-import { Calendar, Building2, MapPin, Eye, Clock, CheckCircle, XCircle, Loader2 } from "lucide-react";
+import { Calendar, Building2, MapPin, Eye, Clock, CheckCircle, XCircle } from "lucide-react";
 
 // Viewing days are stored at midnight UTC.
 const day = (date: string) => new Date(date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -98,10 +100,7 @@ const ScheduleViewingPage = () => {
       {/* Viewings List */}
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         {isFetching && !data ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
-            <p className="text-haven-muted">Loading scheduled viewings...</p>
-          </div>
+          <Loading><BuyerListSkeleton /></Loading>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
             {data.data.map((row: Viewing) => {

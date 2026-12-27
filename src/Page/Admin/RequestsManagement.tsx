@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
 import { InquiryStatus, ListingSummary, OpenRow, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { TableSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
 import { Choice, field, fresh, SearchBox } from "@/src/components/leads/fields";
@@ -25,6 +26,8 @@ import { isManager } from "@/src/utils/roles";
 
 const statuses = { all: "All statuses", unread: "New", read: "Read", responded: "Responded", archived: "Archived" };
 const when = (date: string) => format(new Date(date), "d MMM yyyy, h:mm a");
+
+const heads = ["From", "Property", "Message", "Received", "Status"];
 
 export default function RequestsManagement() {
   const me = useAppSelector(selectCurrentUser);
@@ -63,7 +66,7 @@ export default function RequestsManagement() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={MessageSquare} title="Information Requests" description="Read and answer questions about your properties"
-        count={data && { label: "Total Requests", value: data.pagination.totalItems }}
+        count={{ label: "Total Requests", value: data?.pagination.totalItems }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center gap-3">
         <SearchBox label="Search name, phone or property" value="" onSearch={(text) => { setSearch(text); setPage(1); }} />
@@ -71,10 +74,10 @@ export default function RequestsManagement() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Requests could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<TableSkeleton title="All requests" heads={heads} />} message="Requests could not be loaded." onRetry={refetch} />
       ) : (
         <>
-          <Table title="All requests" heads={["From", "Property", "Message", "Received", "Status"]} empty="No requests match.">
+          <Table title="All requests" heads={heads} empty="No requests match.">
             {currentData.data.map((row) => (
               <OpenRow key={row._id} name={row.name} note={row.email} onOpen={() => open(row)}>
                 <td className="min-w-40 wrap-anywhere">{row.property_id?.title ?? "Property deleted"}</td>

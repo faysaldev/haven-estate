@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Amount, Figures, heading, PaidBar, ScheduleTable, StatusBadge, Table } from "@/src/components/finance/parts";
 import { useLinkedItem } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { DealSkeleton } from "@/src/components/dashboard/skeletons";
 import { field, fresh, panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -19,6 +20,8 @@ import { money, showDay, unitName } from "@/src/utils/finance";
 
 // The most a card can pay at once.
 const onlineMax = 999999.99;
+
+const paymentHeads = ["Date", "Amount", "Method", "Status", "Receipt"];
 
 export default function InstallmentsPage() {
   const { data, isFetching, refetch } = useGetMyDealsQuery(undefined, fresh);
@@ -36,7 +39,7 @@ export default function InstallmentsPage() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner icon={ReceiptText} title="My Installments" description="What you bought, what you paid, and what is next" />
       {/^cs_[a-zA-Z0-9_]+$/.test(session) && <PaymentResult session={session} onPaid={refetch} />}
-      {!data ? <PageState loading={isFetching} message="Your installments could not be loaded." onRetry={refetch} />
+      {!data ? <PageState loading={isFetching} skeleton={<DealSkeleton payments={paymentHeads} />} message="Your installments could not be loaded." onRetry={refetch} />
         : !data.length ? (
           <p className={panel + " p-16 text-center text-haven-muted"}>
             You have no installments yet. Deals appear here when our office uses the same email as your account.
@@ -93,7 +96,7 @@ function Deal({ deal, linked }: { deal: MyDeal; linked?: object }) {
           : { label: "Next payment", value: statement.next ? money(statement.next.amount) : "None", note: statement.next && "Due " + showDay(statement.next.dueDate) },
       ]} />
       <ScheduleTable lines={statement.lines} />
-      <Table title="Payments" heads={["Date", "Amount", "Method", "Status", "Receipt"]} empty="No payments yet.">
+      <Table title="Payments" heads={paymentHeads} empty="No payments yet.">
         {deal.payments.map((payment) => (
           <tr key={payment._id}>
             <td className="whitespace-nowrap">{showDay(payment.receivedOn)}</td>

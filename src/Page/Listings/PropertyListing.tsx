@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import PublicPage from "@/src/components/Common/PublicPage";
 import PropertyCard from "@/src/components/Property/PropertyCard";
+import { PropertyCardsSkeleton } from "@/src/components/Property/PropertySkeletons";
+import { Loading } from "@/src/components/ui/skeleton";
 import { Slider } from "@/src/components/ui/slider";
 import {
   Dialog,
@@ -299,14 +301,7 @@ export default function Listings({ initial }: { initial?: ListingsPage }) {
               </button>
             </div>
           ) : !data && isFetching ? (
-            <div className={styles.grid}>
-              {[1, 2, 3].map((n) => (
-                <div
-                  className="aspect-square rounded-3xl bg-haven-mist motion-safe:animate-pulse"
-                  key={n}
-                />
-              ))}
-            </div>
+            <Loading className={list ? styles.rows + " grid gap-5" : styles.grid}><PropertyCardsSkeleton count={6} list={list} /></Loading>
           ) : !homes.length ? (
             <div className="haven-empty">
               <h2>No properties found</h2>

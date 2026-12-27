@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { FormModal } from "@/src/components/dashboard/FormModal";
 import { ImageField } from "@/src/components/dashboard/ImageField";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { ProjectsSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -51,7 +52,7 @@ export default function ProjectsManagement() {
         icon={Layers}
         title="Projects"
         description="Group properties into projects and follow their sales"
-        count={currentData && { label: "Total Projects", value: currentData.pagination.totalItems }}
+        count={{ label: "Total Projects", value: currentData?.pagination.totalItems }} loading={isFetching}
       />
       <div className="flex justify-end">
         <Button className="rounded-xl px-6 py-3 h-auto" onClick={() => edit()}>
@@ -60,7 +61,7 @@ export default function ProjectsManagement() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Projects could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<ProjectsSkeleton />} message="Projects could not be loaded." onRetry={refetch} />
       ) : !projects.length ? (
         <div className="flex flex-col items-center bg-white rounded-2xl border border-haven-navy/10 py-16 px-6 text-center">
           <div className="bg-haven-mist p-6 rounded-full mb-4">

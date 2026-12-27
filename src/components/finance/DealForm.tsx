@@ -13,6 +13,7 @@ import { useGetCustomersQuery, useGetLeadStaffQuery } from "@/src/redux/features
 import type { Terms } from "@/src/types/finance.type";
 import { apiError } from "@/src/utils/apiError";
 import { money, showDay, todayKey, unitName } from "@/src/utils/finance";
+import { Bone, Loading } from "@/src/components/ui/skeleton";
 
 const every = { 1: "Every month", 2: "Every 2 months", 3: "Every 3 months", 6: "Every 6 months", 12: "Every year" };
 const nextMonth = (day: string) => {
@@ -115,7 +116,7 @@ export function DealForm({ customer: given, onCancel }: { customer?: { _id: stri
       <section aria-label="Schedule" className="rounded-xl bg-haven-mist p-4 text-sm text-haven-navy">
         {!ready ? <p className="text-haven-muted">Enter the price to see the schedule.</p>
           : preview.isError ? <p role="alert" className="text-red-700">{apiError(preview.error, "The schedule could not be calculated.")}</p>
-          : !preview.currentData ? <p className="text-haven-muted">Calculating…</p>
+          : !preview.currentData ? <Loading className="space-y-3">{["w-40", "w-full", "w-full", "w-full"].map((width, i) => <Bone key={i} className={width} />)}</Loading>
           : (
             <>
               <p className="mb-2 font-semibold">Final price {money(preview.currentData.total)}</p>

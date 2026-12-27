@@ -6,6 +6,7 @@ import { Pencil, Plus, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import { DealForm } from "@/src/components/finance/DealForm";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { CardListSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { ContactLinks, field, FormDialog, fresh, LeadLink, panel, SearchBox } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
@@ -34,7 +35,7 @@ export default function CustomersManagement() {
         icon={UserCheck}
         title="Customers"
         description="People who bought or rented through you"
-        count={currentData && { label: "Total Customers", value: currentData.pagination.totalItems }}
+        count={{ label: "Total Customers", value: currentData?.pagination.totalItems }} loading={isFetching}
       />
       <SearchBox
         label="Search name, phone or email" value=""
@@ -44,7 +45,7 @@ export default function CustomersManagement() {
         }}
       />
       {!currentData ? (
-        <PageState loading={isFetching} message="Customers could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<CardListSkeleton />} message="Customers could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>
           {search ? "No customers match." : "No customers yet. Convert a lead to add the first one."}

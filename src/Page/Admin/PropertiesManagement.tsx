@@ -5,6 +5,7 @@ import { Building2, Plus } from "lucide-react";
 import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
 import { useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
+import { PropertiesSkeleton } from "@/src/components/dashboard/skeletons";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Choice, fresh, panel, SearchBox } from "@/src/components/leads/fields";
 import { PropertyCard } from "@/src/components/property-management/PropertyCard";
@@ -31,7 +32,7 @@ export default function PropertiesManagement() {
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner
         icon={Building2} title="Properties Management" description="Manage all property listings"
-        count={data && { label: "Total Properties", value: data.pagination.totalItems }}
+        count={{ label: "Total Properties", value: data?.pagination.totalItems }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center gap-3">
         <SearchBox label="Search title, location or feature" value="" onSearch={(text) => { setSearch(text); setPage(1); }} />
@@ -45,7 +46,7 @@ export default function PropertiesManagement() {
       </div>
 
       {!currentData ? (
-        <PageState loading={isFetching} message="Properties could not be loaded." onRetry={refetch} />
+        <PageState loading={isFetching} skeleton={<PropertiesSkeleton />} message="Properties could not be loaded." onRetry={refetch} />
       ) : !currentData.data.length ? (
         <div className={panel + " p-16 text-center text-haven-muted"}>
           {search || availability !== "all" ? "No properties match." : "No properties yet. Add your first one."}
