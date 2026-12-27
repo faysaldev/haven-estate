@@ -29,7 +29,7 @@ export async function getListings(params: Record<string, string | string[] | und
       const value = params[key];
       if (typeof value === "string" && value) url.searchParams.set(key, value);
     }
-    const response = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) });
+    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(3000) });
     if (response.ok) return (await response.json()).data;
   } catch {
     // The page loads them again in the browser.
