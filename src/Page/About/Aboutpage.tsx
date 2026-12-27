@@ -7,7 +7,7 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import PublicPage from "@/src/components/Common/PublicPage";
 import { Stats } from "@/src/components/home/Hero";
 import styles from "@/src/components/home/home.module.css";
-import { lineUp } from "@/src/components/home/motions";
+import { reveal } from "@/src/components/home/motions";
 import { useMotion } from "@/src/components/home/useMotion";
 
 const team = [
@@ -57,26 +57,30 @@ export default function About() {
     const { gsap } = motion;
     const all = (name: string) => gsap.utils.toArray<HTMLElement>(`[data-motion="${name}"]`);
 
-    // The hero stays in place while the page slides over it, and its title makes way to both sides.
     const [hero] = all("hero");
-    gsap
-      .timeline({
-        defaults: { ease: "none", duration: 1 },
-        scrollTrigger: {
-          start: 0,
-          end: () => hero.offsetHeight,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      })
-      .to(hero.querySelector("img"), { scale: 1.4, transformOrigin: "80% 60%" }, 0)
-      .to(
-        all("title-start"),
-        { x: () => -0.04 * window.innerWidth, autoAlpha: 0, duration: 0.7 },
-        0,
-      )
-      .to(all("title-end"), { x: () => 0.12 * window.innerWidth }, 0)
-      .to(all("hero-text"), { y: -50, autoAlpha: 0, duration: 0.4 }, 0);
+    const media = gsap.matchMedia();
+    media.add("(min-height: 720px)", () => {
+      // Measure against the moving sheet, not the sticky hero.
+      gsap
+        .timeline({
+          defaults: { ease: "none", duration: 1 },
+          scrollTrigger: {
+            trigger: hero.nextElementSibling,
+            start: 0,
+            end: "top top",
+            scrub: 0.32,
+          },
+        })
+        .to(hero.querySelector("img"), { scale: 1.48, transformOrigin: "78% 42%" }, 0)
+        .to(all("title-start"), { xPercent: -10, opacity: 0, duration: 0.48 }, 0)
+        .to(all("title-end"), { xPercent: 15, yPercent: -110, opacity: 0, duration: 0.66 }, 0)
+        .to(all("hero-text"), { y: -48, autoAlpha: 0, duration: 0.24 }, 0);
+    });
+
+    const [mission] = all("mission");
+    reveal(motion, mission, "top 57%")
+      .from(mission.querySelector("p"), { y: 32, opacity: 0.25 })
+      .from(mission.querySelector("a"), { y: 22, opacity: 0.25 }, 0.12);
 
     // A front door that opens into the living room.
     const [door] = all("door");
@@ -87,14 +91,14 @@ export default function About() {
         clipPath: "inset(0% 0% 0% 0% round 24px 24px 24px 24px)",
         "--zoom": 1,
         ease: "power1.inOut",
-        scrollTrigger: { trigger: door, start: "top 85%", end: "center 52%", scrub: 0.7 },
+        scrollTrigger: { trigger: door, start: "top 85%", end: "center 52%", scrub: 0.4 },
       },
     );
 
     // One line runs through the years, and each year appears when the line reaches it.
     const years = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: all("years")[0], start: "top 85%", end: "bottom 62%", scrub: 0.6 },
+      scrollTrigger: { trigger: all("years")[0], start: "top 85%", end: "bottom 62%", scrub: 0.4 },
     });
     all("year").forEach((year) => {
       years.from(year.querySelector("span"), { scaleX: 0, duration: 1 });
@@ -105,19 +109,36 @@ export default function About() {
       );
     });
 
-    // What we stand for, standing up.
     for (const value of all("value")) {
       gsap.from(value, {
-        rotateX: -70,
+        rotateX: -35,
+        y: 32,
         opacity: 0,
         transformPerspective: 1400,
         transformOrigin: "0% 100%",
         ease: "power2.out",
-        scrollTrigger: { trigger: value, start: "top 96%", end: "top 66%", scrub: 0.6 },
+        scrollTrigger: { trigger: value, start: "top 96%", end: "top 66%", scrub: 0.4 },
       });
     }
 
-    lineUp(motion, all("member"), window.innerWidth >= 640 ? 3 : 1);
+    for (const member of all("member")) {
+      const portrait = member.firstElementChild!;
+      reveal(motion, portrait, "top 50%")
+        .fromTo(
+          portrait,
+          { clipPath: "inset(0% 0% 34% 0% round 48px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 1 },
+          0,
+        )
+        .from(portrait.querySelector("img"), { scale: 1.22, duration: 1 }, 0);
+      const name = member.querySelector("h3")!;
+      reveal(motion, name, "top 78%").from(member.querySelectorAll("h3, p"), {
+        y: 22,
+        opacity: 0.25,
+        stagger: 0.08,
+      });
+    }
+    return () => media.revert();
   });
 
   return (
@@ -125,7 +146,10 @@ export default function About() {
       <div ref={page}>
         <section
           data-motion="hero"
-          className="sticky top-0 isolate flex min-h-[min(78svh,850px)] items-end overflow-hidden bg-haven-deep pt-40 pb-16 text-white lg:pb-24"
+          className={
+            styles.aboutHero +
+            " relative isolate flex min-h-[min(78svh,850px)] items-end overflow-hidden bg-haven-deep pt-40 pb-16 text-white lg:pb-24"
+          }
         >
           <Image
             alt="Apartment building with planted wooden balconies"
@@ -163,7 +187,7 @@ export default function About() {
             id="mission"
             className={styles.section + " grid items-center gap-10 md:grid-cols-2 md:gap-[7vw]"}
           >
-            <div>
+            <div data-motion="mission">
               <span className={styles.label}>Our mission</span>
               <h2 className="mt-7">
                 Make it easier to find a home <span>that fits your life.</span>

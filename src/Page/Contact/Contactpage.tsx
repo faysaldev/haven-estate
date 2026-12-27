@@ -7,7 +7,7 @@ import { useSendingContactPageInfoMutation } from "@/src/redux/features/Buyer/bu
 import Faqs from "@/src/components/Common/Faqs";
 import PublicPage from "@/src/components/Common/PublicPage";
 import styles from "@/src/components/home/home.module.css";
-import { drawIcons } from "@/src/components/home/motions";
+import { reveal, revealIcon } from "@/src/components/home/motions";
 import { useMotion } from "@/src/components/home/useMotion";
 import { contactFaqs } from "@/src/utils/faqs";
 import { apiError } from "@/src/utils/apiError";
@@ -35,27 +35,21 @@ export default function Contact() {
   const page = useRef<HTMLDivElement>(null);
 
   useMotion(page, (motion) => {
-    // The view climbs the tower while the page moves down.
+    const { gsap } = motion;
     const panel = page.current!.querySelector("[data-motion=tower]")!;
-    const climb = { trigger: panel, start: "top 120px", end: "bottom top", scrub: 0.6 };
-    motion.gsap.to(panel.querySelector("img"), {
-      scale: 1.45,
-      transformOrigin: "50% 0%",
-      ease: "none",
-      scrollTrigger: climb,
-    });
-    drawIcons(motion, "[data-motion=info] a > svg");
-    motion.gsap.from("[data-motion=info]", {
-      y: 60,
-      opacity: 0,
-      stagger: 0.12,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: "[data-motion=info]",
-        start: "clamp(top 100%)",
-        end: "clamp(top 78%)",
-        scrub: 0.6,
-      },
+    // Let the tower rise behind the copy. The form is independent of scroll position.
+    gsap
+      .timeline({
+        defaults: { duration: 1, ease: "none" },
+        scrollTrigger: { trigger: panel, start: "top 108px", end: "bottom top", scrub: 0.35 },
+      })
+      .to(panel.querySelector("img"), { scale: 1.38, transformOrigin: "50% 0%" }, 0)
+      .to(panel.querySelector("h1"), { yPercent: -85 }, 0)
+      .to(panel.querySelector("p"), { y: -32, opacity: 0, duration: 0.55 }, 0.35);
+    const intro = page.current!.querySelector("form > div:first-child")!;
+    reveal(motion, intro, "top 80%").from(intro.children, { y: 24, opacity: 0.35, stagger: 0.1 });
+    gsap.utils.toArray<HTMLElement>("[data-motion=info]").forEach((item, i) => {
+      revealIcon(motion, item, i * 0.06);
     });
   });
 

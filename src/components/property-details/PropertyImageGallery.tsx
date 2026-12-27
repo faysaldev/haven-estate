@@ -50,6 +50,7 @@ export function PropertyImageGallery({ property }: { property: Property }) {
   const step = (delta: number) => setIndex((i) => (i + delta + count) % count);
   const thumbs = (modal = false) => (
     <div
+      data-motion={modal ? undefined : "thumbs"}
       className={
         modal
           ? "flex max-w-full gap-3 overflow-x-auto p-1"
@@ -106,13 +107,24 @@ export function PropertyImageGallery({ property }: { property: Property }) {
       <div
         {...swipe}
         data-motion="gallery"
-        className={styles.frame + " " + styles.doorway + " relative h-[clamp(310px,39vw,720px)] overflow-hidden rounded-3xl bg-haven-mist"}
+        className={
+          styles.frame +
+          " relative h-[clamp(310px,39vw,720px)] overflow-hidden rounded-3xl bg-haven-mist"
+        }
       >
         <DialogTrigger
           className="absolute inset-0 size-full cursor-zoom-in"
           aria-label="View all photos"
         >
-          <Photo src={photos[index]} alt={property.title} sizes="92vw" preload={index === 0} />
+          <span className={styles.doorway + " absolute inset-0"}>
+            <Photo
+              key={photos[index]}
+              src={photos[index]}
+              alt={property.title}
+              sizes="92vw"
+              preload={index === 0}
+            />
+          </span>
           <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm text-haven-navy">
             <Expand size={16} />
             View all photos

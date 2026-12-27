@@ -27,6 +27,7 @@ import { categories } from "@/src/components/home/categories";
 import type { ListingsPage } from "@/lib/property";
 import type { Property } from "@/src/utils/properties";
 import styles from "@/src/components/home/home.module.css";
+import { listingMotion } from "@/src/components/home/motions";
 import { useMotion } from "@/src/components/home/useMotion";
 
 const ceiling = 5000000;
@@ -101,39 +102,17 @@ export default function Listings({ initial }: { initial?: ListingsPage }) {
 
   useMotion(root, ({ gsap }) => {
     const [hero] = gsap.utils.toArray<HTMLElement>("[data-motion=hero]");
-    const leave = { start: 0, end: () => hero.offsetHeight, scrub: 0.6, invalidateOnRefresh: true };
-    gsap.to(hero.querySelector("img"), {
-      scale: 1.35,
-      transformOrigin: "60% 20%",
-      ease: "none",
-      scrollTrigger: leave,
-    });
+    // The heading moves into the skyline while the search field follows native scrolling.
+    gsap
+      .timeline({
+        defaults: { ease: "none", duration: 1 },
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.32 },
+      })
+      .to(hero.querySelector("img"), { scale: 1.32, yPercent: 10, transformOrigin: "60% 60%" }, 0)
+      .to(hero.querySelector("h1"), { yPercent: -45, opacity: 0, duration: 0.56 }, 0);
   });
 
-  // Results a visitor can already see never move or hide. The ones further down arrive once.
-  useMotion(
-    root,
-    ({ gsap, ScrollTrigger }) => {
-      const cards = gsap.utils
-        .toArray<HTMLElement>(`.${styles.listing}`)
-        .filter((card) => card.getBoundingClientRect().top > window.innerHeight);
-      gsap.set(cards, { y: 90, opacity: 0 });
-      ScrollTrigger.batch(cards, {
-        start: "clamp(top 96%)",
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-          }),
-      });
-    },
-    shown && shown + list,
-  );
+  useMotion(root, listingMotion, !isError && shown && shown + list);
   const options = types.map((item) => (
     <button
       type="button"
@@ -339,7 +318,7 @@ export default function Listings({ initial }: { initial?: ListingsPage }) {
           ) : (
             <div
               aria-busy={isFetching}
-              className={styles.results + " " + (list ? styles.rows + " grid gap-5" : styles.grid)}
+              className={list ? styles.rows + " grid gap-5" : styles.grid}
             >
               {homes.map((p) => (
                 <PropertyCard key={p._id} property={p} />

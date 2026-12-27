@@ -3,8 +3,16 @@ import type { Motion } from "./useMotion";
 
 const find = ({ gsap }: Motion, selector: string) => gsap.utils.toArray<HTMLElement>(selector);
 
+/** Keep natural negative starts for items already in view on initial load. */
+export function reveal({ gsap }: Motion, trigger: Element, end = "top 64%") {
+  return gsap.timeline({
+    defaults: { ease: "power2.out" },
+    scrollTrigger: { trigger, start: "top 98%", end: `clamp(${end})`, scrub: 0.35 },
+  });
+}
+
 /** What every public page shares: headings, questions, the closing banner and the footer name. */
-export function sharedMotion(motion: Motion, landing = false) {
+export function sharedMotion(motion: Motion) {
   const { gsap, SplitText } = motion;
 
   // Headings fill in word by word, at reading speed.
@@ -16,10 +24,10 @@ export function sharedMotion(motion: Motion, landing = false) {
       type: "words",
       onSplit: ({ words }) =>
         gsap.from(words, {
-          ...(landing ? { yPercent: 45 } : {}),
+          yPercent: 45,
           opacity: 0.12,
           stagger: 0.1,
-          ease: landing ? "power1.out" : "none",
+          ease: "power1.out",
           scrollTrigger: {
             trigger: heading,
             start: "clamp(top 90%)",
@@ -28,6 +36,12 @@ export function sharedMotion(motion: Motion, landing = false) {
           },
         }),
     });
+  }
+
+  for (const stats of find(motion, `.${styles.stats}`)) {
+    reveal(motion, stats, "top 70%")
+      .from(stats.querySelectorAll("dd"), { yPercent: 52, opacity: 0.1, stagger: 0.09 }, 0)
+      .from(stats.querySelectorAll("dt"), { y: 16, opacity: 0, stagger: 0.09 }, 0.14);
   }
 
   for (const row of find(motion, "details")) {
@@ -41,6 +55,11 @@ export function sharedMotion(motion: Motion, landing = false) {
 
   // The last invitation widens to fill the page.
   for (const cta of find(motion, `.${styles.cta}`)) {
+    reveal(motion, cta, "center 65%").from(cta.querySelectorAll("a"), {
+      y: 30,
+      opacity: 0.25,
+      stagger: 0.08,
+    });
     gsap.fromTo(
       cta,
       { clipPath: "inset(14% 17% 14% 17% round 48px)", "--zoom": 1.35 },
@@ -51,6 +70,14 @@ export function sharedMotion(motion: Motion, landing = false) {
         scrollTrigger: { trigger: cta, start: "top 95%", end: "center 55%", scrub: 0.6 },
       },
     );
+  }
+
+  for (const column of find(motion, `.${styles.columns} > div`)) {
+    reveal(motion, column, "top 78%").from(column.children, {
+      y: 25,
+      opacity: 0.05,
+      stagger: 0.07,
+    });
   }
 
   for (const signature of find(motion, `.${styles.signature}`)) {
@@ -68,44 +95,47 @@ export function sharedMotion(motion: Motion, landing = false) {
   }
 }
 
-/** Each item starts a little lower than the one before it, and they line up as they arrive. */
-export function lineUp({ gsap }: Motion, items: HTMLElement[], columns: number) {
-  items.forEach((item, i) =>
-    gsap.from(item, {
-      y: 90 + (i % columns) * 80,
-      rotate: columns > 1 ? 2.5 : 0,
-      opacity: 0,
-      ease: "power2.out",
+/** Use the rendered column so this also works after rotation or switching to list view. */
+export function listingMotion(motion: Motion) {
+  for (const card of find(motion, `.${styles.listing}`)) {
+    const column = () =>
+      Math.round((card.offsetLeft - card.parentElement!.offsetLeft) / card.offsetWidth);
+    const timeline = motion.gsap.timeline({
       scrollTrigger: {
-        trigger: item.parentElement,
-        start: () => `top+=${item.offsetTop - item.parentElement!.offsetTop} 100%`,
-        end: "+=42%",
-        scrub: 0.7,
+        trigger: card,
+        start: "top 99%",
+        end: "clamp(top 65%)",
+        scrub: 0.36,
+        invalidateOnRefresh: true,
       },
-    }),
-  );
+    });
+    timeline.from(
+      card,
+      { y: () => 38 + column() * 28, opacity: 0.15, ease: "power2.out", duration: 1 },
+      0,
+    );
+    const photo = card.querySelector(`.${styles.photo}`);
+    timeline.fromTo(
+      photo,
+      { clipPath: "inset(0% 0% 32% 0% round 16px)", "--zoom": 1.14 },
+      { clipPath: "inset(0% 0% 0% 0% round 16px)", "--zoom": 1, duration: 1, ease: "power2.out" },
+      0,
+    );
+  }
 }
 
-/** Line icons draw themselves once they are on screen, like the house in the opening animation. */
-export function drawIcons(motion: Motion, selector: string) {
-  const { gsap, ScrollTrigger } = motion;
-  const icons = find(motion, selector);
-  const lines = (list: Element[]) => list.flatMap((icon) => [...icon.children]);
-  lines(icons).forEach((line) => line.setAttribute("pathLength", "1"));
-  gsap.set(lines(icons), { strokeDasharray: 1, strokeDashoffset: 1 });
-  ScrollTrigger.batch(icons, {
-    start: "clamp(top 92%)",
-    once: true,
-    onEnter: (shown) =>
-      shown.forEach((icon, i) =>
-        gsap.to([...icon.children], {
-          strokeDashoffset: 0,
-          duration: 0.8,
-          delay: i * 0.12,
-          stagger: 0.1,
-          ease: "power2.inOut",
-          clearProps: "strokeDasharray,strokeDashoffset",
-        }),
-      ),
-  });
+/** Draw a line icon in sync with its label, including on reverse scroll. */
+export function revealIcon(motion: Motion, item: HTMLElement, delay = 0) {
+  const timeline = reveal(motion, item, "top 74%");
+  timeline.from(item, { y: 26, opacity: 0.25, duration: 0.6 }, delay);
+  const lines = item.querySelectorAll<SVGGeometryElement>("svg:first-child > *");
+  if (lines.length) {
+    const length = (_: number, line: SVGGeometryElement) => line.getTotalLength();
+    timeline.fromTo(
+      lines,
+      { strokeDasharray: length, strokeDashoffset: length },
+      { strokeDashoffset: 0, duration: 0.75, ease: "power1.inOut" },
+      delay,
+    );
+  }
 }

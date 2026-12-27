@@ -36,10 +36,11 @@
 /* Do not put a second transition on ScrollTrigger transforms. */
 .hero .intro a,
 .hero .aside a,
-.sheet .columns a,
+.page .columns a,
+.page [data-motion="mission"] a,
 .sheet .filters a,
 .sheet .review button,
-.sheet .cta a {
+.page .cta a {
   transition-property: background-color, color, border-color;
 }
 .page h2 {
@@ -340,23 +341,25 @@
   .serviceCopy > [aria-hidden="false"] {
     animation: arrive 0.45s ease-out;
   }
-  .enter > *,
-  .results > * {
+  .enter > :not(:first-child) {
     animation: rise 0.6s calc(var(--turn, 0) * 70ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-  :is(.enter, .results) > :nth-child(2) {
+  .enter > :nth-child(2) {
     --turn: 1;
   }
-  :is(.enter, .results) > :nth-child(3) {
+  .enter > :nth-child(3) {
     --turn: 2;
   }
-  :is(.enter, .results) > :nth-child(4) {
+  .enter > :nth-child(4) {
     --turn: 3;
   }
-  :is(.enter, .results) > :nth-child(n + 5) {
+  .enter > :nth-child(n + 5) {
     --turn: 4;
   }
   /* You step into the property through its front door. */
+  .doorway img {
+    animation: fadeIn 0.25s ease-out;
+  }
   .doorway {
     animation: openDoorway 1s cubic-bezier(0.65, 0, 0.2, 1);
   }
@@ -607,8 +610,12 @@
 }
 .showcase img,
 .cta img,
+.photo img,
 .frame img {
   scale: var(--zoom, 1);
+}
+.doorway img {
+  translate: 0 var(--drift, 0%);
 }
 .category:hover img,
 .listing:hover img {
@@ -1384,21 +1391,53 @@
   }
 }
 .sheet .categories:focus-within,
-.sheet .cta:focus-within,
+.page .cta:focus-within,
+.page .listing:has(:focus-visible) .photo,
 .services .showcase:focus-within {
   clip-path: none !important;
 }
 /* Never move a pointer target on mouse-down. Keyboard users need the
    focused control in its final position even at the edge of the viewport. */
-.sheet
-  :is(.listing, details, .review, .searchRow, .about > div, .columns, .cta):has(:focus-visible),
-.sheet :is(a, button):focus-visible {
+.page
+  :is(
+    .listing,
+    details,
+    .review,
+    .searchRow,
+    .about > div,
+    .columns > div > form,
+    .cta,
+    [data-motion="info"]
+  ):has(:focus-visible),
+.page
+  :is(.columns, .cta, .searchRow, .review, [data-motion="mission"])
+  :is(a, button):focus-visible {
   opacity: 1 !important;
   transform: none !important;
 }
-.sheet details[open] summary + p {
+.page details[open] summary + p {
   animation: rise 0.35s ease-out;
 }
-.sheet details svg {
+.page details svg {
   transition: rotate 0.28s;
+}
+
+/* The About hero can stay in view only when there is room for the story link. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 720px) {
+  .page .aboutHero {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-motion="hero"] h1,
+  .page [data-motion="tower"] h1,
+  .page main > div > h1,
+  .page [data-motion="property-title"] {
+    animation: arrive 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .enter:focus-within > * {
+    animation: none;
+  }
 }

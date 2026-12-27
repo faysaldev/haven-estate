@@ -7,7 +7,7 @@ export function PropertyHeader({ property: p }: { property: Property }) {
   return (
     <div className="mb-7 mt-3 flex flex-wrap items-end justify-between gap-5">
       <div className="min-w-0 flex-1 basis-3/5">
-        <h1 className="text-[clamp(2.1rem,4vw,5rem)] leading-[1.04] tracking-[-.055em] wrap-anywhere">
+        <h1 data-motion="property-title" className="text-[clamp(2.1rem,4vw,5rem)] leading-[1.04] tracking-[-.055em] wrap-anywhere">
           {p.title}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-haven-muted">

@@ -9,6 +9,7 @@ import type { Property } from "@/src/utils/properties";
 import { CategoryLinks, PropertySearch } from "./Search";
 import styles from "./home.module.css";
 
+import { listingMotion } from "./motions";
 import { useMotion } from "./useMotion";
 
 export function Featured() {
@@ -17,36 +18,8 @@ export function Featured() {
 
   useMotion(
     section,
-    ({ gsap }) => {
-      const cards = section.current!.querySelectorAll<HTMLElement>(`.${styles.listing}`);
-      for (const card of cards) {
-        // Measure the actual column after layout, including a two-card last row.
-        const column = () =>
-          Math.round((card.offsetLeft - card.parentElement!.offsetLeft) / card.offsetWidth);
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: "clamp(top 99%)",
-            end: "clamp(top 62%)",
-            scrub: 0.36,
-            invalidateOnRefresh: true,
-          },
-        });
-        timeline.from(
-          card,
-          { y: () => 38 + column() * 28, opacity: 0.12, ease: "power2.out", duration: 1 },
-          0,
-        );
-        const photo = card.querySelector(`.${styles.photo}`);
-        timeline.fromTo(
-          photo,
-          { clipPath: "inset(0% 0% 32% 0% round 16px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 1, ease: "power2.out" },
-          0,
-        );
-      }
-    },
-    isError ? false : data?.data?.map((p: Property) => p._id).join(","),
+    listingMotion,
+    isError ? false : data?.data?.map((p: Property) => p._id).join(",") || false,
   );
 
   return (
