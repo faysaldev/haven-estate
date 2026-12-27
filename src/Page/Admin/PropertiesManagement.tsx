@@ -71,7 +71,7 @@ export default function PropertiesManagement() {
         onClose={() => setDeleting(undefined)}
         ask={deleting && {
           title: "Delete this property?",
-          text: "This cannot be undone. Past bookings and requests are kept. A property with an active booking can't be deleted.",
+          text: "This cannot be undone. Past bookings and requests are kept. A property with an active booking or a deal can't be deleted.",
           button: "Delete", done: "Property deleted",
           about: { name: deleting.title, note: deleting.location, image: deleting.images[0] || "/cta.jpg" },
           run: async () => {

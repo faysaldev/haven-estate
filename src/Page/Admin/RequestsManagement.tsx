@@ -113,7 +113,7 @@ export default function RequestsManagement() {
             <p className="rounded-xl bg-haven-mist p-4 text-sm leading-relaxed whitespace-pre-line wrap-anywhere">{request.message}</p>
           </Section>
           {!!request.replies?.length && (
-            <Section title="Your replies">
+            <Section title="Replies">
               <ul className="space-y-3">
                 {request.replies.map((reply) => (
                   <li key={reply.sentAt} className="ml-6 rounded-xl bg-haven-action/10 p-4 text-sm">

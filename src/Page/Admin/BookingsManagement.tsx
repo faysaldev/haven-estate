@@ -59,7 +59,7 @@ export default function BookingsManagement() {
   });
   const askDelete = (row: Booking) => setAsk({
     title: "Delete this booking?", button: "Delete", done: "Booking deleted", about: about(row),
-    text: "The booking and its record are removed for good, and the property becomes available again." + (row.paidAt ? " The payment is not returned automatically." : ""),
+    text: "The booking and its record are removed for good. A property it was holding becomes available again." + (row.paidAt ? " The payment is not returned automatically." : ""),
     run: async () => {
       await remove(row._id).unwrap();
       drawer.close();
