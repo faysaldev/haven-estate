@@ -30,9 +30,9 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
 
   const formatPrice = (price: number) => {
     if (property.status === "rent") {
-      return `$${price.toLocaleString()}/month`;
+      return `$${price.toLocaleString("en-US")}/month`;
     }
-    return `$${price.toLocaleString()}`;
+    return `$${price.toLocaleString("en-US")}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,7 +51,7 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
     // Validate that amount doesn't exceed property price
     const amountValue = parseFloat(amount);
     if (!Number.isFinite(amountValue) || amountValue < 1 || amountValue > property.price) {
-      setProblem(`Enter an advance between $1 and $${property.price.toLocaleString()}`);
+      setProblem(`Enter an advance between $1 and $${property.price.toLocaleString("en-US")}`);
       return;
     }
 

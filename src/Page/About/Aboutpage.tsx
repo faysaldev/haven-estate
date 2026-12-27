@@ -83,7 +83,7 @@ export default function About() {
     <PublicPage overlay>
       <section className="relative isolate flex min-h-[min(78svh,850px)] items-end overflow-hidden bg-haven-deep pt-40 pb-16 text-white lg:pb-24">
         <Image
-          alt=""
+          alt="Apartment building with planted wooden balconies"
           src="/home/balconies.webp"
           fill
           preload
@@ -172,7 +172,7 @@ export default function About() {
         </div>
       </section>
       <section className={styles.cta + " !mb-16"}>
-        <Image src="/home/house.webp" fill alt="" sizes="94vw" />
+        <Image src="/home/house.webp" fill alt="Modern hillside house with a pool at dusk" sizes="94vw" />
         <h2>Find your next home</h2>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/listings" className={styles.lightButton}>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import StatusPage from "@/src/components/Common/StatusPage";
 import styles from "@/src/components/home/home.module.css";
 
+export const metadata = { title: "Page Not Found" };
+
 export default function NotFoundPage() {
   return (
     <StatusPage>

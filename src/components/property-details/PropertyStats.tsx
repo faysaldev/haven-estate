@@ -4,7 +4,7 @@ import type { Property } from "@/src/utils/properties";
 export function PropertyStats({ property: p }: { property: Property }) {
   const stats = [
     { icon: Building2, label: "Property type", value: p.type },
-    { icon: Maximize, label: "Sq ft", value: p.area?.toLocaleString() },
+    { icon: Maximize, label: "Sq ft", value: p.area?.toLocaleString("en-US") },
     { icon: BedDouble, label: "Bedrooms", value: p.bedrooms },
     { icon: Bath, label: "Bathrooms", value: p.bathrooms },
   ];

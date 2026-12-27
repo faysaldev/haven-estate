@@ -1,60 +1,11 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
 
+// One rule for every crawler, AI search included. Pages under /auth and /bookings carry "noindex" instead,
+// which crawlers can only obey if they are allowed to read it.
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
-
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/buyer/",
-          "/auth/",
-          "/_next/",
-          "/bookings/",
-        ],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        // AI crawlers - allow for better AI search visibility
-        userAgent: "GPTBot",
-        allow: ["/", "/listings/", "/about", "/contact"],
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        userAgent: "ChatGPT-User",
-        allow: ["/", "/listings/", "/about", "/contact"],
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        userAgent: "Claude-Web",
-        allow: ["/", "/listings/", "/about", "/contact"],
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        userAgent: "Anthropic-AI",
-        allow: ["/", "/listings/", "/about", "/contact"],
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-      {
-        userAgent: "PerplexityBot",
-        allow: ["/", "/listings/", "/about", "/contact"],
-        disallow: ["/api/", "/admin/", "/buyer/", "/auth/", "/bookings/"],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/buyer", "/receipts/"] },
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

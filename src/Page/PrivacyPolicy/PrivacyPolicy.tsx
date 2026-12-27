@@ -1,96 +1,88 @@
 import PolicyPage from "@/src/components/Common/PolicyPage";
 
-const PrivacyPolicy = ({ content }: { content: string | null }) => {
-  const sections = [
-    {
-      number: "1",
-      title: "Introduction",
-      content:
-        'Haven Estate ("us", "we", or "our") operates the Haven Estate website and mobile application (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.',
-    },
-    {
-      number: "2",
-      title: "Information We Collect",
-      content:
-        "We collect several different types of information for various purposes to provide and improve our Service to you:",
-      list: [
-        "Email address and contact information",
-        "First name and last name",
-        "Phone number",
-        "Address, State, Province, ZIP/Postal code",
-        "Property search preferences and history",
-        "Cookies and Usage Data",
-      ],
-    },
-    {
-      number: "3",
-      title: "How We Use Your Data",
-      content: "Haven Estate uses the collected data for various purposes:",
-      list: [
-        "To provide and maintain our Service",
-        "To notify you about changes to our Service",
-        "To provide customer support",
-        "To monitor the usage of our Service",
-        "To detect, prevent and address technical issues",
-        "To provide personalized property recommendations",
-      ],
-    },
-    {
-      number: "4",
-      title: "Legal Basis for Processing",
-      content: "We process your personal information under the following legal bases:",
-      list: [
-        "Your consent for specific processing activities",
-        "To perform our contract with you",
-        "For our legitimate business interests",
-        "Compliance with applicable law and regulations",
-      ],
-    },
-    {
-      number: "5",
-      title: "Data Security",
-      content:
-        "The security of your data is important to us. We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.",
-    },
-    {
-      number: "6",
-      title: "Data Sharing & Service Providers",
-      content:
-        'We may employ third party companies and individuals to facilitate our Service ("Service Providers"), provide the Service on our behalf, perform Service-related services, or assist us in analyzing how our Service is used. These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.',
-    },
-    {
-      number: "7",
-      title: "Links to Other Sites",
-      content:
-        "Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third party sites or services.",
-    },
-    {
-      number: "8",
-      title: "Children's Privacy",
-      content:
-        'Our Service does not address anyone under the age of 18 ("Children"). We do not knowingly collect personally identifiable information from anyone under the age of 18. If you are a parent or guardian and you are aware that your Child has provided us with Personal Data, please contact us immediately.',
-    },
-    {
-      number: "9",
-      title: "Your Rights",
-      content: "You have the following rights regarding your personal data:",
-      list: [
-        "Right to access your personal data",
-        "Right to rectify inaccurate data",
-        "Right to request deletion of your data",
-        "Right to object to processing",
-        "Right to data portability",
-        "Right to withdraw consent at any time",
-      ],
-    },
-    {
-      number: "10",
-      title: "Changes to This Policy",
-      content:
-        'We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date. You are advised to review this Privacy Policy periodically for any changes.',
-    },
-  ];
+// Describes what the site really does. Update it, and the date, when that changes.
+const sections = [
+  {
+    title: "Who we are",
+    content:
+      "Haven Estate is a real estate business in Dhaka, Bangladesh. This policy explains what personal information we collect on this website, why we need it, and the choices you have. For any question about your information, email faysalworkspace@gmail.com.",
+  },
+  {
+    title: "Information you give us",
+    content: "We collect only what you enter or agree with our office:",
+    list: [
+      "Account: your name, email, phone number, password and, if you add one, a profile photo. Passwords are stored scrambled, so we cannot read them.",
+      "Messages, questions about a property and viewing requests: your name, email, phone number, what you write, and the day and time you choose.",
+      "Bookings and purchases: your contact details, the property, the amounts, payment dates and status, and documents or an address if a sale needs them.",
+    ],
+  },
+  {
+    title: "Information collected automatically",
+    content: "When you sign in, we store your IP address, browser and last active time, so you can see your devices and sign them out. We count how often a property is viewed, but not who viewed it. We do not use advertising or analytics trackers.",
+  },
+  {
+    title: "Cookies and browser storage",
+    content: "We keep these to a minimum:",
+    list: [
+      "One essential cookie keeps you signed in. It is removed when you sign out or your session ends.",
+      "Your browser remembers your saved properties, your cookie choice and that you have seen our opening animation. This stays on your device.",
+      "Videos come from YouTube, a Google service that may set its own cookies. They load only if you allow it. You can change this under Cookie settings at the bottom of our public pages.",
+      "Stripe sets its own cookies on its payment page.",
+    ],
+  },
+  {
+    title: "How we use your information",
+    content: "We use it to:",
+    list: [
+      "Run your account and keep it safe",
+      "Answer your messages and arrange viewings",
+      "Handle bookings, payments, installments and receipts",
+      "Send emails about these, such as verification codes and replies",
+      "Prevent spam, fraud and misuse",
+      "Keep the records the law requires",
+    ],
+  },
+  {
+    title: "Who we share it with",
+    content: "We do not sell your information. Our team, including the agent for a property, sees what they need to help you. These companies process information for us:",
+    list: [
+      "Stripe takes card payments. We never see or store your full card number.",
+      "Cloudinary stores photos and documents.",
+      "Our hosting, database and email providers run the website and deliver our messages.",
+    ],
+  },
+  {
+    title: "Where it is kept and for how long",
+    content:
+      "Our providers may store information outside your country. We keep it for as long as you have an account or we need it to help you, and keep sale and payment records for as long as the law requires.",
+  },
+  {
+    title: "Security",
+    content:
+      "We encrypt the connection to this website, limit which staff can see your information and limit repeated sign-in attempts. No system is completely secure, so use a password you do not use anywhere else.",
+  },
+  {
+    title: "Your choices",
+    content: "You can change your details, choose your notifications and sign out other devices in your account settings. You can also email us to:",
+    list: [
+      "Get a copy of your information",
+      "Correct something that is wrong",
+      "Delete your account and information, except records we must keep by law",
+      "Object to how we use your information or withdraw your consent",
+    ],
+  },
+  {
+    title: "Children",
+    content:
+      "This website is for people aged 18 and over. If you believe a child has given us personal information, contact us and we will delete it.",
+  },
+  {
+    title: "Changes to this policy",
+    content: "If we change this policy, we publish the new version here and update the date at the top.",
+  },
+];
 
-  return <PolicyPage title="Privacy Policy" sections={sections} content={content} privacy />;
-};
+const PrivacyPolicy = ({ content }: { content: string | null }) => (
+  <PolicyPage title="Privacy Policy" updated="27 December 2026" sections={sections} content={content} privacy />
+);
 export default PrivacyPolicy;

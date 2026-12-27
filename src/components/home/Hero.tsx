@@ -34,7 +34,8 @@ export function Hero() {
       <Navbar overlay />
       <section id="home" className={styles.hero}>
         <div className={styles.scene}>
-          <Image src="/home/residence.webp" alt="" fill preload unoptimized />
+          {/* A phone shows the middle of this wide photo at full height, so it needs more than the screen's width. */}
+          <Image src="/home/residence.webp" alt="Modern white apartment building with glass balconies" fill preload sizes="(max-width: 760px) 200vw, 100vw" />
           <div className={styles.sky}>
             <h1 className={styles.title}>
               <span className="sr-only">Haven Estate – Homes for sale and rent in Bangladesh</span>

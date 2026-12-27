@@ -109,7 +109,7 @@ const SignUpPage = () => {
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
           <UserPlus className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-sans font-bold text-haven-navy">Create Account</h2>
+        <h1 className="text-3xl font-sans font-bold text-haven-navy">Create Account</h1>
         <p className="mt-2 text-haven-muted">Join us to find your dream home</p>
       </div>
 
@@ -246,6 +246,12 @@ const SignUpPage = () => {
           <span className="px-4 bg-white text-haven-muted">or</span>
         </div>
       </div>
+
+      <p className="mb-4 text-center text-sm text-haven-muted">
+        By creating an account you agree to our{" "}
+        <a href="/terms-conditions" target="_blank" className="underline underline-offset-4">Terms</a> and{" "}
+        <a href="/privacy-policy" target="_blank" className="underline underline-offset-4">Privacy Policy</a>.
+      </p>
 
       {/* Sign in link */}
       <div className="text-center">

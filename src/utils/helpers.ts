@@ -37,12 +37,12 @@ export const getGreeting = (): string => {
  */
 export const formatPrice = (price: number, status?: "sale" | "rent"): string => {
   if (status === "rent") {
-    return `$${price.toLocaleString()}/mo`;
+    return `$${price.toLocaleString("en-US")}/mo`;
   }
   if (price >= 1000000) {
     return `$${(price / 1000000).toFixed(2)}M`;
   }
-  return `$${price.toLocaleString()}`;
+  return `$${price.toLocaleString("en-US")}`;
 };
 
 /**

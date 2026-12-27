@@ -32,7 +32,7 @@ export default function PropertyCard({ property }: { property: Property }) {
               sizes="(max-width: 760px) 90vw, (max-width: 1100px) 45vw, 33vw"
               src={photo}
               onError={() => setFailedImage(photo)}
-              alt=""
+              alt={`${property.title}, ${property.type} in ${property.location}`}
             />
           ) : (
             <p>Photo unavailable</p>
@@ -65,7 +65,7 @@ export default function PropertyCard({ property }: { property: Property }) {
               </span>
             )}
             <span>
-              <Maximize aria-hidden /> {property.area.toLocaleString()} sq ft
+              <Maximize aria-hidden /> {property.area.toLocaleString("en-US")} sq ft
             </span>
             {!!property.views && (
               <span>

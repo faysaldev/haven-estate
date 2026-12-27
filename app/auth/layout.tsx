@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           src="/home/apartment.webp"
           fill
           preload
-          alt=""
+          alt="Apartment building with green balconies"
           sizes="50vw"
           className="-z-20 object-cover"
         />

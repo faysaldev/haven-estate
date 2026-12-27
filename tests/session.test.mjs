@@ -16,6 +16,7 @@ test("production frontend with an isolated API", async t => {
   const token = randomUUID();
   const user = { role: "user", name: "Test buyer" };
   const listingId = "661000000000000000000001";
+  const savedPolicy = "Saved privacy text. ".repeat(20).trim();
   const calls = [];
   const upstream = await listen((req, res) => {
     calls.push({ path: req.url, authorization: req.headers.authorization,
@@ -31,9 +32,9 @@ test("production frontend with an isolated API", async t => {
         location: "Lakeside", price: 825, area: 100, description: "Near the lake",
       } }));
     } else if (req.url === "/api/v1/admin/privacy-policy") {
-      res.end(JSON.stringify({ data: "Saved privacy text" }));
+      res.end(JSON.stringify({ data: savedPolicy }));
     } else if (req.url === "/api/v1/admin/terms-conditions") {
-      res.end(JSON.stringify({ data: "Saved terms text" }));
+      res.end(JSON.stringify({ data: "Just a test" }));
     } else if (req.headers.authorization === "Bearer " + token) {
       res.end(JSON.stringify({ data: user }));
     } else {
@@ -96,7 +97,7 @@ test("production frontend with an isolated API", async t => {
     for (const id of ["overview", "services", "properties"]) {
       assert.ok(html.includes('id="' + id + '"'), id);
     }
-    assert.match(html, /src="\/home\/residence\.webp"/);
+    assert.match(html, /_next\/image\?url=%2Fhome%2Fresidence\.webp/);
   });
 
   await t.test("public pages share navigation, search and footer links", async () => {
@@ -121,9 +122,11 @@ test("production frontend with an isolated API", async t => {
     const page = await fetch(new URL("/listings/" + listingId, base));
     assert.equal(page.status, 200);
     const html = await page.text();
-    assert.match(html, /<title>Hillside Cottage \| For Rent - \$825\/month/);
+    assert.match(html, /<title>Hillside Cottage – House for Rent \| Haven Estate<\/title>/);
     assert.match(html, /property="og:image"[^>]+\/social\/property\.png/);
     assert.ok(!calls.some(call => call.path === "/api/v1/properties/" + listingId));
+    // A listing that does not exist is a real 404, so search engines drop it.
+    assert.equal((await fetch(new URL("/listings/not-a-listing", base))).status, 404);
   });
 
   await t.test("the manifest and share cards reference available icons and artwork", async () => {
@@ -154,10 +157,10 @@ test("production frontend with an isolated API", async t => {
     }
   });
 
-  await t.test("public pages render saved policy text", async () => {
+  await t.test("public pages render a saved policy, but not a few words of test text", async () => {
     for (const [path, expected] of [
-      ["/privacy-policy", "Saved privacy text"],
-      ["/terms-conditions", "Saved terms text"],
+      ["/privacy-policy", savedPolicy],
+      ["/terms-conditions", "Cancellations and refunds"],
     ]) {
       const page = await fetch(new URL(path, base));
       assert.equal(page.status, 200);

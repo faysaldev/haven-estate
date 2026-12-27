@@ -24,6 +24,7 @@ export interface Property {
   images: string[];
   description: string;
   features: string[];
+  createdAt?: string;
   agent?: {
     _id: string;
     name: string;

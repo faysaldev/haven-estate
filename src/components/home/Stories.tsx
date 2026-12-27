@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/src/components/ui/dialog";
+import { YouTube } from "../Common/YouTube";
 import { categories } from "./categories";
 import styles from "./home.module.css";
 
@@ -57,13 +58,7 @@ function Film({ id, title }: { id: string; title: string }) {
             src="/bg_video.mp4"
           />
         ) : (
-          <iframe
-            title={title}
-            src={`https://www.youtube.com/embed/${id}`}
-            className="aspect-video w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <YouTube id={id} title={title} />
         )}
       </DialogContent>
     </Dialog>
@@ -106,7 +101,7 @@ export function AboutHomes() {
                 className={styles.category}
                 href={`/listings?type=${item.type}`}
               >
-                <Image src={item.image} fill sizes="(max-width: 700px) 80vw, 34vw" alt="" />
+                <Image src={item.image} fill sizes="(max-width: 700px) 80vw, 34vw" alt={item.alt} />
                 <span>{item.name}</span>
                 <p>{item.caption}</p>
                 <ArrowUpRight />
@@ -124,6 +119,7 @@ const services = [
     title: "Explore a property",
     emphasis: "before you visit.",
     photo: "/home/tower.webp",
+    alt: "Tall residential tower against a blue sky",
     video: "qTQF9q21kOw",
     action: "Take a virtual tour",
     body: "Take a closer look at the building and its surroundings. When you’re ready, open a listing to request a private viewing.",
@@ -132,6 +128,7 @@ const services = [
     title: "Get to know",
     emphasis: "the neighborhood.",
     photo: "/home/land.webp",
+    alt: "Green plot of land beside a river, with the city behind it",
     video: "aerial",
     action: "Watch aerial footage",
     body: "See how homes connect to nearby streets and green spaces. Ask an agent about travel times, schools and the daily commute.",
@@ -140,6 +137,7 @@ const services = [
     title: "Find the right space",
     emphasis: "with a local agent.",
     photo: "/home/condo.webp",
+    alt: "Sunlit living room overlooking the city",
     video: "BU_s5NhMLvc",
     action: "Meet Haven Estate",
     body: "Tell us where you want to live and what you’d like to spend. We’ll help you compare the options and plan your next viewing.",
@@ -158,7 +156,7 @@ export function Services() {
         <span className={styles.label}>Our services</span>
       </div>
       <div className={styles.showcase}>
-        <Image key={item.photo} src={item.photo} alt="" fill sizes="94vw" />
+        <Image key={item.photo} src={item.photo} alt={item.alt} fill sizes="94vw" />
         <Film id={item.video} title={item.action} />
       </div>
       <div className={styles.track}>

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Haven Estate",
     short_name: "Haven Estate",
     description:
-      "Find your dream property with Haven Estate. Premium houses, apartments, condos, and land for sale and rent in Bangladesh.",
+      "Houses, apartments, condos and land for sale and rent in Bangladesh.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",

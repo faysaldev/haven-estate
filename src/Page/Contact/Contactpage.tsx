@@ -2,28 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight, Clock, MapPin, Mail, Phone, Plus } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Mail, Phone } from "lucide-react";
 import { useSendingContactPageInfoMutation } from "@/src/redux/features/Buyer/buyers";
+import Faqs from "@/src/components/Common/Faqs";
 import PublicPage from "@/src/components/Common/PublicPage";
 import styles from "@/src/components/home/home.module.css";
-
-const faqs = [
-  {
-    question: "How do I schedule a property viewing?",
-    answer:
-      "You can schedule a viewing by clicking the 'Schedule Viewing' button on any property page or by contacting us directly.",
-  },
-  {
-    question: "What documents do I need to buy a property?",
-    answer:
-      "Typically, you'll need valid ID, proof of income, and bank statements. Our agents will guide you through the specific requirements.",
-  },
-  {
-    question: "Do you offer financing options?",
-    answer:
-      "Yes, we work with multiple financial institutions to offer competitive financing options. Contact us for more details.",
-  },
-];
+import { contactFaqs } from "@/src/utils/faqs";
+import { apiError } from "@/src/utils/apiError";
 
 const info = [
   { icon: Phone, label: "Call us", text: "+880 1646-177169", href: "tel:+8801646177169" },
@@ -50,11 +35,13 @@ export default function Contact() {
     const form = e.currentTarget;
     setFeedback("");
     try {
-      await send(Object.fromEntries(new FormData(form))).unwrap();
+      // People never see "website". Only send it when a bot filled it in.
+      const { website, ...values } = Object.fromEntries(new FormData(form));
+      await send(website ? { ...values, website } : values).unwrap();
       form.reset();
       setFeedback("Message sent. We’ll reply by email within 24 hours.");
-    } catch {
-      setFeedback("We couldn’t send your message. Please try again or email us directly.");
+    } catch (error) {
+      setFeedback(apiError(error, "We couldn’t send your message. Please try again or email us directly."));
     }
   }
   return (
@@ -65,7 +52,7 @@ export default function Contact() {
             src="/home/tower.webp"
             fill
             preload
-            alt=""
+            alt="Tall residential tower against a blue sky"
             sizes="(max-width:1024px) 92vw, 46vw"
             className="-z-20 object-cover"
           />
@@ -120,6 +107,19 @@ export default function Contact() {
               placeholder="How can we help?"
             />
           </label>
+          <div className="hidden" aria-hidden="true">
+            <label>
+              Website
+              <input name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+          <p className="text-sm text-haven-muted">
+            We use your details only to answer you. See our{" "}
+            <Link href="/privacy-policy" className="text-haven-deep underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            .
+          </p>
           <button disabled={isLoading} className={styles.button}>
             {isLoading ? "Sending…" : "Send message"}
             <ArrowUpRight size={18} />
@@ -143,30 +143,14 @@ export default function Contact() {
           ))}
         </div>
       </div>
-      <section className={styles.section + " grid gap-10 lg:grid-cols-[2fr_3fr]"}>
-        <div>
-          <h2>Frequently asked questions</h2>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/listings" className={styles.button}>
-              Browse properties
-            </Link>
-            <Link href="/about" className={styles.label}>
-              About us
-            </Link>
-          </div>
-        </div>
-        <div className="divide-y divide-haven-navy/15 border-y border-haven-navy/15">
-          {faqs.map(({ question, answer }) => (
-            <details key={question} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl tracking-tight">
-                {question}
-                <Plus className="shrink-0 text-haven-deep group-open:rotate-45" />
-              </summary>
-              <p className="mt-4 max-w-prose text-haven-muted">{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Faqs items={contactFaqs}>
+        <Link href="/listings" className={styles.button}>
+          Browse properties
+        </Link>
+        <Link href="/about" className={styles.label}>
+          About us
+        </Link>
+      </Faqs>
     </PublicPage>
   );
 }

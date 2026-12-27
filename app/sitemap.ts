@@ -1,80 +1,33 @@
+import type { MetadataRoute } from "next";
 import { apiBase } from "@/lib/session";
-import { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
+// Built again every hour, also when the API was offline the last time.
+export const revalidate = 3600;
 
-async function getPropertyIds(): Promise<string[]> {
-  const ids = new Set<string>();
+async function getProperties() {
+  const found = new Map<string, string | undefined>();
   try {
-    let page = 1;
-    while (true) {
-      const url = new URL(`properties?page=${page}&limit=100`, apiBase());
-      const response = await fetch(url, { next: { revalidate: 3600 } });
+    for (let page = 1; ; page++) {
+      const response = await fetch(new URL(`properties?page=${page}&limit=100`, apiBase()), { next: { revalidate: 3600 } });
       if (!response.ok) break;
       const { data } = await response.json();
       if (!Array.isArray(data?.data) || !data.data.length) break;
-      const previousSize = ids.size;
-      for (const property of data.data) {
-        if (typeof property._id === "string") ids.add(property._id);
+      const before = found.size;
+      for (const { _id, updatedAt, createdAt } of data.data) {
+        if (typeof _id === "string") found.set(_id, updatedAt ?? createdAt);
       }
-      if (ids.size === previousSize || !(page < data.pagination?.totalPages)) break;
-      page++;
+      if (found.size === before || !(page < data.pagination?.totalPages)) break;
     }
   } catch {
     // Static pages and already loaded listings remain available if the API is offline.
   }
-  return [...ids];
+  return [...found];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Static pages
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/listings`,
-      lastModified: new Date(),
-      changeFrequency: "hourly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms-conditions`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+  return [
+    ...["", "/listings", "/about", "/contact", "/privacy-policy", "/terms-conditions"].map((path) => ({ url: siteUrl + path })),
+    ...(await getProperties()).map(([id, lastModified]) => ({ url: `${siteUrl}/listings/${id}`, lastModified })),
   ];
-
-  // Dynamic property pages
-  const propertyIds = await getPropertyIds();
-  const propertyPages: MetadataRoute.Sitemap = propertyIds.map((id) => ({
-    url: `${baseUrl}/listings/${id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...propertyPages];
 }

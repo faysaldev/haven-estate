@@ -142,9 +142,9 @@ const OTPVerificationPage = () => {
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
           <ShieldCheck className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-sans font-bold text-haven-navy">
+        <h1 className="text-3xl font-sans font-bold text-haven-navy">
           Verify Your Email
-        </h2>
+        </h1>
         <p className="mt-2 text-haven-muted">
           Enter the 6-digit code sent to
         </p>

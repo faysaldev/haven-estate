@@ -90,6 +90,9 @@ API_BASE_URL=http://localhost:9900
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
+Optional search engine ownership codes: `GOOGLE_SITE_VERIFICATION`,
+`BING_VERIFICATION`, `YANDEX_VERIFICATION` and `FACEBOOK_VERIFICATION`.
+
 Set `API_BASE_URL` to the trusted Express origin without `/api/v1`. Existing
 `NEXT_PUBLIC_BASE_URL` installations remain supported. Keep database, mail,
 Stripe and JWT secrets exclusively on the API server.

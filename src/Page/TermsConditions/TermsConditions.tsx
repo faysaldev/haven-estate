@@ -1,82 +1,80 @@
 import PolicyPage from "@/src/components/Common/PolicyPage";
 
-const TermsConditions = ({ content }: { content: string | null }) => {
-  const sections = [
-    {
-      number: "1",
-      title: "Agreement to Terms",
-      content:
-        "By accessing and using Haven Estate, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the service.",
-    },
-    {
-      number: "2",
-      title: "Use of Service",
-      content:
-        "You agree to use our service only for lawful purposes and in accordance with these Terms.",
-      list: [
-        "Use the service in any way that violates applicable laws or regulations",
-        "Post false, misleading, or fraudulent property listings",
-        "Impersonate or attempt to impersonate another user or entity",
-        "Engage in any conduct that restricts or inhibits anyone's use of the service",
-        "Use automated systems to access the service without permission",
-      ],
-    },
-    {
-      number: "3",
-      title: "User Accounts",
-      content:
-        "When you create an account, you must provide accurate and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You agree to notify us immediately of any unauthorized access to your account.",
-    },
-    {
-      number: "4",
-      title: "Property Listings",
-      content: "If you list a property on our platform:",
-      list: [
-        "You warrant that you have the right to list the property",
-        "All information provided must be accurate and up-to-date",
-        "You retain ownership of your content but grant us a license to display it",
-        "We reserve the right to remove listings that violate our policies",
-        "You are responsible for all transactions between you and potential buyers/renters",
-      ],
-    },
-    {
-      number: "5",
-      title: "Intellectual Property",
-      content:
-        "The service and its original content, features, and functionality are owned by Haven Estate and are protected by international copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or reverse engineer any part of our service without permission.",
-    },
-    {
-      number: "6",
-      title: "Disclaimer of Warranties",
-      content:
-        'The service is provided "as is" and "as available" without warranties of any kind. We do not warrant that the service will be uninterrupted, secure, or error-free. We do not guarantee the accuracy or reliability of any property listings or information provided by users.',
-    },
-    {
-      number: "7",
-      title: "Limitation of Liability",
-      content:
-        "Haven Estate shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service. We are not responsible for any transactions between users or for the quality, safety, or legality of properties listed.",
-    },
-    {
-      number: "8",
-      title: "Termination",
-      content:
-        "We may terminate or suspend your account and access to the service immediately, without prior notice, for any reason, including if you breach these Terms. Upon termination, your right to use the service will immediately cease.",
-    },
-    {
-      number: "9",
-      title: "Changes to Terms",
-      content:
-        "We reserve the right to modify these Terms at any time. We will notify users of any material changes. Your continued use of the service after changes constitutes acceptance of the new Terms.",
-    },
-    {
-      number: "10",
-      title: "Governing Law",
-      content:
-        "These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Haven Estate operates, without regard to its conflict of law provisions.",
-    },
-  ];
+const sections = [
+  {
+    title: "Agreement to these terms",
+    content:
+      "These terms apply when you use the Haven Estate website. If you do not agree with them, please do not use it. A purchase or rental also has its own written agreement. If that agreement says something different, it comes first.",
+  },
+  {
+    title: "Using the website",
+    content: "Use the website only for lawful purposes. You must not:",
+    list: [
+      "Give false information or pretend to be someone else",
+      "Book properties or viewings you do not intend to go through with",
+      "Try to reach other people’s accounts or information",
+      "Disturb, overload or attack the website, or send spam",
+      "Copy our listings with automated tools without our permission",
+    ],
+  },
+  {
+    title: "Your account",
+    content:
+      "You must be at least 18 and give correct information. Keep your password to yourself, because you are responsible for what happens in your account. Tell us at once if you think someone else has used it.",
+  },
+  {
+    title: "Property information",
+    content:
+      "Our team adds and manages all listings. We try to keep prices, sizes, photos and availability correct, but mistakes and changes happen. A listing is not a binding offer. Check the details and the legal documents before you buy or rent.",
+  },
+  {
+    title: "Viewings",
+    content:
+      "A viewing is scheduled when you send the form with a day and time. You can cancel it in your account. We may have to change the time or cancel if a property is no longer available.",
+  },
+  {
+    title: "Bookings and advance payments",
+    content: "You can book an available property online by paying an advance.",
+    list: [
+      "You choose the amount, up to the price of the property, and pay by card through Stripe.",
+      "The property is held for you while you pay, for about 30 minutes, and reserved once the payment is confirmed.",
+      "A booking reserves the property. Ownership or a rental only passes to you through a separate signed agreement.",
+      "If a payment succeeds but the property is no longer available, contact us so we can put it right.",
+    ],
+  },
+  {
+    title: "Cancellations and refunds",
+    content:
+      "Cancelling a booking does not return your payment automatically. Whether an advance can be returned depends on the property and what was agreed with you, so ask us before you pay. To cancel or ask for a refund, contact us with your booking details. Nothing here limits the rights the law gives you.",
+  },
+  {
+    title: "Installments",
+    content:
+      "If you buy with a payment plan, your sale agreement sets the amounts, due dates and what happens when a payment is late. The plan in your account is there to help you follow it.",
+  },
+  {
+    title: "Our content",
+    content:
+      "The text, photos, logo and design of this website belong to Haven Estate or to those who let us use them. You may share links to our pages, but you may not reuse the content without permission.",
+  },
+  {
+    title: "Our responsibility",
+    content:
+      "We work to keep the website available and correct, but we cannot promise that it will always be free of errors or interruptions. As far as the law allows, we are not responsible for indirect losses from using it.",
+  },
+  {
+    title: "Closing an account",
+    content:
+      "You can stop using the website at any time and ask us to delete your account. We may suspend an account that breaks these terms. This does not change bookings, payments or agreements that already exist.",
+  },
+  {
+    title: "Changes and governing law",
+    content:
+      "If we change these terms, we publish the new version here and update the date at the top. The laws of the place where Haven Estate operates apply to these terms.",
+  },
+];
 
-  return <PolicyPage title="Terms & Conditions" sections={sections} content={content} />;
-};
+const TermsConditions = ({ content }: { content: string | null }) => (
+  <PolicyPage title="Terms & Conditions" updated="27 December 2026" sections={sections} content={content} />
+);
 export default TermsConditions;

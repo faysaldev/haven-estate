@@ -682,7 +682,7 @@ body {
   font-size: 1rem;
 }
 .haven-field :is(input,textarea)::placeholder { color: var(--color-haven-muted) }
-.haven-auth h2, .haven-dashboard h1 {
+.haven-auth h1, .haven-dashboard h1 {
   font-weight: 500;
   letter-spacing: -.05em;
   line-height: 1.08;

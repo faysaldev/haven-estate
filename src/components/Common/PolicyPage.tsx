@@ -2,14 +2,16 @@ import Link from "next/link";
 import PublicPage from "./PublicPage";
 import styles from "../home/home.module.css";
 
-type Section = { number: string; title: string; content: string; list?: string[] };
+type Section = { title: string; content: string; list?: string[] };
 export default function PolicyPage({
   title,
+  updated,
   sections,
   content,
   privacy = false,
 }: {
   title: string;
+  updated: string;
   sections: Section[];
   content: string | null;
   privacy?: boolean;
@@ -36,13 +38,14 @@ export default function PolicyPage({
             </div>
           </aside>
           <article className="max-w-prose leading-relaxed wrap-anywhere">
+            {!content && <p className="mb-8 text-base text-haven-muted">Last updated: {updated}</p>}
             {content ? (
               <p className="whitespace-pre-wrap">{content}</p>
             ) : (
-              sections.map((s) => (
-                <section key={s.number} className="mb-10">
+              sections.map((s, i) => (
+                <section key={s.title} className="mb-10">
                   <h2 className="mb-4 !text-3xl">
-                    {s.number}. {s.title}
+                    {i + 1}. {s.title}
                   </h2>
                   <p>{s.content}</p>
                   {s.list && (

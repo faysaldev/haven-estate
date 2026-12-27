@@ -11,11 +11,14 @@ import { PropertyDescription } from "@/src/components/property-details/PropertyD
 import { PropertyFeatures } from "@/src/components/property-details/PropertyFeatures";
 import { PropertyAgentCard } from "@/src/components/property-details/PropertyAgentCard";
 import { useGetSinglePropertiesQuery } from "@/src/redux/features/Admin/Properties/propertiesApi";
+import type { Property } from "@/src/utils/properties";
 import styles from "@/src/components/home/home.module.css";
 
-export default function PropertyDetail() {
+export default function PropertyDetail({ initial }: { initial?: Property }) {
   const { id } = useParams<{ id: string }>();
-  const { currentData: property, isFetching, isError, refetch } = useGetSinglePropertiesQuery(id);
+  const { currentData, isFetching, isError, refetch } = useGetSinglePropertiesQuery(id);
+  // Shown at once from the server, then kept up to date from here.
+  const property: Property | undefined = currentData ?? (isError ? undefined : initial);
   return (
     <PublicPage>
       <div className="haven-wrap pb-16">

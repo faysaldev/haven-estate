@@ -24,6 +24,7 @@ import {
 } from "@/src/components/ui/dialog";
 import { useGetPropertiesQuery } from "@/src/redux/features/Admin/Properties/propertiesApi";
 import { categories } from "@/src/components/home/categories";
+import type { ListingsPage } from "@/lib/property";
 import type { Property } from "@/src/utils/properties";
 import styles from "@/src/components/home/home.module.css";
 
@@ -46,7 +47,7 @@ const availabilities = [
 const pill = "haven-choice";
 const round = "haven-choice size-11 !p-0";
 
-export default function Listings() {
+export default function Listings({ initial }: { initial?: ListingsPage }) {
   const params = useSearchParams();
   const [list, setList] = useState(false);
   const search = params.get("search") || "";
@@ -73,7 +74,7 @@ export default function Listings() {
     } else window.history.replaceState(null, "", href);
   }
   const reset = () => window.history.replaceState(null, "", "/listings");
-  const { data, isFetching, isError, refetch } = useGetPropertiesQuery({
+  const { data: loaded, isFetching: fetching, isError, refetch } = useGetPropertiesQuery({
     page,
     limit: 9,
     search: search || undefined,
@@ -83,6 +84,9 @@ export default function Listings() {
     minPrice: min || undefined,
     maxPrice: max < ceiling ? max : undefined,
   });
+  // The server sends the first results with the page.
+  const data: ListingsPage | undefined = loaded ?? initial;
+  const isFetching = fetching && (!!loaded || !initial);
   const homes: Property[] = data?.data ?? [];
   const pages = data?.pagination?.totalPages || 1;
   const total = data?.pagination?.totalItems ?? homes.length;
@@ -113,7 +117,7 @@ export default function Listings() {
       <section className="relative isolate overflow-hidden bg-haven-deep text-white">
         <Image
           src="/home/residence.webp"
-          alt=""
+          alt="Modern white apartment building with glass balconies"
           fill
           preload
           sizes="100vw"
