@@ -16,6 +16,10 @@ export const adminPages = {
   "/admin/leads": ["admin", "manager", "agent"],
   "/admin/follow-ups": ["admin", "manager", "agent"],
   "/admin/customers": ["admin", "manager", "agent"],
+  "/admin/deals": ["admin", "manager", "accountant", "agent"],
+  "/admin/payments": ["admin", "manager", "accountant"],
+  "/admin/finance": ["admin", "manager", "accountant"],
+  "/admin/sold-projects": ["admin", "manager", "accountant"],
   "/admin/projects": ["admin", "manager"],
   "/admin/properties": ["admin", "manager"],
   "/admin/viewings": ["admin", "manager", "agent"],
@@ -29,9 +33,10 @@ export type AdminPage = keyof typeof adminPages;
 export const canOpen = (role: Role | undefined, page: AdminPage) =>
   (adminPages[page] as Role[]).includes(role ?? "user");
 export const isManager = (role?: Role) => role === "admin" || role === "manager";
+export const canApprove = (role?: Role) => role === "admin" || role === "accountant";
 
 export function homeFor(role: Role) {
   if (role === "user") return "/buyer";
   if (role === "agent") return "/admin/leads";
-  return role === "accountant" ? "/admin/bookings" : "/admin";
+  return role === "accountant" ? "/admin/finance" : "/admin";
 }

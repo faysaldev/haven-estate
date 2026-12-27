@@ -5,7 +5,7 @@ const cookie = {
   httpOnly: true, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/",
 };
 const resources = new Set(["auth", "properties", "bookings", "users", "buyers", "admin", "schedule-views", "request-info", "projects",
-  "leads", "follow-ups", "customers"]);
+  "leads", "follow-ups", "customers", "deals", "my-deals", "payments", "finance"]);
 
 async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...path]">) {
   // Custom headers require a successful preflight from cross-origin callers.

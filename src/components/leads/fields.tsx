@@ -71,14 +71,14 @@ export function SearchBox({ label, value, onSearch }: { label: string; value: st
   );
 }
 
-export function FormDialog({ title, open, onClose, children }: {
-  title: string; open: boolean; onClose: () => void; children: React.ReactNode;
+export function FormDialog({ title, open, onClose, children, wide }: {
+  wide?: boolean; title: string; open: boolean; onClose: () => void; children: React.ReactNode;
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent
         aria-describedby={undefined}
-        className="max-h-[90dvh] overflow-y-auto rounded-2xl border border-haven-navy/10 bg-white"
+        className={"max-h-[90dvh] overflow-y-auto rounded-2xl border border-haven-navy/10 bg-white " + (wide ? "sm:max-w-2xl" : "")}
       >
         <DialogHeader className="border-b border-haven-navy/10 pb-4">
           <DialogTitle className="text-xl font-sans text-haven-navy">{title}</DialogTitle>

@@ -25,7 +25,7 @@ const access: Record<StaffRole, string> = {
   admin: "Everything, including staff and site settings",
   manager: "Leads, customers, projects, properties, viewings, requests and bookings",
   agent: "Their own leads and customers, plus viewings and requests for their listings",
-  accountant: "Bookings, view only",
+  accountant: "Finance, approves payments",
 };
 
 function RoleSelect({ value, label, disabled, onChange }: {

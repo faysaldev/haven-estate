@@ -10,6 +10,7 @@ import {
   Calendar,
   MessageSquare,
   CreditCard,
+  ReceiptText,
   Settings,
   LogOut,
   Menu,
@@ -41,6 +42,7 @@ const BuyerDashboardLayout = ({ children }: BuyerDashboardLayoutProps) => {
     },
     { icon: MessageSquare, label: "Request Info", path: "/buyer/request-info" },
     { icon: CreditCard, label: "My Bookings", path: "/buyer/bookings" },
+    { icon: ReceiptText, label: "My Installments", path: "/buyer/installments" },
     { icon: Settings, label: "Settings", path: "/buyer/settings" },
   ];
 

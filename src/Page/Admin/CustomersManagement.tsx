@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { Pencil, UserCheck } from "lucide-react";
+import { Pencil, Plus, UserCheck } from "lucide-react";
 import { toast } from "sonner";
+import { DealForm } from "@/src/components/finance/DealForm";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { ContactLinks, field, FormDialog, fresh, LeadLink, panel, SearchBox } from "@/src/components/leads/fields";
@@ -12,14 +13,19 @@ import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
 import { useGetCustomersQuery, useUpdateCustomerMutation } from "@/src/redux/features/Admin/Leads/leadsApi";
+import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
+import { useAppSelector } from "@/src/redux/hooks";
 import type { Customer } from "@/src/types/lead.type";
 import { apiError } from "@/src/utils/apiError";
+import { isManager } from "@/src/utils/roles";
 
 export default function CustomersManagement() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<Customer>();
   const { currentData, isFetching, refetch } = useGetCustomersQuery({ page, limit: 10, search: search || undefined }, fresh);
+  const [selling, setSelling] = useState<Customer>();
+  const manages = isManager(useAppSelector(selectCurrentUser)?.role);
   const close = () => setEditing(undefined);
 
   return (
@@ -62,9 +68,14 @@ export default function CustomersManagement() {
                   </p>
                 ))}
               </div>
-              <Button variant="outline" size="sm" aria-label={"Edit " + customer.name} onClick={() => setEditing(customer)}>
-                <Pencil /> Edit
-              </Button>
+              <div className="flex gap-2">
+                {manages && (
+                  <Button size="sm" aria-label={"New deal for " + customer.name} onClick={() => setSelling(customer)}><Plus /> New Deal</Button>
+                )}
+                <Button variant="outline" size="sm" aria-label={"Edit " + customer.name} onClick={() => setEditing(customer)}>
+                  <Pencil /> Edit
+                </Button>
+              </div>
             </li>
           ))}
         </ul>
@@ -72,6 +83,9 @@ export default function CustomersManagement() {
       <PageControls page={page} totalPages={currentData?.pagination.totalPages ?? 0} onChange={setPage} />
       <FormDialog title="Edit Customer" open={!!editing} onClose={close}>
         {editing && <CustomerForm customer={editing} onDone={close} />}
+      </FormDialog>
+      <FormDialog title="New Deal" open={!!selling} onClose={() => setSelling(undefined)} wide>
+        {selling && <DealForm customer={selling} onCancel={() => setSelling(undefined)} />}
       </FormDialog>
     </div>
   );

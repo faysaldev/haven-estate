@@ -29,6 +29,7 @@ export const baseApi = createApi({
     "leads",
     "followUps",
     "customers",
+    "deals",
     "requestInfo",
     "scheduleView",
     "bookingView",
