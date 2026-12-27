@@ -1,0 +1,78 @@
+/* Every element rests in its final place. The animations only play the way there. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+  pointer-events: none;
+  animation: leave 400ms ease-in 1650ms forwards;
+}
+.house {
+  width: clamp(7.5rem, 20vmin, 10rem);
+  overflow: visible;
+  /* The middle of the doorway */
+  transform-origin: 50% 65%;
+  animation: walkIn 600ms cubic-bezier(.6, 0, .9, .5) 1450ms forwards;
+}
+.name {
+  width: clamp(12rem, 34vmin, 16rem);
+  animation: nameIn 400ms ease-out 850ms backwards, nameOut 200ms ease-in 1450ms forwards;
+}
+.outline {
+  fill: none;
+  stroke: var(--color-glass-blue);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation: draw 600ms ease-in-out backwards, hideLine 200ms 750ms backwards;
+}
+.walls {
+  fill: var(--color-glass-blue);
+  animation: build 450ms ease-out 400ms backwards;
+}
+.light {
+  fill: #fff1cc;
+  animation: appear 400ms ease-out 900ms backwards;
+}
+.doorway {
+  animation: appear 200ms ease-out 550ms backwards;
+}
+/* Swings on its left hinge, rests exactly where the logo has it, then opens wide for the visitor. */
+.door {
+  fill: var(--color-haven-navy);
+  transform: skewY(15deg) scaleX(.7222);
+  transform-origin: 92px 222px;
+  animation: openDoor 550ms cubic-bezier(.3, 0, .2, 1) 850ms backwards, openWide 280ms ease-in 1450ms forwards;
+}
+.knob {
+  fill: #fff;
+  transform-origin: 126px 175px;
+  animation: openKnob 550ms cubic-bezier(.3, 0, .2, 1) 850ms backwards, knobAway 280ms ease-in 1450ms forwards;
+}
+
+/* Later pages of the same visit: the finished logo, for a moment. */
+:global(html[data-visited]) .loader { animation: leave 300ms ease-out 200ms forwards; }
+:global(html[data-visited]) .loader * { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+}
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hideLine { from { opacity: 1; } }
+@keyframes build { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes openDoor { from { transform: skewY(0deg) scaleX(1); } }
+@keyframes openKnob { from { transform: translateX(13px); } }
+@keyframes openWide { to { transform: skewY(15deg) scaleX(0); } }
+@keyframes knobAway { to { transform: translateX(-34px) scaleX(0); } }
+@keyframes nameIn { from { opacity: 0; transform: translateY(.75rem); } }
+@keyframes nameOut { to { opacity: 0; } }
+@keyframes walkIn { to { transform: scale(14); } }
+@keyframes leave { to { opacity: 0; visibility: hidden; } }

@@ -158,7 +158,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr">
+    // The preloader marks <html> before React starts.
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#007CDB" />
         {/* Preconnect to external domains for performance */}

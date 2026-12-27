@@ -622,11 +622,6 @@ body {
   --color-haven-deep: #005fa9;
 }
 
-@keyframes haven-intro {
-  0%, 55% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-
 /* Shared public pages */
 .haven-wrap {
   width: calc(100% - 2 * var(--gutter));
