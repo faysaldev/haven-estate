@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, Building2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Navbar from "../Common/Navbar";
 import styles from "./home.module.css";
+import { useMotion } from "./useMotion";
 
 export function HavenLetters() {
   return (
@@ -29,10 +30,30 @@ export function HavenLetters() {
 }
 
 export function Hero() {
+  const hero = useRef<HTMLElement>(null);
+
+  // The hero stays in place while the page slides over it. Meanwhile the camera moves up to the
+  // building, the name goes down behind its roof and the text makes way to both sides.
+  useMotion(hero, ({ gsap }) => {
+    const part = (name: string) => `.${name}`;
+    const desktop = window.matchMedia("(min-width: 761px)").matches;
+    const letters = gsap.utils.toArray<SVGPathElement>(`${part(styles.sky)} path`);
+    gsap
+      .timeline({
+        defaults: { ease: "none", duration: 1 },
+        scrollTrigger: { start: 0, end: () => hero.current!.offsetHeight, scrub: 0.6, invalidateOnRefresh: true },
+      })
+      .to(part(styles.scene), { scale: 1.7, yPercent: -7 }, 0)
+      .to(letters, { y: (i) => [70, 125, 190, 125, 70][i], duration: 0.6 }, 0)
+      .to(part(styles.intro), { ...(desktop ? { xPercent: -45 } : { y: -70 }), autoAlpha: 0, duration: 0.45 }, 0.05)
+      .to(part(styles.aside), { xPercent: 45, autoAlpha: 0, duration: 0.45 }, 0.05)
+      .to(part(styles.scroll), { autoAlpha: 0, duration: 0.15 }, 0);
+  });
+
   return (
     <>
       <Navbar overlay />
-      <section id="home" className={styles.hero}>
+      <section ref={hero} aria-label="Welcome" className={styles.hero}>
         <div className={styles.scene}>
           {/* A phone shows the middle of this wide photo at full height, so it needs more than the screen's width. */}
           <Image src="/home/residence.webp" alt="Modern white apartment building with glass balconies" fill preload sizes="(max-width: 760px) 200vw, 100vw" />
@@ -58,7 +79,15 @@ export function Hero() {
             Get in touch <ArrowUpRight size={16} />
           </Link>
         </div>
-        <a href="#overview" className={styles.scroll}>
+        <a
+          href="#overview"
+          className={styles.scroll}
+          onClick={(e) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            e.preventDefault();
+            document.getElementById("overview")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        >
           Scroll down <ArrowDown size={15} />
         </a>
       </section>

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ScrollTrigger as Trigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star, X } from "lucide-react";
 import {
   Dialog,
@@ -14,6 +15,7 @@ import {
 import { YouTube } from "../Common/YouTube";
 import { categories } from "./categories";
 import styles from "./home.module.css";
+import { useMotion } from "./useMotion";
 
 function Pager({ subject, step }: { subject: string; step: (delta: number) => void }) {
   return (
@@ -146,28 +148,69 @@ const services = [
 
 export function Services() {
   const [index, setIndex] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  const scroll = useRef<Trigger>(null);
   const item = services[index];
+
+  // On screens with enough room the section holds still, and scrolling moves through the services.
+  useMotion(section, ({ gsap, ScrollTrigger }) => {
+    const showcase = section.current!.querySelector(`.${styles.showcase}`);
+    gsap.fromTo(showcase, { clipPath: "inset(10% 12% 10% 12% round 48px)", "--zoom": 1.3 }, {
+      clipPath: "inset(0% 0% 0% 0% round 24px)", "--zoom": 1, ease: "none",
+      scrollTrigger: { trigger: section.current, start: "top 75%", end: "top top", scrub: 0.6 },
+    });
+    gsap.matchMedia().add("(min-height: 600px)", () => {
+      const pick = ({ progress }: Trigger) =>
+        setIndex(Math.min(services.length - 1, Math.floor(progress * services.length)));
+      scroll.current = ScrollTrigger.create({
+        trigger: section.current, start: "top top", end: "bottom bottom", onUpdate: pick, onRefresh: pick,
+      });
+      return () => {
+        scroll.current = null;
+      };
+    });
+  });
+
+  const step = (delta: number) => {
+    const next = (index + delta + services.length) % services.length;
+    if (!scroll.current) return setIndex(next);
+    const { start, end } = scroll.current;
+    window.scrollTo({ top: start + ((next + 0.5) / services.length) * (end - start), behavior: "smooth" });
+  };
+
   return (
-    <section id="services" className={styles.section}>
-      <div className={styles.between}>
-        <h2>
-          {item.title} <span>{item.emphasis}</span>
-        </h2>
-        <span className={styles.label}>Our services</span>
-      </div>
-      <div className={styles.showcase}>
-        <Image key={item.photo} src={item.photo} alt={item.alt} fill sizes="94vw" />
-        <Film id={item.video} title={item.action} />
-      </div>
-      <div className={styles.track}>
-        <div style={{ transform: `translateX(${index * 100}%)` }} />
-      </div>
-      <div className={styles.between}>
-        <p aria-live="polite">{item.body}</p>
-        <Pager
-          subject="service"
-          step={(d) => setIndex((index + d + services.length) % services.length)}
-        />
+    <section ref={section} id="services" className={`${styles.section} ${styles.services}`}>
+      <div className={styles.stage}>
+        <div className={styles.between}>
+          <h2 data-live key={item.title} className={styles.swap}>
+            {item.title} <span>{item.emphasis}</span>
+          </h2>
+          <span className={styles.label}>Our services</span>
+        </div>
+        <div className={styles.showcase}>
+          {services.map(({ photo, alt }, i) => (
+            <Image
+              key={photo}
+              src={photo}
+              alt={i === index ? alt : ""}
+              data-shown={i <= index}
+              fill
+              sizes="94vw"
+            />
+          ))}
+          <Film id={item.video} title={item.action} />
+        </div>
+        <div className={styles.track}>
+          <div style={{ transform: `translateX(${index * 100}%)` }} />
+        </div>
+        <div className={styles.between}>
+          <p aria-live="polite">
+            <span key={item.title} className={styles.swap}>
+              {item.body}
+            </span>
+          </p>
+          <Pager subject="service" step={step} />
+        </div>
       </div>
     </section>
   );

@@ -190,7 +190,8 @@
 .hero {
   height: clamp(650px, 83svh, 69vw);
   min-height: 45vw;
-  position: relative;
+  position: sticky;
+  top: 0;
   isolation: isolate;
   background: linear-gradient(110deg, #216bb6, #0c61b2);
   color: white;
@@ -199,6 +200,7 @@
 .scene {
   position: absolute;
   inset: 8% 0 -8%;
+  transform-origin: 58% 30%;
   z-index: -2;
   pointer-events: none;
 }
@@ -223,6 +225,16 @@
   backdrop-filter: blur(12px);
   mask-image: linear-gradient(transparent, black);
   pointer-events: none;
+}
+/* The rest of the page slides over the hero, which stays behind it. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -36px;
+  padding-top: 8px;
+  border-radius: 36px 36px 0 0;
+  background: white;
+  box-shadow: 0 -20px 50px #05213f26;
 }
 /* Clip only the lettering to the photographed parapet. Both share the image coordinate system. */
 .sky {
@@ -260,9 +272,11 @@
   .aside {
     animation: fadeIn 0.6s 0.65s ease-out backwards;
   }
-  .category,
-  .showcase img {
+  .category {
     animation: fadeIn 0.35s ease-out;
+  }
+  .swap {
+    animation: arrive 0.45s ease-out;
   }
 }
 @keyframes focusBuilding {
@@ -287,22 +301,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@supports (animation-timeline: view()) {
-  .hero {
-    view-timeline-name: --intro;
-  }
-  .sky svg {
-    animation: depart linear both;
-    animation-timeline: --intro;
-    animation-range: exit 0% exit 56%;
-  }
-  @keyframes depart {
-    to {
-      opacity: 0;
-      transform: translateY(50%);
-    }
   }
 }
 .intro,
@@ -347,7 +345,7 @@
 }
 .scroll {
   position: absolute;
-  bottom: 6%;
+  bottom: calc(6% + 28px);
   left: 50%;
   transform: translateX(-50%);
   font-size: 14px;
@@ -503,6 +501,15 @@
   z-index: -2;
   transition: transform 0.6s;
 }
+/* The scroll animations set these, so they also reach photos that are swapped later. */
+.category img {
+  scale: 1.16;
+  translate: 0 var(--shift, 0%);
+}
+.showcase img,
+.cta img {
+  scale: var(--zoom, 1);
+}
 .category:hover img,
 .listing:hover img {
   transform: scale(1.045);
@@ -541,6 +548,11 @@
 .showcase img {
   object-fit: cover;
   object-position: 50% 25%;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.showcase img[data-shown="true"] {
+  clip-path: inset(0);
 }
 .showcase .film {
   position: absolute;
@@ -561,6 +573,30 @@
   height: 100%;
   transition: transform 0.4s;
   background: var(--color-glass-blue);
+}
+
+.swap {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .services {
+    height: 290svh;
+    padding-block: 0;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 0 32px;
+  }
+  .stage .showcase {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    margin-top: 24px;
+  }
 }
 
 .feature {
@@ -1000,7 +1036,7 @@
   }
   .intro {
     top: auto;
-    bottom: 36px;
+    bottom: 68px;
     transform: none;
     left: var(--gutter);
     width: calc(100% - 40px);
@@ -1023,7 +1059,7 @@
   .scroll {
     left: auto;
     right: 20px;
-    bottom: 36px;
+    bottom: 68px;
     transform: none;
     width: 44px;
     min-height: 44px;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Hero, Stats } from "@/src/components/home/Hero";
 import { AboutHomes, Services, Testimonials } from "@/src/components/home/Stories";
+import HomeMotion from "@/src/components/home/HomeMotion";
 import { Featured } from "@/src/components/home/Featured";
 import styles from "@/src/components/home/home.module.css";
 import Faqs from "@/src/components/Common/Faqs";
@@ -11,8 +12,9 @@ import { homeFaqs } from "@/src/utils/faqs";
 
 export default function Homepage() {
   return (
-    <div className={styles.page}>
+    <div id="home" className={styles.page}>
       <Hero />
+      <HomeMotion>
       <main>
         <Stats />
         <AboutHomes />
@@ -36,6 +38,7 @@ export default function Homepage() {
         </section>
       </main>
       <Footer />
+      </HomeMotion>
     </div>
   );
 }
