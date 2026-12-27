@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { Loader2, MessageSquare, Send } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
-import { InquiryStatus, ListingSummary, OpenRow, Person, Section, useOpenRow } from "@/src/components/dashboard/inquiries";
+import { InquiryStatus, ListingSummary, OpenRow, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
@@ -15,7 +15,7 @@ import { Drawer } from "@/src/components/ui/drawer";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
 import {
-  useDeleteRequestMutation, useGetAllRequestViewingQuery, useReplyToRequestMutation, useUpdateRequestViewingMutation,
+  useDeleteRequestMutation, useGetAllRequestViewingQuery, useLazyGetRequestQuery, useReplyToRequestMutation, useUpdateRequestViewingMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
@@ -27,7 +27,8 @@ const statuses = { all: "All statuses", unread: "New", read: "Read", responded: 
 const when = (date: string) => format(new Date(date), "d MMM yyyy, h:mm a");
 
 export default function RequestsManagement() {
-  const manages = isManager(useAppSelector(selectCurrentUser)?.role);
+  const me = useAppSelector(selectCurrentUser);
+  const manages = isManager(me?.role);
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("all");
   const [search, setSearch] = useState("");
@@ -46,6 +47,8 @@ export default function RequestsManagement() {
       updateStatus({ id: row._id, body: { status: "read", from: "unread" } }).unwrap()
         .then(() => drawer.patch({ status: "read" })).catch(() => {});
   };
+  const [load] = useLazyGetRequestQuery();
+  useLinkedItem(load, open);
   const change = async (id: string, next: InfoRequest["status"]) => {
     try {
       await updateStatus({ id, body: { status: next } }).unwrap();
@@ -124,7 +127,9 @@ export default function RequestsManagement() {
               </ul>
             </Section>
           )}
-          <ReplyForm key={request._id} request={request} onSent={() => drawer.patch({ status: "responded" })} />
+          <ReplyForm key={request._id} request={request} onSent={(text) => drawer.patch({
+            status: "responded", replies: [...(request.replies ?? []), { text, sentAt: new Date().toISOString(), by: me }],
+          })} />
         </Drawer>
       )}
       <ConfirmDialog
@@ -144,7 +149,7 @@ export default function RequestsManagement() {
   );
 }
 
-function ReplyForm({ request, onSent }: { request: InfoRequest; onSent: () => void }) {
+function ReplyForm({ request, onSent }: { request: InfoRequest; onSent: (text: string) => void }) {
   const [message, setMessage] = useState("");
   const [reply, { isLoading }] = useReplyToRequestMutation();
   return (
@@ -156,7 +161,7 @@ function ReplyForm({ request, onSent }: { request: InfoRequest; onSent: () => vo
         try {
           await reply({ id: request._id, message: message.trim() }).unwrap();
           setMessage("");
-          onSent();
+          onSent(message.trim());
           toast.success("Reply sent to " + request.email);
         } catch (error) {
           toast.error(apiError(error, "Could not send your reply. Try again."));

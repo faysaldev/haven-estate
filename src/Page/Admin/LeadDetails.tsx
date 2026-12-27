@@ -22,7 +22,7 @@ import {
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
 import {
-  followUpLabels, sourceLabels, stageLabels, type LeadActivity, type LeadFull, type Stage,
+  followUpLabels, sourceLabels, stagesWithout, type LeadActivity, type LeadFull, type Stage,
 } from "@/src/types/lead.type";
 import { apiError } from "@/src/utils/apiError";
 import { isManager } from "@/src/utils/roles";
@@ -72,8 +72,8 @@ export default function LeadDetails({ id }: { id: string }) {
           {lead.stage !== "won" && (
             <>
               <Choice
-                label="Stage" value={lead.stage} disabled={busy} onChange={(stage) => move(lead, stage as Stage)}
-                options={Object.fromEntries(Object.entries(stageLabels).filter(([stage]) => stage !== "won"))}
+                label="Status" value={lead.stage} disabled={busy} onChange={(stage) => move(lead, stage as Stage)}
+                options={{ ...stagesWithout("won") }}
               />
               <Button disabled={busy} onClick={() => move(lead, "won")}><UserCheck /> Convert to Customer</Button>
             </>
@@ -117,7 +117,7 @@ export default function LeadDetails({ id }: { id: string }) {
                   <p className={"text-sm " + (new Date(item.dueAt) < new Date() ? "text-red-700" : "text-haven-muted")}>{when(item.dueAt)}</p>
                   {item.note && <p className="mt-1 text-sm text-haven-navy wrap-anywhere">{item.note}</p>}
                 </div>
-                <FollowUpActions lead={id} followUp={item} />
+                <FollowUpActions lead={lead} followUp={item} />
               </div>
             ))}
           </section>

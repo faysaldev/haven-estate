@@ -26,7 +26,9 @@ export const adminPages = {
   "/admin/requests": ["admin", "manager", "agent"],
   "/admin/bookings": ["admin", "manager", "accountant"],
   "/admin/staff": ["admin"],
+  "/admin/notifications": [...staffRoles],
   "/admin/general": ["admin"],
+  "/admin/profile": ["manager", "agent", "accountant"],
 } satisfies Record<string, StaffRole[]>;
 export type AdminPage = keyof typeof adminPages;
 
@@ -34,6 +36,9 @@ export const canOpen = (role: Role | undefined, page: AdminPage) =>
   (adminPages[page] as Role[]).includes(role ?? "user");
 export const isManager = (role?: Role) => role === "admin" || role === "manager";
 export const canApprove = (role?: Role) => role === "admin" || role === "accountant";
+
+// Administrators have their profile inside General.
+export const profileFor = (role?: Role): AdminPage => (role === "admin" ? "/admin/general" : "/admin/profile");
 
 export function homeFor(role: Role) {
   if (role === "user") return "/buyer";

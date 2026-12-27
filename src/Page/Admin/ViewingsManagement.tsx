@@ -5,7 +5,7 @@ import { addDays, addMonths, format } from "date-fns";
 import { CalendarDays, ChevronLeft, ChevronRight, List, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/src/components/dashboard/ConfirmDialog";
-import { InquiryStatus, ListingSummary, OpenRow, Person, useOpenRow } from "@/src/components/dashboard/inquiries";
+import { InquiryStatus, ListingSummary, OpenRow, Person, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
@@ -15,7 +15,7 @@ import { Drawer } from "@/src/components/ui/drawer";
 import { ViewingForm } from "@/src/components/viewings/ViewingForm";
 import { calendarDays, dayKey, showTime, ViewingsCalendar, type Span } from "@/src/components/viewings/ViewingsCalendar";
 import {
-  useDeleteScheduleViewingMutation, useGetAllScheduleViewingQuery, useUpdateScheduleViewingMutation,
+  useDeleteScheduleViewingMutation, useGetAllScheduleViewingQuery, useLazyGetViewingQuery, useUpdateScheduleViewingMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
@@ -51,6 +51,8 @@ export default function ViewingsManagement() {
   }, fresh);
   const viewings = currentData?.data;
   const chosen = useOpenRow(viewings);
+  const [load] = useLazyGetViewingQuery();
+  useLinkedItem(load, chosen.open);
   const ofDay = viewings?.filter(({ view_date }) => view_date.slice(0, 10) === day.key) ?? [];
 
   const change = async (viewing: Viewing, next: Viewing["status"]) => {

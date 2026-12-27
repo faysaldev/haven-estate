@@ -5,7 +5,7 @@ const cookie = {
   httpOnly: true, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/",
 };
 const resources = new Set(["auth", "properties", "bookings", "users", "buyers", "admin", "schedule-views", "request-info", "projects",
-  "leads", "follow-ups", "customers", "deals", "my-deals", "payments", "finance"]);
+  "leads", "follow-ups", "customers", "deals", "my-deals", "payments", "finance", "notifications"]);
 
 async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...path]">) {
   // Custom headers require a successful preflight from cross-origin callers.
@@ -29,6 +29,11 @@ async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...
   if (token) headers.set("authorization", "Bearer " + token);
   const type = request.headers.get("content-type");
   if (type) headers.set("content-type", type);
+  // The API only sees this server, so pass on whose device it is for the list of signed-in devices.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip");
+  if (ip) headers.set("x-haven-client-ip", ip);
+  const agent = request.headers.get("user-agent");
+  if (agent) headers.set("x-haven-client-agent", agent);
   const target = new URL(route, apiBase());
   target.search = request.nextUrl.search;
   const logout = route.toLowerCase() === "auth/logout" && request.method === "POST";

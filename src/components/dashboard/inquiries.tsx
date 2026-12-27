@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import Image from "next/image";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { ContactLinks } from "@/src/components/leads/fields";
 import { Badge } from "@/src/components/ui/badge";
 import type { Listing } from "@/src/types/inquiry.type";
@@ -31,6 +33,29 @@ export function useOpenRow<T extends { _id: string }>(rows?: T[]) {
     close: () => setOpen(false),
     patch: (changes: Partial<T>) => setLast((row) => row && { ...row, ...changes }),
   };
+}
+
+/** A notification links here with ?open=<id>. Loads that item, which may not be on this page of the list, and opens it. */
+export function useLinkedItem<T>(load: (id: string) => { unwrap: () => Promise<T> }, onOpen: (row: T) => void) {
+  const id = useSearchParams().get("open");
+  const pathname = usePathname();
+  const router = useRouter();
+  const open = useEffectEvent(async (id: string, isCurrent: () => boolean) => {
+    try {
+      const row = await load(id).unwrap();
+      if (isCurrent()) onOpen(row);
+    } catch {
+      if (isCurrent()) toast.error("Could not open this. It may have been deleted, or is no longer yours.");
+    }
+    // Clear the address, so the same notification can open it again.
+    if (isCurrent()) router.replace(pathname, { scroll: false });
+  });
+  useEffect(() => {
+    if (!id) return;
+    let current = true;
+    void open(id, () => current);
+    return () => { current = false; };
+  }, [id]);
 }
 
 // The whole row opens the drawer. The name is a real button, so the keyboard can open it too.

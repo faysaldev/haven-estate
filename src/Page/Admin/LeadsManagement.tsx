@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { formatDistanceToNow } from "date-fns";
+import { format, formatDistanceToNow } from "date-fns";
 import { Columns3, List, Plus, UserSearch } from "lucide-react";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
@@ -31,7 +31,7 @@ export default function LeadsManagement() {
 
   // Filters live in the address, so they survive opening a lead and going back.
   const get = (key: string) => params.get(key) || undefined;
-  const view = get("view") === "list" ? "list" : "board";
+  const view = get("view") === "board" ? "board" : "list";
   const filters: LeadFilters = { search: get("search"), source: get("source"), assignedTo: get("assignedTo") };
   const { data: total } = useGetLeadsQuery({ ...filters, page: 1, limit: 1 }, fresh);
   const change = (changes: Record<string, string>) => {
@@ -67,10 +67,10 @@ export default function LeadsManagement() {
         )}
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <div role="group" aria-label="View" className="flex gap-1 rounded-full bg-white p-1 border border-haven-navy/10">
-            {([["board", Columns3, "Board"], ["list", List, "List"]] as const).map(([name, Icon, label]) => (
+            {([["list", List, "List"], ["board", Columns3, "Board"]] as const).map(([name, Icon, label]) => (
               <Button
                 key={name} size="sm" className="rounded-full" aria-pressed={view === name}
-                variant={view === name ? "default" : "ghost"} onClick={() => change({ view: name === "list" ? name : "" })}
+                variant={view === name ? "default" : "ghost"} onClick={() => change({ view: name === "board" ? name : "" })}
               >
                 <Icon /> {label}
               </Button>
@@ -107,10 +107,16 @@ function StageChoice({ lead, busy, onMove, className }: { lead: Lead; busy: bool
   if (lead.stage === "won") return <StageBadge stage="won" />;
   return (
     <Choice
-      label={"Stage for " + lead.name} value={lead.stage} disabled={busy} className={className}
+      label={"Status of " + lead.name} value={lead.stage} disabled={busy} className={className}
       options={{ ...stageLabels, won: "Won (convert)" }} onChange={(stage) => onMove(lead, stage as Stage)}
     />
   );
+}
+
+function NextFollowUp({ lead }: { lead: Lead }) {
+  if (!lead.nextFollowUp) return null;
+  const due = new Date(lead.nextFollowUp);
+  return <p className={"text-sm " + (due < new Date() ? "text-red-700" : "text-haven-navy")}>Follow up {format(due, "d MMM, h:mm a")}</p>;
 }
 
 function BoardColumn({ stage, filters, busy, onMove }: { stage: Stage; filters: LeadFilters; busy: boolean; onMove: Move }) {
@@ -153,6 +159,7 @@ function BoardColumn({ stage, filters, busy, onMove }: { stage: Stage; filters: 
           </div>
           {lead.property && <p className="truncate text-sm text-haven-navy">{lead.property.title}</p>}
           {lead.budget !== undefined && <p className="text-sm font-semibold text-haven-navy">${lead.budget.toLocaleString("en-US")}</p>}
+          <NextFollowUp lead={lead} />
           {lead.lostReason && <p className="line-clamp-2 text-sm text-haven-muted">{lead.lostReason}</p>}
           <p className="text-xs text-haven-muted">
             {lead.assignedTo?.name ?? "Unassigned"} · {ago(lead.updatedAt)}
@@ -184,7 +191,7 @@ function LeadTable({ filters, stage, page, busy, onMove, onChange }: {
   return (
     <div className="space-y-6">
       <Choice
-        label="Filter by stage" value={stage ?? "all"} options={{ all: "All stages", ...stageLabels }}
+        label="Filter by status" value={stage ?? "all"} options={{ all: "All statuses", ...stageLabels }}
         onChange={(value) => onChange({ stage: value })}
       />
       {!currentData ? (
@@ -202,6 +209,7 @@ function LeadTable({ filters, stage, page, busy, onMove, onChange }: {
               <div className="min-w-0 text-sm text-haven-muted lg:w-64">
                 <p className="truncate text-haven-navy">{lead.property?.title ?? sourceLabels[lead.source]}</p>
                 <p>{lead.assignedTo?.name ?? "Unassigned"} · {ago(lead.updatedAt)}</p>
+                <NextFollowUp lead={lead} />
               </div>
               <StageChoice lead={lead} busy={busy} onMove={onMove} />
             </li>

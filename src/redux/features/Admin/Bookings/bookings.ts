@@ -12,11 +12,11 @@ const adminBookingsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     deleteRequest: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/request-info/${id}`, method: "DELETE" }),
-      invalidatesTags: ["requestInfo", "activity", "properties"],
+      invalidatesTags: ["requestInfo", "activity", "properties", "notifications"],
     }),
     deleteBooking: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/bookings/${id}`, method: "DELETE" }),
-      invalidatesTags: ["bookingView", "activity", "properties", "projects"],
+      invalidatesTags: ["bookingView", "activity", "properties", "projects", "notifications"],
     }),
     updateScheduleViewing: builder.mutation<unknown, { id: string; status: Viewing["status"] }>({
       query: ({ id, status }) => ({
@@ -34,6 +34,16 @@ const adminBookingsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["scheduleView"],
       transformResponse: (res: { data: never }) => res.data,
+    }),
+    // One item for a notification. Never reuse an old copy.
+    getViewing: builder.query<Viewing, string>({
+      query: (id) => `/schedule-views/${id}`, transformResponse: (res: { data: Viewing }) => res.data, keepUnusedDataFor: 0,
+    }),
+    getRequest: builder.query<InfoRequest, string>({
+      query: (id) => `/request-info/${id}`, transformResponse: (res: { data: InfoRequest }) => res.data, keepUnusedDataFor: 0,
+    }),
+    getBooking: builder.query<Booking, string>({
+      query: (id) => `/bookings/${id}`, transformResponse: (res: { data: Booking }) => res.data, keepUnusedDataFor: 0,
     }),
     getViewableListings: builder.query<Listing[], string | undefined>({
       query: (search) => ({ url: "/schedule-views/listings", params: { search } }),
@@ -53,7 +63,7 @@ const adminBookingsApi = baseApi.injectEndpoints({
         url: `/schedule-views/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["scheduleView", "activity", "properties"],
+      invalidatesTags: ["scheduleView", "activity", "properties", "notifications"],
     }),
     updateRequestViewing: builder.mutation<unknown, { id: string; body: { status: InfoRequest["status"]; from?: InfoRequest["status"] } }>({
       query: ({ id, body }) => ({
@@ -93,6 +103,9 @@ const adminBookingsApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useLazyGetViewingQuery,
+  useLazyGetRequestQuery,
+  useLazyGetBookingQuery,
   useDeleteBookingMutation,
   useDeleteRequestMutation,
   useUpdateScheduleViewingMutation,

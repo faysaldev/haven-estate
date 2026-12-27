@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { ListTodo } from "lucide-react";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
-import { Choice, ContactLinks, fresh, LeadLink, panel } from "@/src/components/leads/fields";
+import { Choice, ContactLinks, fresh, LeadLink, panel, StageBadge } from "@/src/components/leads/fields";
 import { FollowUpActions } from "@/src/components/leads/FollowUpForms";
 import { Button } from "@/src/components/ui/button";
 import { useGetFollowUpsQuery } from "@/src/redux/features/Admin/Leads/leadsApi";
@@ -17,7 +17,7 @@ import { isManager } from "@/src/utils/roles";
 const views: Record<FollowUpView, { label: string; empty: string }> = {
   overdue: { label: "Overdue", empty: "Nothing is overdue." },
   today: { label: "Today", empty: "Nothing is due today." },
-  upcoming: { label: "Upcoming", empty: "Nothing is planned. Open a lead to plan a follow-up." },
+  upcoming: { label: "Upcoming", empty: "Nothing is planned. Move a lead to Follow-up to plan one." },
   done: { label: "Done", empty: "Nothing is done yet." },
 };
 
@@ -78,12 +78,16 @@ export default function FollowUpsManagement() {
                 </p>
               </div>
               <div className="min-w-0 flex-1 space-y-1">
-                {item.lead && <LeadLink id={item.lead._id}>{item.lead.name}</LeadLink>}
+                {item.lead && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <LeadLink id={item.lead._id}>{item.lead.name}</LeadLink> <StageBadge stage={item.lead.stage} />
+                  </div>
+                )}
                 <ContactLinks phone={item.lead?.phone} email={item.lead?.email} />
                 {(item.result || item.note) && <p className="text-sm text-haven-navy wrap-anywhere">{item.result || item.note}</p>}
               </div>
               {manages && <p className="text-sm text-haven-muted">{item.lead?.assignedTo?.name ?? "Unassigned"}</p>}
-              {!item.doneAt && item.lead && <FollowUpActions lead={item.lead._id} followUp={item} />}
+              {!item.doneAt && item.lead && <FollowUpActions lead={item.lead} followUp={item} />}
             </li>
           ))}
         </ul>

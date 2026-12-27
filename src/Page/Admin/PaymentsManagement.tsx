@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Wallet } from "lucide-react";
-import { Amount, DealLink, Table } from "@/src/components/finance/parts";
+import { Amount, DealLink, StatusBadge, Table } from "@/src/components/finance/parts";
 import { usePaymentActions } from "@/src/components/finance/usePaymentActions";
+import { Facts } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
-import { useGetPaymentsQuery } from "@/src/redux/features/Admin/Finance/financeApi";
-import { methodLabels, type PaymentStatus } from "@/src/types/finance.type";
-import { showDay, unitName } from "@/src/utils/finance";
+import { Drawer } from "@/src/components/ui/drawer";
+import { useGetPaymentQuery, useGetPaymentsQuery } from "@/src/redux/features/Admin/Finance/financeApi";
+import { methodLabels, type PaymentStatus, type PaymentWithDeal } from "@/src/types/finance.type";
+import { money, showDay, unitName } from "@/src/utils/finance";
 
 const views: Record<PaymentStatus, string> = { pending: "Waiting", approved: "Approved", rejected: "Rejected", reversed: "Reversed" };
 
@@ -64,7 +67,39 @@ export default function PaymentsManagement() {
         </Table>
       )}
       <PageControls page={page} totalPages={currentData?.pagination.totalPages ?? 0} onChange={setPage} />
+      <LinkedPayment actions={actions} />
       {dialog}
     </div>
+  );
+}
+
+// A notification opens its payment here with ?open=<id>, whatever its status is by now.
+function LinkedPayment({ actions }: { actions: (payment: PaymentWithDeal) => React.ReactNode }) {
+  const id = useSearchParams().get("open");
+  const pathname = usePathname();
+  const router = useRouter();
+  const { data: payment, isFetching, isError, refetch } = useGetPaymentQuery(id ?? "", { ...fresh, skip: !id });
+  const shown = payment && (!id || payment._id === id) ? payment : undefined;
+  return (
+    <Drawer
+      open={!!id} onClose={() => router.replace(pathname, { scroll: false })} title={shown ? money(shown.amount) : "Payment"}
+      subtitle={shown && <StatusBadge status={shown.status} />} footer={shown && actions(shown)}
+    >
+      {!shown || isError ? <PageState loading={isFetching} message="This payment could not be loaded." onRetry={refetch} /> : (
+        <>
+          <Facts items={[
+            ["Customer", shown.deal?.customer?.name ?? "Not known"],
+            ["Unit", unitName(shown.deal?.property)],
+            ["Deal", shown.deal ? <DealLink id={shown.deal._id}>{shown.deal.number}</DealLink> : "Deal removed"],
+            ["Received on", showDay(shown.receivedOn)],
+            ["Method", methodLabels[shown.method]],
+            ["Reference", shown.reference || "None"],
+            ["Recorded by", shown.recordedBy?.name ?? "Paid by the buyer"],
+            ["Receipt", shown.receiptNo ? <Link className="underline underline-offset-4" href={"/receipts/" + shown._id}>{shown.receiptNo}</Link> : "After approval"],
+          ]} />
+          {(shown.reason || shown.note) && <p className="rounded-xl bg-haven-mist p-4 text-sm whitespace-pre-line wrap-anywhere">{shown.reason || shown.note}</p>}
+        </>
+      )}
+    </Drawer>
   );
 }

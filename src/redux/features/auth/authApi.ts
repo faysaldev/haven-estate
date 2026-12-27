@@ -1,5 +1,14 @@
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 
+export interface Device {
+  _id: string;
+  ip?: string;
+  userAgent?: string;
+  lastActiveAt?: string;
+  createdAt?: string;
+  current: boolean;
+}
+
 const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     logout: builder.mutation<unknown, void>({
@@ -44,6 +53,19 @@ const authApi = baseApi.injectEndpoints({
         body: data,
       }),
     }),
+    getDevices: builder.query<Device[], void>({
+      query: () => "/auth/sessions",
+      transformResponse: (response: { data: Device[] }) => response.data,
+      providesTags: ["sessions"],
+    }),
+    signOutDevice: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/auth/sessions/${id}`, method: "DELETE" }),
+      invalidatesTags: ["sessions"],
+    }),
+    signOutOthers: builder.mutation<unknown, void>({
+      query: () => ({ url: "/auth/sessions", method: "DELETE" }),
+      invalidatesTags: ["sessions"],
+    }),
     verifyEmail: builder.mutation({
       query: (data) => ({
         url: `/auth/verify-email`,
@@ -69,6 +91,9 @@ export const {
   useForgetPasswordMutation,
   useResetPasswordMutation,
   useChangePasswordMutation,
+  useGetDevicesQuery,
+  useSignOutDeviceMutation,
+  useSignOutOthersMutation,
   useVerifyEmailMutation,
   useResendVerificationMutation,
 } = authApi;

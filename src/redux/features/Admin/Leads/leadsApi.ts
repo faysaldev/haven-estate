@@ -1,6 +1,6 @@
 import { baseApi } from "@/src/redux/baseApi/baseApi";
 import type {
-  Customer, FollowUpType, FollowUpView, FollowUpWithLead, Lead, LeadFull, LeadPerson, Source, Stage,
+  Customer, FollowUpPlan, FollowUpType, FollowUpView, FollowUpWithLead, Lead, LeadFull, LeadPerson, Source, Stage,
 } from "@/src/types/lead.type";
 
 export interface LeadFilters {
@@ -16,6 +16,8 @@ export interface LeadInput {
   source: Source;
   note?: string;
   assignedTo?: string;
+  stage?: Stage;
+  followUp?: FollowUpPlan;
 }
 interface Paged<T> {
   data: T[];
@@ -43,7 +45,7 @@ const leadsApi = baseApi.injectEndpoints({
     createLead: builder.mutation<Lead, LeadInput>({
       query: (data) => ({ url: "/leads", method: "POST", body: data }),
       transformResponse: body<Lead>,
-      invalidatesTags: ["leads"],
+      invalidatesTags: ["leads", "followUps"],
     }),
     updateLead: builder.mutation<unknown, { id: string; data: Partial<LeadInput> }>({
       query: ({ id, data }) => ({ url: `/leads/${id}`, method: "PATCH", body: data }),
@@ -52,9 +54,11 @@ const leadsApi = baseApi.injectEndpoints({
     deleteLead: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/leads/${id}`, method: "DELETE" }),
       // The open lead page would refetch a lead that is gone, so it leaves first.
-      invalidatesTags: (_result, error) => (error ? [] : ["followUps"]),
+      invalidatesTags: (_result, error) => (error ? [] : ["followUps", "notifications"]),
     }),
-    setLeadStage: builder.mutation<unknown, { id: string; stage: Stage; lostReason?: string }>({
+    setLeadStage: builder.mutation<unknown, {
+      id: string; stage: Stage; lostReason?: string; followUp?: FollowUpPlan; assignedTo?: string;
+    }>({
       query: ({ id, ...data }) => ({ url: `/leads/${id}/stage`, method: "PATCH", body: data }),
       invalidatesTags: ["leads", "followUps"],
     }),
@@ -88,8 +92,8 @@ const leadsApi = baseApi.injectEndpoints({
       query: ({ id, ...data }) => ({ url: `/follow-ups/${id}`, method: "PATCH", body: data }),
       invalidatesTags: ["leads", "followUps"],
     }),
-    completeFollowUp: builder.mutation<unknown, { id: string; result: string }>({
-      query: ({ id, result }) => ({ url: `/follow-ups/${id}/complete`, method: "POST", body: { result } }),
+    completeFollowUp: builder.mutation<unknown, { id: string; result: string; stage?: Stage; followUp?: FollowUpPlan }>({
+      query: ({ id, ...data }) => ({ url: `/follow-ups/${id}/complete`, method: "POST", body: data }),
       invalidatesTags: ["leads", "followUps"],
     }),
     getCustomers: builder.query<Paged<Customer>, { page: number; limit: number; search?: string }>({

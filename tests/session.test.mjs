@@ -18,7 +18,8 @@ test("production frontend with an isolated API", async t => {
   const listingId = "661000000000000000000001";
   const calls = [];
   const upstream = await listen((req, res) => {
-    calls.push({ path: req.url, authorization: req.headers.authorization });
+    calls.push({ path: req.url, authorization: req.headers.authorization,
+      ip: req.headers["x-haven-client-ip"], agent: req.headers["x-haven-client-agent"] });
     res.setHeader("Content-Type", "application/json");
     if (req.url === "/api/v1/auth/login") {
       res.end(JSON.stringify({ data: {
@@ -68,6 +69,14 @@ test("production frontend with an isolated API", async t => {
     assert.deepEqual(await profile.json(), { data: user });
     assert.equal(calls.at(-1).authorization, "Bearer " + token);
     assert.match(profile.headers.get("cache-control"), /no-store/);
+    // The device list needs the visitor's own address and browser. A page cannot choose them.
+    await fetch(base + "/notifications/unread", { headers: {
+      ...headers, cookie, "user-agent": "Test browser", "x-forwarded-for": "203.0.113.9, 10.0.0.1",
+      "x-haven-client-ip": "1.1.1.1", "x-haven-client-agent": "Made up",
+    } });
+    assert.deepEqual([calls.at(-1).path, calls.at(-1).agent], ["/api/v1/notifications/unread", "Test browser"]);
+    assert.notEqual(calls.at(-1).ip, "1.1.1.1");
+    assert.ok(calls.at(-1).ip);
     const logout = await post("/auth/logout", { ...headers, cookie });
     assert.match(logout.headers.get("set-cookie"), /Max-Age=0/i);
   });

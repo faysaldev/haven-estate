@@ -27,39 +27,6 @@ const generalApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/admin/agents/${id}`, method: "DELETE" }),
       invalidatesTags: ["agents"],
     }),
-    updateTermsConditions: builder.mutation({
-      query: (terms) => ({
-        url: "/admin/terms-conditions",
-        method: "PUT",
-        body: terms,
-      }),
-      invalidatesTags: ["termsConditions"],
-    }),
-    getTermsConditions: builder.query<string, void>({
-      query: () => ({
-        url: "/admin/terms-conditions",
-        method: "GET",
-      }),
-      providesTags: ["termsConditions"],
-      transformResponse: (response: { data: string }) => response.data,
-    }),
-
-    updatePrivacyPolicy: builder.mutation({
-      query: (privacy) => ({
-        url: "/admin/privacy-policy",
-        method: "PUT",
-        body: privacy,
-      }),
-      invalidatesTags: ["privacyPolicy"],
-    }),
-    getPrivacyPolicy: builder.query<string, void>({
-      query: () => ({
-        url: "/admin/privacy-policy",
-        method: "GET",
-      }),
-      providesTags: ["privacyPolicy"],
-      transformResponse: (response: { data: string }) => response.data,
-    }),
   }),
 });
 
@@ -68,8 +35,4 @@ export const {
   useUpdateAgentMutation,
   useDeleteAgentMutation,
   useGetAgentsQuery,
-  useUpdateTermsConditionsMutation,
-  useGetTermsConditionsQuery,
-  useUpdatePrivacyPolicyMutation,
-  useGetPrivacyPolicyQuery,
 } = generalApi;

@@ -3,12 +3,16 @@ import type { Role } from "@/src/utils/roles";
 export const stageLabels = {
   new: "New",
   contacted: "Contacted",
+  follow_up: "Follow-up",
   viewing: "Viewing",
   negotiation: "Negotiation",
   won: "Won",
   lost: "Lost",
 };
 export type Stage = keyof typeof stageLabels;
+// The statuses to choose from, without the ones that do not apply.
+export const stagesWithout = (...hidden: Stage[]): Partial<Record<Stage, string>> =>
+  Object.fromEntries(Object.entries(stageLabels).filter(([stage]) => !hidden.includes(stage as Stage)));
 
 export const sourceLabels = {
   info_request: "Info request",
@@ -30,6 +34,7 @@ export const followUpLabels = {
   other: "Other",
 };
 export type FollowUpType = keyof typeof followUpLabels;
+export interface FollowUpPlan { type: FollowUpType; dueAt: string; note: string }
 
 export interface LeadPerson {
   _id: string;
@@ -50,6 +55,7 @@ export interface Lead {
   assignedTo?: LeadPerson | null;
   property?: { _id: string; title: string; location: string; price: number } | null;
   customer?: string;
+  nextFollowUp?: string;
   createdAt: string;
   updatedAt: string;
 }

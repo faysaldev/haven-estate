@@ -18,6 +18,7 @@ export const fresh = { refetchOnMountOrArgChange: true };
 const stageColors: Record<Stage, string> = {
   new: "bg-blue-50 text-blue-700 border-blue-200",
   contacted: "bg-haven-mist text-haven-navy border-haven-navy/20",
+  follow_up: "bg-cyan-50 text-cyan-800 border-cyan-200",
   viewing: "bg-purple-50 text-purple-700 border-purple-200",
   negotiation: "bg-amber-50 text-amber-800 border-amber-200",
   won: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -31,7 +32,7 @@ export function StageBadge({ stage }: { stage: Stage }) {
 export function Choice({ label, value, options, onChange, disabled, className = "" }: {
   label: string;
   value: string;
-  options: Record<string, string>;
+  options: Record<string, string | undefined>;
   onChange: (value: string) => void;
   disabled?: boolean;
   className?: string;

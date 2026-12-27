@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { CreditCard } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog, type Confirmation } from "@/src/components/dashboard/ConfirmDialog";
-import { Facts, InquiryStatus, ListingSummary, OpenRow, Person, Section, useOpenRow } from "@/src/components/dashboard/inquiries";
+import { Facts, InquiryStatus, ListingSummary, OpenRow, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Table } from "@/src/components/finance/parts";
@@ -13,7 +13,7 @@ import { Choice, fresh, SearchBox } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Drawer } from "@/src/components/ui/drawer";
 import {
-  useDeleteBookingMutation, useGetAllBookingRequestQuery, useUpdateBookingRequestMutation,
+  useDeleteBookingMutation, useGetAllBookingRequestQuery, useLazyGetBookingQuery, useUpdateBookingRequestMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
@@ -36,6 +36,8 @@ export default function BookingsManagement() {
   const [updateStatus, { isLoading: updating }] = useUpdateBookingRequestMutation();
   const [remove] = useDeleteBookingMutation();
   const drawer = useOpenRow(currentData?.data);
+  const [load] = useLazyGetBookingQuery();
+  useLinkedItem(load, drawer.open);
   const [ask, setAsk] = useState<Confirmation>();
   const booking = drawer.row;
 

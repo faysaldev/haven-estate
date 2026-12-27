@@ -5,12 +5,10 @@ import { Button } from "@/src/components/ui/button";
 import {
   PlusCircle,
   Settings,
-  FileText,
   Users,
-  Shield,
   Sparkles,
 } from "lucide-react";
-import { PolicyForm } from "@/src/components/settings/PolicyForm";
+import { ProfileSections } from "@/src/components/profile/ProfileSections";
 import { AgentList, type Agent } from "@/src/components/settings/AgentList";
 import { AgentForm } from "@/src/components/settings/AgentForm";
 import {
@@ -23,10 +21,6 @@ import {
   useUpdateAgentMutation,
   useDeleteAgentMutation,
   useGetAgentsQuery,
-  useGetPrivacyPolicyQuery,
-  useGetTermsConditionsQuery,
-  useUpdatePrivacyPolicyMutation,
-  useUpdateTermsConditionsMutation,
 } from "@/src/redux/features/Admin/Generals/generalApi";
 import { Agents } from "@/src/types/admin.type";
 import { toast } from "sonner";
@@ -34,20 +28,11 @@ import { apiError } from "@/src/utils/apiError";
 
 const GeneralSettings = () => {
   const { data: allAgents } = useGetAgentsQuery();
-  const { data: privacyPolicyData } = useGetPrivacyPolicyQuery();
-  const { data: termsConditionsData } = useGetTermsConditionsQuery();
 
   const [createAgents, { isLoading: isCreatingAgent }] = useCreateAgentsMutation();
   const [updateAgent, { isLoading: isUpdatingAgent }] = useUpdateAgentMutation();
   const [deleteAgent] = useDeleteAgentMutation();
   const isSavingAgent = isCreatingAgent || isUpdatingAgent;
-  const [updatePrivacyPolicy, { isLoading: isSavingPrivacy }] = useUpdatePrivacyPolicyMutation();
-  const [updateTermsConditions, { isLoading: isSavingTerms }] = useUpdateTermsConditionsMutation();
-
-  const [privacyDraft, setPrivacyPolicy] = useState<string>();
-  const [termsDraft, setTermsConditions] = useState<string>();
-  const privacyPolicy = privacyDraft ?? privacyPolicyData ?? "";
-  const termsConditions = termsDraft ?? termsConditionsData ?? "";
 
   const [isAgentDialogOpen, setIsAgentDialogOpen] = useState(false);
   const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
@@ -62,34 +47,6 @@ const GeneralSettings = () => {
       number: agent.number,
       email: agent.email,
     })) ?? [];
-
-  const handleSavePrivacyPolicy = async () => {
-    if (!privacyPolicy.trim()) {
-      toast.error("Please enter privacy policy content");
-      return;
-    }
-
-    try {
-      await updatePrivacyPolicy({ privacy: privacyPolicy }).unwrap();
-      toast.success("Privacy Policy updated successfully");
-    } catch {
-      toast.error("Failed to update privacy policy");
-    }
-  };
-
-  const handleSaveTermsConditions = async () => {
-    if (!termsConditions.trim()) {
-      toast.error("Please enter terms & conditions content");
-      return;
-    }
-
-    try {
-      await updateTermsConditions({ terms: termsConditions }).unwrap();
-      toast.success("Terms & Conditions updated successfully");
-    } catch {
-      toast.error("Failed to update terms & conditions");
-    }
-  };
 
   const handleAddAgent = async () => {
     if (!agentName || !agentNumber || !agentEmail) {
@@ -173,86 +130,12 @@ const GeneralSettings = () => {
           </div>
           <div>
             <h1 className="text-3xl md:text-4xl font-sans font-bold">General Settings</h1>
-            <p className="text-white/95 mt-1">Manage site policies and agents</p>
+            <p className="text-white/95 mt-1">Your profile, password and devices, and the property agents</p>
           </div>
         </div>
       </div>
 
-      {/* Privacy Policy */}
-      <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5">
-        {/* Decorative gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-haven-action via-glass-blue to-haven-action opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        <div className="p-6 border-b border-haven-navy/10 bg-gradient-to-br from-haven-mist to-white">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <div className="p-3 bg-gradient-to-br from-haven-action to-haven-navy rounded-2xl shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
-                <Shield className="w-6 h-6 text-white" />
-              </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full animate-pulse" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-sans font-bold text-haven-navy">Privacy Policy</h2>
-                <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <p className="text-sm text-haven-muted mt-0.5">Protect your users with clear privacy guidelines</p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-emerald-700">Active</span>
-            </div>
-          </div>
-        </div>
-        <div className="p-6">
-          <PolicyForm
-            title="Privacy Policy"
-            isSaving={isSavingPrivacy}
-            content={privacyPolicy}
-            placeholder="Enter privacy policy content here..."
-            onSave={handleSavePrivacyPolicy}
-            onChange={setPrivacyPolicy}
-          />
-        </div>
-      </div>
-
-      {/* Terms & Conditions */}
-      <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5">
-        {/* Decorative gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-haven-navy via-haven-action to-haven-navy opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        <div className="p-6 border-b border-haven-navy/10 bg-gradient-to-br from-haven-mist to-white">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <div className="p-3 bg-gradient-to-br from-haven-action to-haven-navy rounded-2xl shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
-                <FileText className="w-6 h-6 text-white" />
-              </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-pulse" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-sans font-bold text-haven-navy">Terms & Conditions</h2>
-                <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <p className="text-sm text-haven-muted mt-0.5">Define the rules for using your platform</p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-xl">
-              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-blue-700">Active</span>
-            </div>
-          </div>
-        </div>
-        <div className="p-6">
-          <PolicyForm
-            title="Terms & Conditions"
-            isSaving={isSavingTerms}
-            content={termsConditions}
-            placeholder="Enter terms & conditions content here..."
-            onSave={handleSaveTermsConditions}
-            onChange={setTermsConditions}
-          />
-        </div>
-      </div>
+      <ProfileSections />
 
       {/* Agents */}
       <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5 mb-8">

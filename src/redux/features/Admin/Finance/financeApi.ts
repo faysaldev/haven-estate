@@ -58,11 +58,16 @@ const financeApi = baseApi.injectEndpoints({
         url: `/payments/${id}/${action}`, method: "POST", ...(reason && { body: { reason } }),
       }),
       transformResponse: body<Payment>,
-      invalidatesTags: sale,
+      invalidatesTags: [...sale, "notifications"],
     }),
     getPayments: builder.query<Paged<PaymentWithDeal>, { status: PaymentStatus; page: number; limit: number }>({
       query: (params) => ({ url: "/payments", params }),
       transformResponse: body<Paged<PaymentWithDeal>>,
+      providesTags: ["deals"],
+    }),
+    getPayment: builder.query<PaymentWithDeal, string>({
+      query: (id) => `/payments/${id}`,
+      transformResponse: body<PaymentWithDeal>,
       providesTags: ["deals"],
     }),
     getReceipt: builder.query<PaymentWithDeal, string>({
@@ -120,7 +125,7 @@ const financeApi = baseApi.injectEndpoints({
 
 export const {
   useGetDealsQuery, useGetDealQuery, useGetSaleUnitsQuery, usePreviewScheduleQuery, useCreateDealMutation,
-  useCancelDealMutation, useWaiveFeeMutation, useRecordPaymentMutation, useDecidePaymentMutation, useGetPaymentsQuery,
+  useCancelDealMutation, useWaiveFeeMutation, useRecordPaymentMutation, useDecidePaymentMutation, useGetPaymentsQuery, useGetPaymentQuery,
   useGetReceiptQuery, useAddDealDocumentMutation, useOpenDealDocumentMutation, useGetFinanceQuery, useGetSoldProjectsQuery,
   useGetProjectFinanceQuery, useExportFinanceMutation, useGetMyDealsQuery, usePayInstallmentMutation, useCheckInstallmentQuery,
 } = financeApi;

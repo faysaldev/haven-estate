@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
@@ -11,10 +12,14 @@ import {
 } from "@/src/redux/features/Admin/Leads/leadsApi";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { useAppSelector } from "@/src/redux/hooks";
-import { sourceLabels, type Lead, type Source } from "@/src/types/lead.type";
+import { sourceLabels, stagesWithout, type Lead, type Source, type Stage } from "@/src/types/lead.type";
 import { apiError } from "@/src/utils/apiError";
 import { isManager } from "@/src/utils/roles";
 import { Choice, field } from "./fields";
+import { usePlanFields } from "./FollowUpForms";
+
+// Won and lost have their own steps on the lead.
+const openStages = stagesWithout("won", "lost");
 
 export function LeadForm({ lead, onDone }: { lead?: Lead; onDone: () => void }) {
   const manages = isManager(useAppSelector(selectCurrentUser)?.role);
@@ -24,6 +29,12 @@ export function LeadForm({ lead, onDone }: { lead?: Lead; onDone: () => void }) 
   const [update, { isLoading: isUpdating }] = useUpdateLeadMutation();
   const [source, setSource] = useState<Source>(lead?.source ?? "phone");
   const [assignedTo, setAssignedTo] = useState("auto");
+  const [stage, setStage] = useState<Stage>("new");
+  const [existing, setExisting] = useState<{ _id: string; name: string }>();
+  const plan = usePlanFields();
+  const follows = !lead && stage === "follow_up";
+  // Someone has to do the follow-up, so "nobody" is not a choice then.
+  const assignee = follows && assignedTo === "none" ? "auto" : assignedTo;
   const isSaving = isCreating || isUpdating;
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -35,14 +46,18 @@ export function LeadForm({ lead, onDone }: { lead?: Lead; onDone: () => void }) 
       name: text("name"), email: text("email"), phone: text("phone"), source,
       budget: text("budget") ? Number(text("budget")) : null,
     };
+    setExisting(undefined);
     try {
       if (lead) await update({ id: lead._id, data }).unwrap();
       else await create({
-        ...data, note: text("note"), ...(canAssign && assignedTo !== "none" && { assignedTo }),
+        ...data, stage, note: text("note"), ...(follows && { followUp: plan.read(form) }),
+        ...(canAssign && assignee !== "none" && { assignedTo: assignee }),
       }).unwrap();
       toast.success(lead ? "Lead updated" : "Lead added");
       onDone();
     } catch (error) {
+      const match = (error as { data?: { lead?: { _id: string; name: string } } }).data?.lead;
+      if (match) return setExisting(match);
       toast.error(apiError(error, "Could not save this lead. Try again."));
     }
   };
@@ -71,23 +86,36 @@ export function LeadForm({ lead, onDone }: { lead?: Lead; onDone: () => void }) 
           <Choice label="Source" value={source} options={sourceLabels} onChange={(value) => setSource(value as Source)} className="w-full" />
         </div>
       </div>
+      {!lead && (
+        <div className="space-y-2">
+          <Label>Status</Label>
+          <Choice label="Status" value={stage} options={openStages} onChange={(value) => setStage(value as Stage)} className="w-full" />
+        </div>
+      )}
       {canAssign && (
         <div className="space-y-2">
-          <Label>Assign to</Label>
+          <Label>{follows ? "Who follows up *" : "Assign to"}</Label>
           <Choice
-            label="Assign to" value={assignedTo} onChange={setAssignedTo} className="w-full"
+            label={follows ? "Who follows up" : "Assign to"} value={assignee} onChange={setAssignedTo} className="w-full"
             options={{
-              auto: "Next agent in turn", none: "Nobody yet",
+              auto: "Next agent in turn", ...(!follows && { none: "Nobody yet" }),
               ...Object.fromEntries((staff ?? []).map((person) => [person._id, person.name])),
             }}
           />
         </div>
       )}
+      {follows && plan.fields}
       {!lead && (
         <div className="space-y-2">
           <Label htmlFor="lead-note">What are they looking for?</Label>
           <Textarea id="lead-note" name="note" maxLength={5000} className={field} />
         </div>
+      )}
+      {existing && (
+        <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 wrap-anywhere">
+          {existing.name} is already a lead with this email or phone.{" "}
+          <Link href={"/admin/leads/" + existing._id} onClick={onDone} className="font-semibold underline underline-offset-4">Open that lead</Link>
+        </p>
       )}
       <div className="flex justify-end gap-3 pt-2">
         <Button type="button" variant="outline" disabled={isSaving} onClick={onDone}>Cancel</Button>

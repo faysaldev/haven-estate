@@ -21,8 +21,6 @@ export const baseApi = createApi({
   tagTypes: [
     "user",
     "agents",
-    "termsConditions",
-    "privacyPolicy",
     "properties",
     "projects",
     "staff",
@@ -34,6 +32,8 @@ export const baseApi = createApi({
     "scheduleView",
     "bookingView",
     "activity",
+    "notifications",
+    "sessions",
   ],
   endpoints: () => ({}),
 });
