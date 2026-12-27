@@ -13,8 +13,10 @@ export const baseApi = createApi({
     const result = await request(args, api, options);
     if ((result.error?.status === 401 && api.endpoint !== "login") ||
         (api.endpoint === "changePassword" && !result.error)) {
+      const { auth } = api.getState() as { auth: { user: unknown } };
       api.dispatch(logout());
-      api.dispatch(baseApi.util.resetApiState());
+      // A reset makes open pages ask again, so doing it for a visitor who is already signed out would never end.
+      if (auth.user) api.dispatch(baseApi.util.resetApiState());
     }
     return result;
   },

@@ -1,5 +1,10 @@
 import type { ScheduleViewingForm, RequestInfoForm, BookPropertyForm } from "@/src/components/property-details/types";
+import type { Booking } from "@/src/types/inquiry.type";
 import { baseApi } from "@/src/redux/baseApi/baseApi";
+
+type PaymentCheck = { booking?: Booking | null } & (
+  { paid: false } | { paid: true; bookingId: string; paidAt: string; status: Booking["status"] }
+);
 
 const buyersApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -107,11 +112,9 @@ const buyersApi = baseApi.injectEndpoints({
     }),
 
     // Check the success payment
-    checkPaymentStatus: builder.query({
-      query: ({ sessionId }) => ({
-        url: `/bookings/payment-check/${sessionId}`,
-        method: "GET",
-      }),
+    checkPaymentStatus: builder.query<PaymentCheck, string>({
+      query: (sessionId) => `/bookings/payment-check/${sessionId}`,
+      transformResponse: (res: { data: PaymentCheck }) => res.data,
     }),
   }),
 });

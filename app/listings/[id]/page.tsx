@@ -1,41 +1,8 @@
-import { apiBase } from "@/lib/session";
+import { getProperty } from "@/lib/property";
 import { Metadata } from "next";
 import PropertyDetailClient from "./PropertyDetailClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
-
-interface PropertyData {
-  _id: string;
-  title: string;
-  description: string;
-  price: number;
-  location: string;
-  type: string;
-  status: "sale" | "rent";
-  bedrooms?: number;
-  bathrooms?: number;
-  area: number;
-  features?: string[];
-  images?: string[];
-  image?: string;
-}
-
-async function getProperty(id: string): Promise<PropertyData | null> {
-  try {
-    if (!/^[a-f0-9]{24}$/i.test(id)) return null;
-    const url = new URL(`properties/${id}?countView=false`, apiBase());
-    const response = await fetch(url, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-    return data?.data || null;
-  } catch {
-    return null;
-  }
-}
 
 type Props = {
   params: Promise<{ id: string }>;
