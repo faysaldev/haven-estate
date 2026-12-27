@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Building, Building2, Check, House, ImagePlus, Loader2, Plus, Trees, XIcon } from "lucide-react";
+import { Building, Building2, Check, House, Loader2, Plus, Trees, XIcon } from "lucide-react";
 import { toast } from "sonner";
+import { Dropzone } from "@/src/components/dashboard/ImageField";
 import { Choice, field } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/src/components/ui/dialog";
@@ -98,10 +99,8 @@ function PropertySteps({ property, onDone }: { property?: Property; onDone: () =
     return true;
   };
 
-  const addImages = (files: File[]) => {
-    const images = files.filter(({ type, size }) => ["image/jpeg", "image/png"].includes(type) && size <= 10 * 1024 * 1024);
+  const addImages = (images: File[]) => {
     const room = MAX_IMAGES - kept.length - added.length;
-    if (images.length < files.length) toast.error("Only JPG and PNG images up to 10 MB can be added.");
     if (images.length > room) toast.error(`A property can have ${MAX_IMAGES} images.`);
     setAdded([...added, ...images.slice(0, room).map((file) => ({ file, url: URL.createObjectURL(file) }))]);
   };
@@ -225,19 +224,7 @@ function PropertySteps({ property, onDone }: { property?: Property; onDone: () =
 
           {step === 2 && (
             <>
-              <label
-                className="flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-dashed border-haven-navy/20 bg-haven-mist/50 p-8 text-center transition-colors hover:border-haven-action hover:bg-haven-mist focus-within:border-haven-action"
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={(event) => { event.preventDefault(); addImages(Array.from(event.dataTransfer.files)); }}
-              >
-                <ImagePlus className="mb-2 size-8 text-haven-action" />
-                <span className="font-semibold text-haven-navy">Choose images or drop them here</span>
-                <span className="text-sm text-haven-muted">JPG or PNG, up to 10 MB each. {kept.length + added.length} of {MAX_IMAGES} added.</span>
-                <input
-                  type="file" multiple accept="image/jpeg,image/png" className="sr-only"
-                  onChange={(event) => { addImages(Array.from(event.target.files ?? [])); event.target.value = ""; }}
-                />
-              </label>
+              <Dropzone multiple note={`${kept.length + added.length} of ${MAX_IMAGES} added.`} onImages={addImages} />
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[...kept, ...added.map(({ url }) => url)].map((url, at) => (
                   <li key={url} className="relative">

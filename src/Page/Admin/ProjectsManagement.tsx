@@ -4,10 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import { Layers, MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { FormModal } from "@/src/components/dashboard/FormModal";
+import { ImageField } from "@/src/components/dashboard/ImageField";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { Button } from "@/src/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/src/components/ui/dialog";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
@@ -79,19 +80,7 @@ export default function ProjectsManagement() {
       )}
       <PageControls page={page} totalPages={currentData?.pagination.totalPages ?? 0} onChange={setPage} />
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-h-[90dvh] overflow-y-auto rounded-2xl border border-haven-navy/10 bg-white"
-        >
-          <DialogHeader className="border-b border-haven-navy/10 pb-4">
-            <DialogTitle className="text-xl font-sans text-haven-navy">
-              {editing ? "Edit Project" : "Add New Project"}
-            </DialogTitle>
-          </DialogHeader>
-          <ProjectForm project={editing} onDone={() => setOpen(false)} />
-        </DialogContent>
-      </Dialog>
+      <ProjectForm open={open} project={editing} onClose={() => setOpen(false)} />
     </div>
   );
 }
@@ -169,49 +158,61 @@ function ProjectCard({ project, onEdit, onDelete }: {
   );
 }
 
-function ProjectForm({ project, onDone }: { project?: Project; onDone: () => void }) {
+function ProjectForm({ open, project, onClose }: { open: boolean; project?: Project; onClose: () => void }) {
   const [save, { isLoading }] = useSaveProjectMutation();
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    if (!(data.get("image") as File).size) data.delete("image");
+  const [image, setImage] = useState<File>();
+  const close = () => {
+    setImage(undefined);
+    onClose();
+  };
+  const submit = async (data: FormData) => {
+    if (image) data.set("image", image);
     try {
       await save({ id: project?._id, data }).unwrap();
       toast.success(project ? "Project updated" : "Project added");
-      onDone();
+      close();
     } catch (error) {
       toast.error(apiError(error, "Could not save this project. Try again."));
     }
   };
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <FormModal
+      wide icon={Layers} title={project ? "Edit Project" : "Add New Project"} text="A project groups the properties that belong to it"
+      button={project ? "Save Changes" : "Add Project"} busy={isLoading} open={open} onSubmit={submit} onClose={close}
+    >
       <div className="space-y-2">
-        <Label htmlFor="project-name">Name *</Label>
-        <Input id="project-name" name="name" defaultValue={project?.name} maxLength={120} required className={field} />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="project-location">Location *</Label>
-        <Input id="project-location" name="location" defaultValue={project?.location} maxLength={200} required className={field} />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="project-units">Total units *</Label>
+        <Label htmlFor="project-name" className="text-haven-navy">Name *</Label>
         <Input
-          id="project-units" name="totalUnits" type="number" min={1} max={10000} step={1}
-          defaultValue={project?.totalUnits} required className={field}
+          id="project-name" name="name" defaultValue={project?.name} maxLength={120} required className={field}
+          placeholder="For example, Lake View Residency"
+        />
+      </div>
+      <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
+        <div className="space-y-2">
+          <Label htmlFor="project-location" className="text-haven-navy">Location *</Label>
+          <Input
+            id="project-location" name="location" defaultValue={project?.location} maxLength={200} required className={field}
+            placeholder="For example, Gulshan, Dhaka"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="project-units" className="text-haven-navy">Total units *</Label>
+          <Input
+            id="project-units" name="totalUnits" type="number" min={1} max={10000} step={1}
+            defaultValue={project?.totalUnits} required className={field}
+          />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="project-description" className="text-haven-navy">Description</Label>
+        <Textarea
+          id="project-description" name="description" defaultValue={project?.description} maxLength={5000} className={field + " min-h-24"}
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="project-description">Description</Label>
-        <Textarea id="project-description" name="description" defaultValue={project?.description} maxLength={5000} className={field} />
+        <Label htmlFor="project-image" className="text-haven-navy">Cover image</Label>
+        <ImageField id="project-image" saved={project?.image} disabled={isLoading} onChange={setImage} />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="project-image">{project?.image ? "Replace cover image" : "Cover image"} (JPG or PNG)</Label>
-        <Input id="project-image" name="image" type="file" accept="image/jpeg,image/png" className={field} />
-      </div>
-      <div className="flex justify-end gap-3 pt-2">
-        <Button type="button" variant="outline" disabled={isLoading} onClick={onDone}>Cancel</Button>
-        <Button type="submit" disabled={isLoading}>{isLoading ? "Saving…" : project ? "Save Changes" : "Add Project"}</Button>
-      </div>
-    </form>
+    </FormModal>
   );
 }

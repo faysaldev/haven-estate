@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
-import { Monitor, Smartphone } from "lucide-react";
+import { Monitor, ShieldCheck, Smartphone, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog, type Confirmation } from "@/src/components/dashboard/ConfirmDialog";
 import { PageState } from "@/src/components/dashboard/PageBanner";
+import type { Tab } from "@/src/components/dashboard/Tabs";
 import { field, fresh, panel } from "@/src/components/leads/fields";
 import { Badge } from "@/src/components/ui/badge";
 import { Button } from "@/src/components/ui/button";
@@ -23,7 +24,13 @@ import { roleLabels } from "@/src/utils/roles";
 
 type Profile = User & { notifications?: boolean };
 
-export function ProfileSections() {
+/** The tabs every staff member has. */
+export const profileTabs: Tab[] = [
+  { id: "profile", label: "Profile", icon: UserRound, content: <ProfileTab /> },
+  { id: "security", label: "Security", icon: ShieldCheck, content: <Devices /> },
+];
+
+function ProfileTab() {
   const { data, isFetching, refetch } = useGetProfilesQuery(undefined, fresh);
   return (
     <div className="grid items-start gap-6 xl:grid-cols-2">
@@ -31,16 +38,15 @@ export function ProfileSections() {
         <PageState loading={isFetching} message="Your profile could not be loaded." onRetry={refetch} />
       )}
       <Password />
-      <Devices />
     </div>
   );
 }
 
-function Section({ title, text, actions, wide, children }: {
-  title: string; text: string; actions?: React.ReactNode; wide?: boolean; children: React.ReactNode;
+export function Section({ title, text, actions, children }: {
+  title: string; text: string; actions?: React.ReactNode; children: React.ReactNode;
 }) {
   return (
-    <section className={panel + " space-y-5 p-5 sm:p-6 " + (wide ? "xl:col-span-2" : "")}>
+    <section className={panel + " space-y-5 p-5 sm:p-6"}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-sans font-semibold text-haven-navy">{title}</h2>
@@ -183,7 +189,7 @@ function Devices() {
   const others = devices?.filter(({ current }) => !current).length ?? 0;
   return (
     <Section
-      wide title="Signed-in Devices" text="If you do not recognise a device, sign it out and change your password"
+      title="Signed-in Devices" text="If you do not recognise a device, sign it out and change your password"
       actions={others > 0 && (
         <Button variant="outline" onClick={() => setAsk({
           title: "Sign out all other devices?", button: "Sign Out Others", done: "All other devices are signed out",

@@ -10,6 +10,11 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   Building2,
+  CalendarCheck,
+  ChevronDown,
+  Contact,
+  House,
+  Landmark,
   Layers,
   Users,
   UserSearch,
@@ -33,12 +38,55 @@ import {
   User,
   UserRound,
   Shield,
+  type LucideIcon,
 } from "lucide-react";
 import { selectCurrentUser } from "../redux/features/auth/authSlice";
 import { useLogoutMutation } from "../redux/features/auth/authApi";
 import { useAppSelector } from "../redux/hooks";
 import { canOpen, homeFor, profileFor, roleLabels, type AdminPage } from "../utils/roles";
 import { useCollapsed } from "./useCollapsed";
+
+interface MenuPage { icon: LucideIcon; label: string; path: AdminPage }
+
+const menu: { group?: string; icon: LucideIcon; items: MenuPage[] }[] = [
+  { icon: LayoutDashboard, items: [{ icon: LayoutDashboard, label: "Dashboard", path: "/admin" }] },
+  {
+    group: "Leads", icon: Contact, items: [
+      { icon: UserSearch, label: "Leads", path: "/admin/leads" },
+      { icon: ListTodo, label: "Follow-ups", path: "/admin/follow-ups" },
+      { icon: UserCheck, label: "Customers", path: "/admin/customers" },
+    ],
+  },
+  {
+    group: "Properties", icon: Building2, items: [
+      { icon: House, label: "Properties", path: "/admin/properties" },
+      { icon: Layers, label: "Projects", path: "/admin/projects" },
+      { icon: BadgeCheck, label: "Sold Projects", path: "/admin/sold-projects" },
+    ],
+  },
+  {
+    group: "Bookings", icon: CalendarCheck, items: [
+      { icon: CreditCard, label: "Bookings", path: "/admin/bookings" },
+      { icon: Calendar, label: "Viewings", path: "/admin/viewings" },
+      { icon: MessageSquare, label: "Requests", path: "/admin/requests" },
+    ],
+  },
+  {
+    group: "Finance", icon: Landmark, items: [
+      { icon: ChartColumn, label: "Finance", path: "/admin/finance" },
+      { icon: Wallet, label: "Payments", path: "/admin/payments" },
+      { icon: FileText, label: "Deals", path: "/admin/deals" },
+    ],
+  },
+  {
+    icon: Settings, items: [
+      { icon: Users, label: "Staff", path: "/admin/staff" },
+      { icon: Bell, label: "Notifications", path: "/admin/notifications" },
+      { icon: Settings, label: "General", path: "/admin/general" },
+      { icon: UserRound, label: "Profile", path: "/admin/profile" },
+    ],
+  },
+];
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -53,30 +101,43 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
   const [collapsed, setCollapsed] = useCollapsed();
   const labelClass = collapsed ? "lg:sr-only" : "";
 
-  const pages: { icon: typeof User; label: string; path: AdminPage }[] = [
-    { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
-    { icon: UserSearch, label: "Leads", path: "/admin/leads" },
-    { icon: ListTodo, label: "Follow-ups", path: "/admin/follow-ups" },
-    { icon: UserCheck, label: "Customers", path: "/admin/customers" },
-    { icon: FileText, label: "Deals", path: "/admin/deals" },
-    { icon: Wallet, label: "Payments", path: "/admin/payments" },
-    { icon: ChartColumn, label: "Finance", path: "/admin/finance" },
-    { icon: BadgeCheck, label: "Sold Projects", path: "/admin/sold-projects" },
-    { icon: Layers, label: "Projects", path: "/admin/projects" },
-    { icon: Building2, label: "Properties", path: "/admin/properties" },
-    { icon: Calendar, label: "Viewings", path: "/admin/viewings" },
-    { icon: MessageSquare, label: "Requests", path: "/admin/requests" },
-    { icon: CreditCard, label: "Bookings", path: "/admin/bookings" },
-    { icon: Users, label: "Staff", path: "/admin/staff" },
-    { icon: Bell, label: "Notifications", path: "/admin/notifications" },
-    { icon: Settings, label: "General", path: "/admin/general" },
-    { icon: UserRound, label: "Profile", path: "/admin/profile" },
-  ];
-  const navItems = pages.filter((item) => canOpen(user?.role, item.path));
+  // Only pages this role can open. A group with one page left is shown as that page.
+  const entries = menu
+    .map((entry) => ({ ...entry, items: entry.items.filter(({ path }) => canOpen(user?.role, path)) }))
+    .filter(({ items }) => items.length);
 
   // A lead's own page belongs to Leads.
   const isCurrent = (path: string) => pathname === path || (path !== "/admin" && pathname.startsWith(path + "/"));
-  const currentPage = navItems.find((item) => isCurrent(item.path));
+  const currentPage = entries.flatMap(({ items }) => items).find((item) => isCurrent(item.path));
+
+  // One group is open at a time. Each page starts with its own group open.
+  const [chosen, setChosen] = useState<{ on: string; group?: string }>();
+  const currentGroup = entries.find(({ items }) => items.some((item) => item === currentPage))?.group;
+  const openGroup = chosen?.on === pathname ? chosen.group : currentGroup;
+
+  const pageLink = ({ icon: Icon, label, path }: MenuPage, nested = false) => {
+    const isActive = isCurrent(path);
+    return (
+      <Link
+        key={path}
+        href={path}
+        title={collapsed ? label : undefined}
+        aria-current={isActive ? "page" : undefined}
+        onClick={() => setSidebarOpen(false)}
+        className={cn(
+          "flex items-center gap-3 px-4 rounded-full transition-colors group relative",
+          nested ? "py-2.5 text-sm" : "py-3",
+          collapsed && "lg:justify-center lg:px-0 lg:py-3",
+          isActive
+            ? "bg-haven-action hover:bg-haven-navy text-white shadow-sm"
+            : "text-haven-muted hover:bg-haven-deep/5 hover:text-haven-navy",
+        )}
+      >
+        <Icon className={cn("shrink-0 transition-transform group-hover:scale-110", nested ? "size-4" : "size-5", collapsed && "lg:size-5")} />
+        <span className={cn("font-medium flex-1", labelClass)}>{label}</span>
+      </Link>
+    );
+  };
 
   return (
     <div className="haven-dashboard min-h-screen bg-haven-mist">
@@ -161,36 +222,42 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
           <p className={cn("text-xs font-semibold text-haven-muted tracking-tight px-4 mb-2", labelClass)}>
             Management
           </p>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = isCurrent(item.path);
-
+          {entries.map(({ group, icon: Icon, items }) => {
+            if (!group || items.length === 1) return items.map((item) => pageLink(item));
+            const open = openGroup === group;
+            const holdsPage = currentGroup === group;
+            const id = "menu-" + group.toLowerCase();
             return (
-              <Link
-                key={item.path}
-                href={item.path}
-                title={collapsed ? item.label : undefined}
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => setSidebarOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-full transition-colors group relative",
-                  collapsed && "lg:justify-center lg:px-0",
-                  isActive
-                    ? "bg-haven-action hover:bg-haven-navy text-white shadow-sm"
-                    : "text-haven-muted hover:bg-haven-deep/5 hover:text-haven-navy",
-                )}
-              >
-                <Icon
+              // Collapsed, the group is its icons between two lines, so every page stays one click away.
+              <div key={group} role="group" aria-label={group} className={cn(collapsed && "lg:border-y lg:border-haven-navy/10 lg:py-1 lg:[&+[role=group]]:border-t-0")}>
+                <button
+                  type="button" aria-expanded={open} aria-controls={id}
+                  onClick={() => setChosen({ on: pathname, group: open ? undefined : group })}
                   className={cn(
-                    "w-5 h-5 shrink-0 transition-transform group-hover:scale-110",
-                    isActive && "text-white",
+                    "flex w-full items-center gap-3 px-4 py-3 rounded-full text-left transition-colors hover:bg-haven-deep/5 hover:text-haven-navy",
+                    holdsPage ? "text-haven-navy" : "text-haven-muted",
+                    collapsed && "lg:hidden",
                   )}
-                />
-                <span className={cn("font-medium flex-1", labelClass)}>{item.label}</span>
-                {isActive && (
-                  <ChevronRight className={cn("w-4 h-4 opacity-70", collapsed && "lg:hidden")} />
-                )}
-              </Link>
+                >
+                  <Icon className={cn("size-5 shrink-0", holdsPage && "text-haven-action")} />
+                  <span className={cn("flex-1", holdsPage ? "font-semibold" : "font-medium")}>{group}</span>
+                  <ChevronDown className={cn("size-4 opacity-70 transition-transform duration-300", open && "rotate-180")} />
+                </button>
+                <div
+                  id={id}
+                  className={cn(
+                    "grid transition-[grid-template-rows,visibility] duration-300",
+                    open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+                    collapsed && "lg:visible lg:grid-rows-[1fr]",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className={cn("ml-6 space-y-1 border-l border-haven-navy/10 py-1 pl-3", collapsed && "lg:ml-0 lg:border-l-0 lg:p-0")}>
+                      {items.map((item) => pageLink(item, true))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </nav>
