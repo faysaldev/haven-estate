@@ -1,6 +1,7 @@
 import { Button } from "@/src/components/ui/button";
 import Image from "next/image";
 import { Property } from "@/src/utils/properties";
+import { AvailabilityBadge } from "@/src/components/Property/AvailabilityBadge";
 import { Pencil, Trash2, Eye } from "lucide-react";
 
 interface PropertyCardProps {
@@ -34,6 +35,15 @@ export const PropertyCard = ({
                   {property.title}
                 </h3>
                 <p className="text-haven-muted">{property.location}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-haven-muted">
+                  <AvailabilityBadge value={property.availability} />
+                  {property.project && (
+                    <span>
+                      {property.project.name}
+                      {property.unitNumber && " · Unit " + property.unitNumber}
+                    </span>
+                  )}
+                </div>
               </div>
               <div className="flex gap-2">
                 <Button

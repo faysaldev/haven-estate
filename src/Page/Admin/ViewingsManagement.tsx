@@ -9,6 +9,9 @@ import {
   useUpdateScheduleViewingMutation,
 } from "@/src/redux/features/Admin/Bookings/bookings";
 import { toast } from "sonner";
+import { isManager } from "@/src/utils/roles";
+import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
+import { useAppSelector } from "@/src/redux/hooks";
 import {
   Calendar,
   Loader2,
@@ -17,6 +20,7 @@ import {
 
 const ViewingsManagement = () => {
   const [page, setPage] = useState(1);
+  const canDelete = isManager(useAppSelector(selectCurrentUser)?.role);
   const {
     currentData: scheduledView,
     isFetching,
@@ -145,7 +149,7 @@ const ViewingsManagement = () => {
         <ViewingList
           viewings={scheduledViewings}
           onStatusChange={handleStatusChange}
-          onDelete={handleDelete}
+          onDelete={canDelete ? handleDelete : undefined}
         />
       </div>
       <PageControls page={page} totalPages={scheduledView?.pagination.totalPages ?? 0} onChange={setPage} />

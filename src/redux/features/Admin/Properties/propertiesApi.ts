@@ -11,7 +11,7 @@ const propertiesApi = baseApi.injectEndpoints({
       }),
 
       transformResponse: (response: { data: Property }) => response.data,
-      invalidatesTags: ["properties", "activity"],
+      invalidatesTags: ["properties", "activity", "projects", "bookingView"],
     }),
     updateProperties: builder.mutation<Property, { id: string; data: FormData }>({
       query: ({ id, data }) => ({
@@ -20,14 +20,14 @@ const propertiesApi = baseApi.injectEndpoints({
         body: data,
       }),
       transformResponse: (response: { data: Property }) => response.data,
-      invalidatesTags: ["properties", "activity"],
+      invalidatesTags: ["properties", "activity", "projects", "bookingView"],
     }),
     deleteProperties: builder.mutation({
       query: (propertiesId) => ({
         url: `/properties/${propertiesId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["properties", "activity"],
+      invalidatesTags: ["properties", "activity", "projects", "bookingView"],
     }),
     getProperties: builder.query({
       query: (params) => ({

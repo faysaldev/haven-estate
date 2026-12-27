@@ -1,5 +1,6 @@
 import { MapPin, TrendingUp } from "lucide-react";
 import type { Property } from "@/src/utils/properties";
+import { AvailabilityBadge } from "../Property/AvailabilityBadge";
 import { Favorite } from "../Property/PropertyCard";
 
 export function PropertyHeader({ property: p }: { property: Property }) {
@@ -17,6 +18,7 @@ export function PropertyHeader({ property: p }: { property: Property }) {
           <span className="rounded-full bg-haven-mist px-3 py-1 text-sm text-haven-deep">
             For {p.status}
           </span>
+          {p.availability && p.availability !== "available" && <AvailabilityBadge value={p.availability} />}
           {(p.views ?? 0) > 100 && (
             <span className="inline-flex items-center gap-1">
               <TrendingUp size={18} /> Popular

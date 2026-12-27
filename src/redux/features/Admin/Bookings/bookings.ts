@@ -8,7 +8,7 @@ const adminBookingsApi = baseApi.injectEndpoints({
     }),
     deleteBooking: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/bookings/${id}`, method: "DELETE" }),
-      invalidatesTags: ["bookingView", "activity", "properties"],
+      invalidatesTags: ["bookingView", "activity", "properties", "projects"],
     }),
     updateScheduleViewing: builder.mutation({
       query: ({ id, status }) => ({
@@ -75,7 +75,7 @@ const adminBookingsApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { status },
       }),
-      invalidatesTags: ["bookingView", "activity", "properties"],
+      invalidatesTags: ["bookingView", "activity", "properties", "projects"],
     }),
   }),
 });

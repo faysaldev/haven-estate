@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { formatPrice } from "@/src/utils/helpers";
-import type { Property } from "@/src/utils/properties";
+import { availabilityLabels, type Property } from "@/src/utils/properties";
 import styles from "../home/home.module.css";
 
 function subscribe(notify: () => void) {
@@ -37,7 +37,11 @@ export default function PropertyCard({ property }: { property: Property }) {
           ) : (
             <p>Photo unavailable</p>
           )}
-          <span>For {property.status}</span>
+          <span>
+            {property.availability && property.availability !== "available"
+              ? availabilityLabels[property.availability]
+              : "For " + property.status}
+          </span>
         </div>
         <div className={styles.details}>
           <p className="capitalize">{property.type}</p>

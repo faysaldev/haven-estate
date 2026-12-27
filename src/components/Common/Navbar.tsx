@@ -9,6 +9,7 @@ import { BrandLogo } from "@/src/components/Common/BrandLogo";
 import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/src/components/ui/dialog";
 import { CategoryLinks, PropertySearch } from "../home/Search";
+import { homeFor } from "@/src/utils/roles";
 import styles from "../home/home.module.css";
 
 const navigation = [
@@ -50,7 +51,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
   const solid = !overlay || menu || scrolled;
   const account = user ? (
-    <Link href={user.role === "admin" ? "/admin" : "/buyer"}>Dashboard</Link>
+    <Link href={homeFor(user.role)}>Dashboard</Link>
   ) : (
     <>
       <Link href="/auth/signin">Sign In</Link>

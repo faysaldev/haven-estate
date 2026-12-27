@@ -19,6 +19,14 @@ const generalApi = baseApi.injectEndpoints({
       providesTags: ["agents"],
       transformResponse: (response: { data: Agents[] }) => response.data,
     }),
+    updateAgent: builder.mutation<unknown, { id: string } & Partial<Agents>>({
+      query: ({ id, ...body }) => ({ url: `/admin/agents/${id}`, method: "PATCH", body }),
+      invalidatesTags: ["agents", "properties"],
+    }),
+    deleteAgent: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/admin/agents/${id}`, method: "DELETE" }),
+      invalidatesTags: ["agents"],
+    }),
     updateTermsConditions: builder.mutation({
       query: (terms) => ({
         url: "/admin/terms-conditions",
@@ -57,6 +65,8 @@ const generalApi = baseApi.injectEndpoints({
 
 export const {
   useCreateAgentsMutation,
+  useUpdateAgentMutation,
+  useDeleteAgentMutation,
   useGetAgentsQuery,
   useUpdateTermsConditionsMutation,
   useGetTermsConditionsQuery,

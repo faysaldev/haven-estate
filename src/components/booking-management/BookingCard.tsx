@@ -7,6 +7,7 @@ import { Booking } from "./types";
 
 interface BookingCardProps {
   booking: Booking;
+  canManage: boolean;
   onStatusChange: (
     id: string,
     status: "pending" | "confirmed" | "completed" | "cancelled"
@@ -16,6 +17,7 @@ interface BookingCardProps {
 
 export const BookingCard = ({
   booking,
+  canManage,
   onStatusChange,
   onDelete,
 }: BookingCardProps) => {
@@ -29,6 +31,7 @@ export const BookingCard = ({
             </h3>
             <BookingStatusBadge status={booking.status} />
           </div>
+          {canManage && (
           <Button
             variant="outline"
             size="sm"
@@ -38,6 +41,7 @@ export const BookingCard = ({
           >
             <Trash2 className="w-4 h-4" />
           </Button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -99,9 +103,10 @@ export const BookingCard = ({
           </div>
         </div>
 
-        {booking.status === "pending" && (
+        {canManage && (booking.status === "pending" || booking.status === "confirmed") && (
           <BookingActions
             bookingId={booking.id}
+            confirmed={booking.status === "confirmed"}
             awaitingPayment={booking.awaitingPayment}
             onStatusChange={onStatusChange}
           />

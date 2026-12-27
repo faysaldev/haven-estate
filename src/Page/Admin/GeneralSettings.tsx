@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PolicyForm } from "@/src/components/settings/PolicyForm";
-import { AgentList } from "@/src/components/settings/AgentList";
+import { AgentList, type Agent } from "@/src/components/settings/AgentList";
 import { AgentForm } from "@/src/components/settings/AgentForm";
 import {
   DialogContent,
@@ -20,6 +20,8 @@ import {
 } from "@/src/components/ui/dialog";
 import {
   useCreateAgentsMutation,
+  useUpdateAgentMutation,
+  useDeleteAgentMutation,
   useGetAgentsQuery,
   useGetPrivacyPolicyQuery,
   useGetTermsConditionsQuery,
@@ -28,6 +30,7 @@ import {
 } from "@/src/redux/features/Admin/Generals/generalApi";
 import { Agents } from "@/src/types/admin.type";
 import { toast } from "sonner";
+import { apiError } from "@/src/utils/apiError";
 
 const GeneralSettings = () => {
   const { data: allAgents } = useGetAgentsQuery();
@@ -35,6 +38,9 @@ const GeneralSettings = () => {
   const { data: termsConditionsData } = useGetTermsConditionsQuery();
 
   const [createAgents, { isLoading: isCreatingAgent }] = useCreateAgentsMutation();
+  const [updateAgent, { isLoading: isUpdatingAgent }] = useUpdateAgentMutation();
+  const [deleteAgent] = useDeleteAgentMutation();
+  const isSavingAgent = isCreatingAgent || isUpdatingAgent;
   const [updatePrivacyPolicy, { isLoading: isSavingPrivacy }] = useUpdatePrivacyPolicyMutation();
   const [updateTermsConditions, { isLoading: isSavingTerms }] = useUpdateTermsConditionsMutation();
 
@@ -44,6 +50,7 @@ const GeneralSettings = () => {
   const termsConditions = termsDraft ?? termsConditionsData ?? "";
 
   const [isAgentDialogOpen, setIsAgentDialogOpen] = useState(false);
+  const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
   const [agentName, setAgentName] = useState("");
   const [agentNumber, setAgentNumber] = useState("");
   const [agentEmail, setAgentEmail] = useState("");
@@ -91,20 +98,37 @@ const GeneralSettings = () => {
     }
 
     try {
-      await createAgents({
-        name: agentName,
-        number: agentNumber,
-        email: agentEmail,
-      }).unwrap();
+      const details = { name: agentName, number: agentNumber, email: agentEmail };
+      if (editingAgent) await updateAgent({ id: editingAgent.id, ...details }).unwrap();
+      else await createAgents(details).unwrap();
 
-      toast.success("Agent added successfully");
+      toast.success(editingAgent ? "Agent updated" : "Agent added successfully");
       handleCancel();
-    } catch {
-      toast.error("Failed to add agent");
+    } catch (error) {
+      toast.error(apiError(error, "Could not save this agent. Check the details and try again."));
+    }
+  };
+
+  const handleEditAgent = (agent: Agent) => {
+    setEditingAgent(agent);
+    setAgentName(agent.name);
+    setAgentNumber(agent.number);
+    setAgentEmail(agent.email);
+    setIsAgentDialogOpen(true);
+  };
+
+  const handleDeleteAgent = async (agent: Agent) => {
+    if (!confirm(`Delete ${agent.name}?`)) return;
+    try {
+      await deleteAgent(agent.id).unwrap();
+      toast.success("Agent deleted");
+    } catch (error) {
+      toast.error(apiError(error, "Could not delete this agent. Try again."));
     }
   };
 
   const handleCancel = () => {
+    setEditingAgent(null);
     setAgentName("");
     setAgentNumber("");
     setAgentEmail("");
@@ -121,10 +145,11 @@ const GeneralSettings = () => {
   const agentDialogContent = (
     <DialogContent className="sm:max-w-[425px] rounded-2xl border border-haven-navy/10">
       <DialogHeader className="border-b border-haven-navy/10 pb-4">
-        <DialogTitle className="text-xl font-sans text-haven-navy">Add New Agent</DialogTitle>
+        <DialogTitle className="text-xl font-sans text-haven-navy">{editingAgent ? "Edit Agent" : "Add New Agent"}</DialogTitle>
       </DialogHeader>
       <AgentForm
-        isSaving={isCreatingAgent}
+        isSaving={isSavingAgent}
+        isEditing={!!editingAgent}
         agentName={agentName}
         agentNumber={agentNumber}
         agentEmail={agentEmail}
@@ -260,10 +285,12 @@ const GeneralSettings = () => {
         <div className="p-6 pb-8">
           <AgentList
             agents={agents}
+            onEdit={handleEditAgent}
+            onDelete={handleDeleteAgent}
             open={isAgentDialogOpen}
             onOpenChange={(open) => {
               if (open) setIsAgentDialogOpen(true);
-              else if (!isCreatingAgent) handleCancel();
+              else if (!isSavingAgent) handleCancel();
             }}
             dialogTrigger={agentDialogTrigger}
             dialogContent={agentDialogContent}

@@ -3,6 +3,7 @@ import { Button } from "@/src/components/ui/button";
 interface BookingActionsProps {
   bookingId: string;
   awaitingPayment: boolean;
+  confirmed: boolean;
   onStatusChange: (
     id: string,
     status: "pending" | "confirmed" | "completed" | "cancelled"
@@ -12,6 +13,7 @@ interface BookingActionsProps {
 export const BookingActions = ({
   bookingId,
   awaitingPayment,
+  confirmed,
   onStatusChange,
 }: BookingActionsProps) => {
   return (
@@ -28,9 +30,9 @@ export const BookingActions = ({
       ) : (
         <Button
           className="bg-haven-action text-white hover:bg-haven-deep/90"
-          onClick={() => onStatusChange(bookingId, "confirmed")}
+          onClick={() => onStatusChange(bookingId, confirmed ? "completed" : "confirmed")}
         >
-          Confirm Booking
+          {confirmed ? "Mark Completed" : "Confirm Booking"}
         </Button>
       )}
     </div>

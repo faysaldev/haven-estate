@@ -2,6 +2,9 @@
 "use client";
 
 import { toast } from "sonner";
+import { isManager } from "@/src/utils/roles";
+import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
+import { useAppSelector } from "@/src/redux/hooks";
 import { useState } from "react";
 import { RequestList } from "@/src/components/requests/RequestList";
 import {
@@ -19,6 +22,7 @@ import {
 
 const RequestsManagement = () => {
   const [page, setPage] = useState(1);
+  const canDelete = isManager(useAppSelector(selectCurrentUser)?.role);
   const [remove] = useDeleteRequestMutation();
   const {
     currentData: requestViewing,
@@ -165,7 +169,7 @@ const RequestsManagement = () => {
         <RequestList
           requests={infoRequests}
           onStatusChange={handleStatusChange}
-          onDelete={handleDelete}
+          onDelete={canDelete ? handleDelete : undefined}
         />
       </div>
 

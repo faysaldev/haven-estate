@@ -5,7 +5,7 @@ import { RequestCard } from "./RequestCard";
 interface RequestListProps {
   requests: InfoRequest[];
   onStatusChange: (id: string, status: "pending" | "responded") => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export const RequestList = ({

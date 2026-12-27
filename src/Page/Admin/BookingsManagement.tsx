@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { toast } from "sonner";
+import { apiError } from "@/src/utils/apiError";
+import { isManager } from "@/src/utils/roles";
+import { selectCurrentUser } from "@/src/redux/features/auth/authSlice";
+import { useAppSelector } from "@/src/redux/hooks";
 import { useState } from "react";
 import { BookingList } from "@/src/components/booking-management/BookingList";
 import {
@@ -18,6 +22,7 @@ import {
 
 const BookingsManagement = () => {
   const [page, setPage] = useState(1);
+  const canManage = isManager(useAppSelector(selectCurrentUser)?.role);
   const [remove] = useDeleteBookingMutation();
 
   const {
@@ -70,10 +75,13 @@ const BookingsManagement = () => {
     id: string,
     status: "pending" | "confirmed" | "completed" | "cancelled"
   ) => {
+    if (status === "cancelled" &&
+        !confirm("Cancel this booking? The property becomes available again. Any payment must be refunded in Stripe."))
+      return;
     try {
       await updateBookingView({ id, status }).unwrap();
-    } catch {
-      toast.error("Could not update this booking. Check its payment status and try again.");
+    } catch (error) {
+      toast.error(apiError(error, "Could not update this booking. Check its payment status and try again."));
     }
   };
 
@@ -83,8 +91,8 @@ const BookingsManagement = () => {
       await remove(id).unwrap();
       if (page > 1 && bookings.length === 1) setPage(page - 1);
       toast.success("Booking deleted.");
-    } catch {
-      toast.error("Could not delete this booking. Try again.");
+    } catch (error) {
+      toast.error(apiError(error, "Could not delete this booking. Try again."));
     }
   };
 
@@ -171,6 +179,7 @@ const BookingsManagement = () => {
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         <BookingList
           bookings={bookings}
+          canManage={canManage}
           onStatusChange={handleStatusChange}
           onDelete={handleDelete}
         />

@@ -1,7 +1,7 @@
+import { requirePage } from "@/lib/session";
 import GeneralSettings from "@/src/Page/Admin/GeneralSettings";
 
-function page() {
+export default async function Page() {
+  await requirePage("/admin/general");
   return <GeneralSettings />;
 }
-
-export default page;

@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   Building2,
+  Layers,
+  Users,
   Calendar,
   MessageSquare,
   CreditCard,
@@ -23,6 +25,7 @@ import {
 import { selectCurrentUser } from "../redux/features/auth/authSlice";
 import { useLogoutMutation } from "../redux/features/auth/authApi";
 import { useAppSelector } from "../redux/hooks";
+import { canOpen, homeFor, roleLabels, type AdminPage } from "../utils/roles";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -34,14 +37,17 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
   const user = useAppSelector(selectCurrentUser);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const navItems = [
+  const pages: { icon: typeof User; label: string; path: AdminPage }[] = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
+    { icon: Layers, label: "Projects", path: "/admin/projects" },
     { icon: Building2, label: "Properties", path: "/admin/properties" },
     { icon: Calendar, label: "Viewings", path: "/admin/viewings" },
     { icon: MessageSquare, label: "Requests", path: "/admin/requests" },
     { icon: CreditCard, label: "Bookings", path: "/admin/bookings" },
+    { icon: Users, label: "Staff", path: "/admin/staff" },
     { icon: Settings, label: "General", path: "/admin/general" },
   ];
+  const navItems = pages.filter((item) => canOpen(user?.role, item.path));
 
   const currentPage = navItems.find((item) => item.path === pathname);
 
@@ -181,7 +187,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
             </Link>
             <ChevronRight className="w-4 h-4 text-haven-navy/40" />
             <Link
-              href="/admin"
+              href={homeFor(user?.role ?? "admin")}
               className="text-haven-muted hover:text-haven-navy transition-colors"
             >
               Admin
@@ -215,7 +221,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
                 </p>
                 <div className="flex items-center gap-1">
                   <Shield className="w-3 h-3 text-haven-muted" />
-                  <p className="text-xs text-haven-muted">Administrator</p>
+                  <p className="text-xs text-haven-muted">{roleLabels[user?.role ?? "admin"]}</p>
                 </div>
               </div>
             </div>

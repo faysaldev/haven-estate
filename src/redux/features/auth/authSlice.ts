@@ -1,11 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { Role } from "@/src/utils/roles";
 import type { RootState } from "@/src/redux/store/store"; // Make sure this is correct
 
 export interface User {
   name: string;
   email: string;
   image: string | null; // image might be null
-  role: "user" | "admin";
+  role: Role;
   phoneNumber: string;
   isEmailVerified: boolean;
   _id: string;

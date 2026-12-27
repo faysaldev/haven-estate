@@ -12,7 +12,7 @@ interface ViewingCardProps {
     id: string,
     status: "Scheduled" | "Completed" | "Cancelled"
   ) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export const ViewingCard = ({
@@ -35,7 +35,7 @@ export const ViewingCard = ({
   };
 
   const handleDelete = () => {
-    onDelete(viewing.id);
+    onDelete?.(viewing.id);
     setShowDeleteModal(false);
   };
 
@@ -51,6 +51,7 @@ export const ViewingCard = ({
               {viewing.status}
             </Badge>
           </div>
+          {onDelete && (
           <Button
             variant="outline"
             size="sm"
@@ -59,6 +60,7 @@ export const ViewingCard = ({
           >
             <Trash2 className="w-4 h-4" />
           </Button>
+          )}
         </div>
 
         <div className="grid md:grid-cols-2 gap-4 mb-4">

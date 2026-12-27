@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { homeFor } from "@/src/utils/roles";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import FormInput from "@/src/components/Auth/FormInput";
@@ -71,7 +72,7 @@ const SignInPage = () => {
           fcmToken: "fms demo...",
         }).unwrap();
         // A full navigation clears the previous account's client and route caches.
-        window.location.replace(result.data.user.role === "admin" ? "/admin" : "/buyer");
+        window.location.replace(homeFor(result.data.user.role));
       } catch (error: any) {
         if (
           error.data?.error ==

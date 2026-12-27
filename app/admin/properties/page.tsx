@@ -1,7 +1,7 @@
+import { requirePage } from "@/lib/session";
 import PropertiesManagement from "@/src/Page/Admin/PropertiesManagement";
 
-function page() {
+export default async function Page() {
+  await requirePage("/admin/properties");
   return <PropertiesManagement />;
 }
-
-export default page;

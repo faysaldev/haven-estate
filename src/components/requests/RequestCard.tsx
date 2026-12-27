@@ -8,7 +8,7 @@ import { InfoRequest } from "./types";
 interface RequestCardProps {
   request: InfoRequest;
   onStatusChange: (id: string, status: "pending" | "responded") => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardProps) => {
@@ -31,6 +31,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
               {request.status}
             </Badge>
           </div>
+          {onDelete && (
           <Button
             variant="outline"
             size="sm"
@@ -40,6 +41,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
           >
             <Trash2 className="w-4 h-4" />
           </Button>
+          )}
         </div>
 
         <div className="space-y-4">

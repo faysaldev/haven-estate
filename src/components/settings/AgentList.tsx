@@ -1,7 +1,8 @@
 import { Dialog, DialogTrigger } from "@/src/components/ui/dialog";
-import { User, Mail, Phone } from "lucide-react";
+import { Button } from "@/src/components/ui/button";
+import { User, Mail, Phone, Pencil, Trash2 } from "lucide-react";
 
-interface Agent {
+export interface Agent {
   id: string;
   name: string;
   number: string;
@@ -10,6 +11,8 @@ interface Agent {
 
 interface AgentListProps {
   agents: Agent[];
+  onEdit: (agent: Agent) => void;
+  onDelete: (agent: Agent) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   dialogTrigger: React.ReactNode;
@@ -18,6 +21,8 @@ interface AgentListProps {
 
 export const AgentList = ({
   agents,
+  onEdit,
+  onDelete,
   open,
   onOpenChange,
   dialogTrigger,
@@ -63,10 +68,13 @@ export const AgentList = ({
                 </div>
               </div>
 
-              {/* Status Badge */}
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-lg">
-                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                <span className="text-xs font-medium text-emerald-700">Active</span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" aria-label={"Edit " + agent.name} onClick={() => onEdit(agent)}>
+                  <Pencil className="w-4 h-4" />
+                </Button>
+                <Button variant="outline" size="sm" aria-label={"Delete " + agent.name} onClick={() => onDelete(agent)}>
+                  <Trash2 className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           ))}

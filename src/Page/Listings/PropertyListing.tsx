@@ -36,6 +36,13 @@ const statuses = [
   ["sale", "For sale"],
   ["rent", "For rent"],
 ];
+const availabilities = [
+  ["", "Any"],
+  ["available", "Available"],
+  ["reserved", "Reserved"],
+  ["sold", "Sold"],
+  ["rented", "Rented"],
+];
 const pill = "haven-choice";
 const round = "haven-choice size-11 !p-0";
 
@@ -45,11 +52,12 @@ export default function Listings() {
   const search = params.get("search") || "";
   const type = params.get("type") || "";
   const status = params.get("status") || "";
+  const availability = params.get("availability") || "";
   const min = Math.max(0, Math.min(ceiling, Number(params.get("minPrice")) || 0));
   const upper = Number(params.get("maxPrice") ?? ceiling);
   const max = Number.isFinite(upper) ? Math.min(ceiling, Math.max(min, upper)) : ceiling;
   const page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
-  const active = !!(type || status || search || min || max < ceiling);
+  const active = !!(type || status || availability || search || min || max < ceiling);
 
   function update(changes: Record<string, string | number>, paginate = false) {
     const query = new URLSearchParams(window.location.search);
@@ -71,6 +79,7 @@ export default function Listings() {
     search: search || undefined,
     type: type || undefined,
     status: status || undefined,
+    availability: availability || undefined,
     minPrice: min || undefined,
     maxPrice: max < ceiling ? max : undefined,
   });
@@ -150,7 +159,7 @@ export default function Listings() {
             <DialogTrigger className={pill}>
               <SlidersHorizontal size={17} />
               Filters
-              {(min > 0 || max < ceiling || type) && (
+              {(min > 0 || max < ceiling || type || availability) && (
                 <span className="size-2 rounded-full bg-glass-blue" />
               )}
             </DialogTrigger>
@@ -166,6 +175,22 @@ export default function Listings() {
               <fieldset>
                 <legend className="mb-3">Property type</legend>
                 <div className="flex flex-wrap gap-2">{options}</div>
+              </fieldset>
+              <fieldset>
+                <legend className="mb-3">Availability</legend>
+                <div className="flex flex-wrap gap-2">
+                  {availabilities.map(([value, label]) => (
+                    <button
+                      type="button"
+                      key={label}
+                      className={pill}
+                      aria-pressed={availability === value}
+                      onClick={() => update({ availability: value })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </fieldset>
               <fieldset>
                 <legend>Price range</legend>
@@ -201,6 +226,7 @@ export default function Listings() {
                 ? ""
                 : total + " " + (total === 1 ? "property" : "properties")}
             {type && <span className="capitalize lg:hidden">{type}</span>}
+            {availability && <span className="capitalize">{availability}</span>}
             {!!(min || max < ceiling) && (
               <span>
                 {priceLabel(min)} – {priceLabel(max)}

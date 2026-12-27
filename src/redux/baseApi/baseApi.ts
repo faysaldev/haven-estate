@@ -24,6 +24,8 @@ export const baseApi = createApi({
     "termsConditions",
     "privacyPolicy",
     "properties",
+    "projects",
+    "staff",
     "requestInfo",
     "scheduleView",
     "bookingView",

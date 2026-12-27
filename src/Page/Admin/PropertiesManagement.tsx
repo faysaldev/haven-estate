@@ -24,10 +24,20 @@ import {
   useDeletePropertiesMutation,
   useGetAdminPropertiesQuery,
 } from "@/src/redux/features/Admin/Properties/propertiesApi";
-import { Property } from "@/src/utils/properties";
+import { availabilityLabels, type Property } from "@/src/utils/properties";
+import { apiError } from "@/src/utils/apiError";
+import { toast } from "sonner";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/src/components/ui/select";
 
 const PropertiesManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [availability, setAvailability] = useState("all");
   const [deleteProperties, { isLoading: isDeleting }] =
     useDeletePropertiesMutation();
   const {
@@ -37,6 +47,7 @@ const PropertiesManagement = () => {
   } = useGetAdminPropertiesQuery({
     page: currentPage,
     limit: 10,
+    availability: availability === "all" ? undefined : availability,
   });
 
   const pagination = allProperties?.pagination || {
@@ -78,7 +89,7 @@ const PropertiesManagement = () => {
         setDeleteModalOpen(false);
         setPropertyToDelete(null);
       } catch (error) {
-        console.error("Failed to delete property:", error);
+        toast.error(apiError(error, "Failed to delete property. Please try again."));
         setDeleteModalOpen(false);
         setPropertyToDelete(null);
       }
@@ -188,7 +199,24 @@ const PropertiesManagement = () => {
       </div>
 
       {/* Action Bar */}
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Select
+          value={availability}
+          onValueChange={(value) => {
+            setAvailability(value);
+            setCurrentPage(1);
+          }}
+        >
+          <SelectTrigger aria-label="Filter by availability" className="min-w-44 bg-white border-haven-navy/20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent className="bg-white border-haven-navy/20">
+            <SelectItem value="all">All properties</SelectItem>
+            {Object.entries(availabilityLabels).map(([value, label]) => (
+              <SelectItem key={value} value={value}>{label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button
@@ -328,8 +356,9 @@ const PropertiesManagement = () => {
 
             <div className="p-6">
               <p className="text-haven-navy/80">
-                Are you sure you want to delete this property? All associated
-                data will be permanently removed.
+                Are you sure you want to delete this property? Past bookings
+                and requests are kept. A property with an active booking
+                can{`'`}t be deleted.
               </p>
             </div>
 

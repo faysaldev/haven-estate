@@ -1,0 +1,34 @@
+export const staffRoles = ["admin", "manager", "agent", "accountant"] as const;
+export type StaffRole = (typeof staffRoles)[number];
+export type Role = "user" | StaffRole;
+
+export const roleLabels: Record<Role, string> = {
+  user: "Buyer",
+  admin: "Administrator",
+  manager: "Manager",
+  agent: "Sales agent",
+  accountant: "Accountant",
+};
+
+// The API enforces the same rules. This decides which pages and menu items to show.
+export const adminPages = {
+  "/admin": ["admin", "manager"],
+  "/admin/projects": ["admin", "manager"],
+  "/admin/properties": ["admin", "manager"],
+  "/admin/viewings": ["admin", "manager", "agent"],
+  "/admin/requests": ["admin", "manager", "agent"],
+  "/admin/bookings": ["admin", "manager", "accountant"],
+  "/admin/staff": ["admin"],
+  "/admin/general": ["admin"],
+} satisfies Record<string, StaffRole[]>;
+export type AdminPage = keyof typeof adminPages;
+
+export const canOpen = (role: Role | undefined, page: AdminPage) =>
+  (adminPages[page] as Role[]).includes(role ?? "user");
+export const isManager = (role?: Role) => role === "admin" || role === "manager";
+
+export function homeFor(role: Role) {
+  if (role === "user") return "/buyer";
+  if (role === "agent") return "/admin/viewings";
+  return role === "accountant" ? "/admin/bookings" : "/admin";
+}

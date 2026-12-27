@@ -4,13 +4,15 @@ import { RequestInfoDialog } from "./dialogs/RequestInfoDialog";
 import { BookPropertyDialog } from "./dialogs/BookPropertyDialog";
 import { useAppSelector, useAppDispatch } from "@/src/redux/hooks";
 import { selectCurrentUser, showLoginToast } from "@/src/redux/features/auth/authSlice";
-import type { Property } from "@/src/utils/properties";
+import { availabilityLabels, type Property } from "@/src/utils/properties";
 import styles from "../home/home.module.css";
 
 export function PropertyAgentCard({ property }: { property: Property }) {
   const user = useAppSelector(selectCurrentUser);
   const dispatch = useAppDispatch();
   const agent = property.agent;
+  const availability = property.availability ?? "available";
+  const closed = availability === "sold" || availability === "rented";
   const actions = [
     {
       Modal: ScheduleViewingDialog,
@@ -66,6 +68,14 @@ export function PropertyAgentCard({ property }: { property: Property }) {
       )}
       <div className="grid gap-3">
         {actions.map(({ Modal, title, login, Icon }, i) => {
+          if (Modal === BookPropertyDialog && availability !== "available")
+            return (
+              <button key={title} disabled className={styles.lightButton + " !w-full cursor-not-allowed opacity-60"}>
+                <Icon size={18} />
+                {availabilityLabels[availability]}
+              </button>
+            );
+          if (Modal === ScheduleViewingDialog && closed) return null;
           const trigger = (
             <button
               key={title}

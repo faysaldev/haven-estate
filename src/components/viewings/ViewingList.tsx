@@ -8,7 +8,7 @@ interface ViewingListProps {
     id: string,
     status: "Scheduled" | "Completed" | "Cancelled"
   ) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
 }
 
 export const ViewingList = ({

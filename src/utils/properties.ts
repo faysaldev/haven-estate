@@ -1,3 +1,11 @@
+export const availabilityLabels = {
+  available: "Available",
+  reserved: "Reserved",
+  sold: "Sold",
+  rented: "Rented",
+};
+export type Availability = keyof typeof availabilityLabels;
+
 export interface Property {
   _id: string;
   title: string;
@@ -5,6 +13,9 @@ export interface Property {
   location: string;
   type: "house" | "apartment" | "condo" | "land";
   status: "sale" | "rent";
+  availability?: Availability;
+  project?: { _id: string; name: string } | null;
+  unitNumber?: string;
   bedrooms?: number;
   bathrooms?: number;
   views?: number;

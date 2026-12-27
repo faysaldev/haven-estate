@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 
 interface BookingListProps {
   bookings: Booking[];
+  canManage: boolean;
   onStatusChange: (
     id: string,
     status: "pending" | "confirmed" | "completed" | "cancelled"
@@ -13,6 +14,7 @@ interface BookingListProps {
 
 export const BookingList = ({
   bookings,
+  canManage,
   onStatusChange,
   onDelete,
 }: BookingListProps) => {
@@ -39,6 +41,7 @@ export const BookingList = ({
         <BookingCard
           key={booking.id}
           booking={booking}
+          canManage={canManage}
           onStatusChange={onStatusChange}
           onDelete={onDelete}
         />

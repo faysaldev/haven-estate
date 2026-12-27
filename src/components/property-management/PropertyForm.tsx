@@ -10,7 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-import { Property } from "@/src/utils/properties";
+import { availabilityLabels, type Availability, type Property } from "@/src/utils/properties";
+import { useGetProjectsQuery } from "@/src/redux/features/Admin/Projects/projectsApi";
+import { apiError } from "@/src/utils/apiError";
 import {
   useCreatePropertiesMutation,
   useUpdatePropertiesMutation,
@@ -46,6 +48,12 @@ export const PropertyForm = ({
   const [location, setLocation] = useState(property?.location || "");
   const [type, setType] = useState(property?.type || "house");
   const [status, setStatus] = useState(property?.status || "sale");
+  const [availability, setAvailability] = useState<Availability>(property?.availability ?? "available");
+  const originalProject = property?.project?._id ?? "none";
+  const [project, setProject] = useState(originalProject);
+  const [unitNumber, setUnitNumber] = useState(property?.unitNumber ?? "");
+  const { data: projects } = useGetProjectsQuery({ page: 1, limit: 200 });
+  const closed = status === "sale" ? "sold" : "rented";
   const [bedrooms, setBedrooms] = useState(
     property?.bedrooms?.toString() || ""
   );
@@ -158,7 +166,7 @@ export const PropertyForm = ({
     }
 
     const data = new FormData();
-    const fields = { title, price, location, type, status, bedrooms, bathrooms, area, description };
+    const fields = { title, price, location, type, status, bedrooms, bathrooms, area, description, unitNumber };
     for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
       if (!property || fields[key] !== String(property[key] ?? "")) {
         data.append(key, fields[key]);
@@ -167,6 +175,8 @@ export const PropertyForm = ({
     if (!property || JSON.stringify(features) !== JSON.stringify(property.features)) {
       data.append("features", JSON.stringify(features));
     }
+    if (availability !== (property?.availability ?? "available")) data.append("availability", availability);
+    if (project !== originalProject) data.append("project", project === "none" ? "" : project);
     if (selectedAgentId !== originalAgentId) data.append("agent", selectedAgentId);
     if (property && (imageFiles.length || imagePreviews.length !== originalImages.length)) {
       data.append("retainedImages", JSON.stringify(imagePreviews.slice(0, imagePreviews.length - imageFiles.length)));
@@ -183,14 +193,13 @@ export const PropertyForm = ({
         : await createProperties(data).unwrap();
       onSave(saved);
     } catch (error) {
-      console.error(
-        isEditing ? "Failed to update property:" : "Failed to create property:",
-        error
-      );
       alert(
-        isEditing
-          ? "Failed to update property. Please try again."
-          : "Failed to create property. Please try again."
+        apiError(
+          error,
+          isEditing
+            ? "Failed to update property. Please try again."
+            : "Failed to create property. Please try again."
+        )
       );
     }
   };
@@ -259,7 +268,11 @@ export const PropertyForm = ({
             <Label className="text-haven-navy">Status</Label>
             <Select
               value={status}
-              onValueChange={(value: "sale" | "rent") => setStatus(value)}
+              onValueChange={(value: "sale" | "rent") => {
+                setStatus(value);
+                if (availability === "sold" || availability === "rented")
+                  setAvailability(value === "sale" ? "sold" : "rented");
+              }}
             >
               <SelectTrigger className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
                 <SelectValue />
@@ -267,6 +280,20 @@ export const PropertyForm = ({
               <SelectContent className="bg-white border-haven-navy/20">
                 <SelectItem value="sale">For Sale</SelectItem>
                 <SelectItem value="rent">For Rent</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-haven-navy">Availability</Label>
+            <Select value={availability} onValueChange={(value: Availability) => setAvailability(value)}>
+              <SelectTrigger aria-label="Availability" className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-white border-haven-navy/20">
+                {(["available", "reserved", closed] as Availability[]).map((value) => (
+                  <SelectItem key={value} value={value}>{availabilityLabels[value]}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -324,6 +351,37 @@ export const PropertyForm = ({
             />
           </div>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <Label className="text-haven-navy">Project</Label>
+            <Select value={project} onValueChange={setProject}>
+              <SelectTrigger aria-label="Project" className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-white border-haven-navy/20">
+                <SelectItem value="none">Not part of a project</SelectItem>
+                {property?.project && !projects?.data.some((item) => item._id === originalProject) && (
+                  <SelectItem value={originalProject}>{property.project.name}</SelectItem>
+                )}
+                {projects?.data.map((item) => (
+                  <SelectItem key={item._id} value={item._id}>{item.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="unit-number" className="text-haven-navy">Unit number</Label>
+            <Input
+              id="unit-number"
+              value={unitNumber}
+              maxLength={40}
+              onChange={(e) => setUnitNumber(e.target.value)}
+              placeholder="For example, A-502"
+              className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
+            />
+          </div>
       </div>
 
       {/* Image previews */}

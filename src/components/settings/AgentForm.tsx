@@ -4,6 +4,7 @@ import { Label } from "@/src/components/ui/label";
 
 interface AgentFormProps {
   isSaving: boolean;
+  isEditing: boolean;
   agentName: string;
   agentNumber: string;
   agentEmail: string;
@@ -14,7 +15,7 @@ interface AgentFormProps {
   onCancel: () => void;
 }
 
-export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onNameChange, onNumberChange, onEmailChange, onAddAgent, onCancel }: AgentFormProps) => {
+export const AgentForm = ({ isSaving, isEditing, agentName, agentNumber, agentEmail, onNameChange, onNumberChange, onEmailChange, onAddAgent, onCancel }: AgentFormProps) => {
   const isFormValid = agentName.trim() && agentNumber.length >= 10 && agentNumber.length <= 15 && agentEmail.trim();
   
   return (
@@ -64,7 +65,7 @@ export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onName
           className="bg-haven-action hover:bg-haven-deep/90"
           disabled={!isFormValid || isSaving}
         >
-          {isSaving ? "Adding…" : "Add Agent"}
+          {isSaving ? "Saving…" : isEditing ? "Save Changes" : "Add Agent"}
         </Button>
       </div>
     </div>
