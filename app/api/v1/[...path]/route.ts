@@ -30,7 +30,9 @@ async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...
   const type = request.headers.get("content-type");
   if (type) headers.set("content-type", type);
   // The API only sees this server, so pass on whose device it is for the list of signed-in devices.
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip");
+  // On Cloudflare a visitor can fake the start of x-forwarded-for, but not cf-connecting-ip.
+  const cloudflare = globalThis.navigator?.userAgent === "Cloudflare-Workers";
+  const ip = (cloudflare && request.headers.get("cf-connecting-ip")) || request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip");
   if (ip) headers.set("x-haven-client-ip", ip);
   const agent = request.headers.get("user-agent");
   if (agent) headers.set("x-haven-client-agent", agent);
@@ -40,9 +42,12 @@ async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...
   const responseHeaders = { "Cache-Control": "private, no-store" };
   try {
     const upstream = await fetch(target, {
-      method: request.method, headers, cache: "no-store", redirect: "error",
+      method: request.method, headers, cache: "no-store", redirect: "manual",
       ...(request.body ? { body: request.body, duplex: "half" } : {}),
     });
+    // Never follow a redirect with the visitor's token. Cloudflare has no redirect: "error".
+    if (upstream.type === "opaqueredirect" || (upstream.status >= 300 && upstream.status < 400))
+      throw new Error("Unexpected redirect");
     const payload = await upstream.json();
     const login = route.toLowerCase() === "auth/login" && upstream.ok;
     const answer = NextResponse.json(login ? { data: { user: payload.data.user } } : payload,

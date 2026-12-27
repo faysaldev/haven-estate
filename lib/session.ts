@@ -23,7 +23,7 @@ const currentUser = cache(async (): Promise<User | null> => {
   const result = await fetch(new URL("users/self/in", apiBase()), {
     headers: { Authorization: "Bearer " + token },
     cache: "no-store",
-    redirect: "error",
+    redirect: "manual", // Cloudflare does not support "error". A redirect is not ok, so nobody is signed in.
   });
   return result.ok ? (await result.json()).data : null;
 });

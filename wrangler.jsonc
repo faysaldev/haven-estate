@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "haven-estate",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Resizes photos and serves them as AVIF or WebP.
+  "images": { "binding": "IMAGES" },
+  "vars": { "API_BASE_URL": "https://haven-estate-backends.vercel.app" },
+  // Variables added in the Cloudflare dashboard survive a deploy.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

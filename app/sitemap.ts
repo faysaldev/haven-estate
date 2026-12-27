@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 import { apiBase } from "@/lib/session";
 import { siteUrl } from "@/lib/seo";
 
-// Built again every hour, also when the API was offline the last time.
-export const revalidate = 3600;
+// Always lists the current properties. The API keeps them in its own cache.
+export const dynamic = "force-dynamic";
 
 async function getProperties() {
   const found = new Map<string, string | undefined>();
   try {
     for (let page = 1; ; page++) {
-      const response = await fetch(new URL(`properties?page=${page}&limit=100`, apiBase()), { next: { revalidate: 3600 } });
+      const response = await fetch(new URL(`properties?page=${page}&limit=100`, apiBase()), { cache: "no-store" });
       if (!response.ok) break;
       const { data } = await response.json();
       if (!Array.isArray(data?.data) || !data.data.length) break;

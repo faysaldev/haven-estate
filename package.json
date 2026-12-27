@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "if [ -n \"$WORKERS_CI\" ]; then pnpm run build:cloudflare; else next build; fi",
+    "build:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
+    "preview:cloudflare": "pnpm run build:cloudflare && wrangler dev",
     "start": "next start",
     "lint": "eslint",
     "test": "NODE_ENV=production node --test tests/*.test.mjs"
@@ -35,6 +37,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -44,9 +47,11 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.4.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.177.0"
   },
   "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd"],
     "overrides": {
       "flatted@<3.4.2": "^3.4.2",
       "cross-spawn@<7.1.1": "^7.1.1",
