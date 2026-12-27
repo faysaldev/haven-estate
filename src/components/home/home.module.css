@@ -142,6 +142,22 @@
   min-height: 62px;
   gap: 14px;
 }
+/* Once the page scrolls, only the house in the logo stays. */
+.header .brand {
+  --logo: 160px;
+  width: var(--logo);
+  padding-block: 7px;
+  overflow: hidden;
+  transition: width 0.5s;
+}
+.header[data-scrolled="true"] .brand {
+  width: calc(var(--logo) * 0.19);
+}
+@media (min-width: 1024px) {
+  .header .brand {
+    --logo: 176px;
+  }
+}
 .account,
 .nav {
   gap: clamp(16px, 2vw, 42px);
@@ -1437,7 +1453,7 @@
   .page [data-motion="property-title"] {
     animation: arrive 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-  .enter:focus-within > * {
+  .enter:has(:focus-visible) > * {
     animation: none;
   }
 }

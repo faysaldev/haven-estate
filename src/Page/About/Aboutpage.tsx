@@ -58,6 +58,8 @@ export default function About() {
     const all = (name: string) => gsap.utils.toArray<HTMLElement>(`[data-motion="${name}"]`);
 
     const [hero] = all("hero");
+    const [titleStart] = all("title-start");
+    const lift = () => -titleStart.offsetHeight * 1.2;
     const media = gsap.matchMedia();
     media.add("(min-height: 720px)", () => {
       // Measure against the moving sheet, not the sticky hero.
@@ -69,11 +71,12 @@ export default function About() {
             start: 0,
             end: "top top",
             scrub: 0.32,
+            invalidateOnRefresh: true,
           },
         })
         .to(hero.querySelector("img"), { scale: 1.48, transformOrigin: "78% 42%" }, 0)
-        .to(all("title-start"), { xPercent: -10, opacity: 0, duration: 0.48 }, 0)
-        .to(all("title-end"), { xPercent: 15, yPercent: -110, opacity: 0, duration: 0.66 }, 0)
+        .to(titleStart, { xPercent: -4, y: lift, opacity: 0, duration: 0.48 }, 0)
+        .to(all("title-end"), { xPercent: 9, y: lift, opacity: 0, duration: 0.66 }, 0)
         .to(all("hero-text"), { y: -48, autoAlpha: 0, duration: 0.24 }, 0);
     });
 
@@ -111,11 +114,11 @@ export default function About() {
 
     for (const value of all("value")) {
       gsap.from(value, {
-        rotateX: -35,
+        rotateX: 30,
         y: 32,
         opacity: 0,
         transformPerspective: 1400,
-        transformOrigin: "0% 100%",
+        transformOrigin: "50% 100%",
         ease: "power2.out",
         scrollTrigger: { trigger: value, start: "top 96%", end: "top 66%", scrub: 0.4 },
       });
@@ -156,7 +159,7 @@ export default function About() {
             src="/home/balconies.webp"
             fill
             preload
-            sizes="100vw"
+            sizes="(max-width: 760px) 180svh, (max-width: 1440px) 140vw, 100vw"
             className="-z-20 object-cover object-[55%_50%]"
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-haven-navy/75 via-haven-deep/25 to-transparent" />

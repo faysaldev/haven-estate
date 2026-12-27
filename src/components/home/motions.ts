@@ -98,8 +98,12 @@ export function sharedMotion(motion: Motion) {
 /** Use the rendered column so this also works after rotation or switching to list view. */
 export function listingMotion(motion: Motion) {
   for (const card of find(motion, `.${styles.listing}`)) {
-    const column = () =>
-      Math.round((card.offsetLeft - card.parentElement!.offsetLeft) / card.offsetWidth);
+    const column = () => {
+      // A filter change can detach this card before GSAP reverts its timeline.
+      const grid = card.parentElement;
+      if (!grid || !card.offsetWidth) return 0;
+      return Math.round((card.offsetLeft - grid.offsetLeft) / card.offsetWidth);
+    };
     const timeline = motion.gsap.timeline({
       scrollTrigger: {
         trigger: card,

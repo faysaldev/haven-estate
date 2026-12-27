@@ -67,6 +67,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
       className={styles.header}
       data-interior={!overlay}
       data-solid={solid}
+      data-scrolled={scrolled}
       onKeyDown={(e) => {
         if (menu && e.key === "Escape") {
           setMenu(false);
@@ -75,8 +76,8 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
       }}
     >
       <div className={styles.bar}>
-        <Link href={home ? "#home" : "/"} onClick={() => setMenu(false)}>
-          <BrandLogo inverted={!solid} className="w-40 lg:w-44" />
+        <Link href={home ? "#home" : "/"} className={styles.brand} onClick={() => setMenu(false)}>
+          <BrandLogo inverted={!solid} className="w-(--logo) max-w-none!" />
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           {navigation.map(([name, href]) => (
