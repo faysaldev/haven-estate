@@ -13,6 +13,7 @@ import { useAppSelector } from "@/src/redux/hooks";
 import { Property } from "@/src/utils/properties";
 import { useCreateScheduleViewingMutation } from "@/src/redux/features/Buyer/buyers";
 import { toast } from "sonner";
+import { apiError } from "@/src/utils/apiError";
 
 interface ScheduleViewingDialogProps {
   property: Property;
@@ -57,7 +58,7 @@ export const ScheduleViewingDialog = ({ property, trigger }: ScheduleViewingDial
       form.reset();
     } catch (error) {
       console.error("Error scheduling viewing:", error);
-      toast.error("Failed to schedule viewing. Please try again.");
+      toast.error(apiError(error, "Failed to schedule viewing. Please try again."));
     }
   };
 
