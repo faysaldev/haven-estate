@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
@@ -14,20 +14,19 @@ const team = [
   {
     name: "Faysal Mridha",
     role: "CEO & Founder",
-    image: "https://i.ibb.co.com/6cjxd4mG/Pictures.jpg",
+    image: "/team/faysal-mridha.webp",
     bio: "Visionary leader with 15+ years in real estate",
   },
   {
     name: "Michael Chen",
     role: "Director of Sales",
-    image:
-      "https://i.ibb.co.com/yFvsb29R/Men-s-Camp-Collar-Casualshort-Sleeve-Shirt-1-8dfdcc55-bb0e-4c10-8c84-ae9664709c98.png",
+    image: "/team/michael-chen.webp",
     bio: "Expert negotiator with exceptional market insights",
   },
   {
     name: "Emily Rodriguez",
     role: "Head of Operations",
-    image: "https://i.ibb.co.com/h1mZwVHz/Whats-App-Image-2025-09-05-at-10-24-44-AM.jpg",
+    image: "/team/emily-rodriguez.webp",
     bio: "Streamlining processes for seamless transactions",
   },
 ];
@@ -50,35 +49,6 @@ const values = [
     "Search by neighborhood, compare properties and schedule a visit from your phone.",
   ],
 ];
-
-function Portrait({ member }: { member: (typeof team)[number] }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div
-      className={
-        failed
-          ? "grid size-20 place-items-center rounded-full bg-haven-mist text-2xl tracking-tight text-haven-deep"
-          : "relative aspect-[4/3] overflow-hidden rounded-3xl bg-haven-mist"
-      }
-    >
-      {failed ? (
-        member.name
-          .split(" ")
-          .map((word) => word[0])
-          .join("")
-      ) : (
-        <Image
-          fill
-          src={member.image}
-          sizes="(max-width:640px) 90vw, 30vw"
-          alt={member.name}
-          className="object-cover object-[50%_30%]"
-          onError={() => setFailed(true)}
-        />
-      )}
-    </div>
-  );
-}
 
 export default function About() {
   const page = useRef<HTMLDivElement>(null);
@@ -263,7 +233,15 @@ export default function About() {
             <div className="mt-9 grid gap-8 sm:grid-cols-3">
               {team.map((member) => (
                 <article key={member.name} data-motion="member">
-                  <Portrait member={member} />
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-haven-mist">
+                    <Image
+                      fill
+                      src={member.image}
+                      sizes="(max-width:640px) 90vw, 30vw"
+                      alt={`${member.name}, ${member.role} at Haven Estate`}
+                      className="object-cover"
+                    />
+                  </div>
                   <h3 className="mt-5 text-2xl tracking-tight">{member.name}</h3>
                   <p className="mt-1 text-haven-deep">{member.role}</p>
                   <p className="mt-2 text-base text-haven-muted">{member.bio}</p>

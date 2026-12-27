@@ -33,7 +33,7 @@ export default function PolicyPage({
               <a className="wrap-anywhere" href="mailto:faysalworkspace@gmail.com">
                 faysalworkspace@gmail.com
               </a>
-              <a href="tel:+8801646177169">+880 1646-177169</a>
+              <a href="tel:+8801577011695">+880 1577-011695</a>
               <p>Dhaka, Bangladesh</p>
             </div>
           </aside>

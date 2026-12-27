@@ -113,7 +113,7 @@ test("production frontend with an isolated API", async t => {
         for (const field of ["name", "email", "phone", "message"]) {
           assert.ok(html.includes('name="' + field + '"'), field);
         }
-        assert.match(html, /href="tel:\+8801646177169"/);
+        assert.match(html, /href="tel:\+8801577011695"/);
       }
     }
   });

@@ -17,7 +17,7 @@ Prices are in US dollars. The office is in Dhaka, Bangladesh, open Monday to Fri
 - [Homes for sale](${siteUrl}/listings?status=sale): Listings for sale
 - [Homes for rent](${siteUrl}/listings?status=rent): Listings for rent
 - [About](${siteUrl}/about): The team and how it works
-- [Contact](${siteUrl}/contact): Phone +880 1646-177169, email faysalworkspace@gmail.com
+- [Contact](${siteUrl}/contact): Phone +880 1577-011695, email faysalworkspace@gmail.com
 
 ## Common questions
 

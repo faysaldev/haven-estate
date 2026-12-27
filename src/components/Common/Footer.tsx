@@ -15,7 +15,7 @@ export default function Footer() {
             <BrandLogo className="w-44" />
           </Link>
           <a href="mailto:faysalworkspace@gmail.com">faysalworkspace@gmail.com</a>
-          <a href="tel:+8801646177169">+880 1646 177169</a>
+          <a href="tel:+8801577011695">+880 1577-011695</a>
         </div>
         <div>
           <strong>Properties</strong>

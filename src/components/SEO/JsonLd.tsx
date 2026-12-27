@@ -22,7 +22,7 @@ export const OrganizationJsonLd = () => (
       image: `${siteUrl}/social/home.png`,
       description: "Houses, apartments, condos and land for sale and rent in Bangladesh.",
       email: "faysalworkspace@gmail.com",
-      telephone: "+8801646177169",
+      telephone: "+8801577011695",
       address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
       areaServed: { "@type": "Country", name: "Bangladesh" },
       openingHoursSpecification: {

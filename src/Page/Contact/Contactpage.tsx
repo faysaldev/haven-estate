@@ -13,7 +13,7 @@ import { contactFaqs } from "@/src/utils/faqs";
 import { apiError } from "@/src/utils/apiError";
 
 const info = [
-  { icon: Phone, label: "Call us", text: "+880 1646-177169", href: "tel:+8801646177169" },
+  { icon: Phone, label: "Call us", text: "+880 1577-011695", href: "tel:+8801577011695" },
   {
     icon: Mail,
     label: "Email us",
