@@ -10,6 +10,9 @@ import {
   Building2,
   Layers,
   Users,
+  UserSearch,
+  UserCheck,
+  ListTodo,
   Calendar,
   MessageSquare,
   CreditCard,
@@ -39,6 +42,9 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
 
   const pages: { icon: typeof User; label: string; path: AdminPage }[] = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
+    { icon: UserSearch, label: "Leads", path: "/admin/leads" },
+    { icon: ListTodo, label: "Follow-ups", path: "/admin/follow-ups" },
+    { icon: UserCheck, label: "Customers", path: "/admin/customers" },
     { icon: Layers, label: "Projects", path: "/admin/projects" },
     { icon: Building2, label: "Properties", path: "/admin/properties" },
     { icon: Calendar, label: "Viewings", path: "/admin/viewings" },
@@ -49,7 +55,9 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
   ];
   const navItems = pages.filter((item) => canOpen(user?.role, item.path));
 
-  const currentPage = navItems.find((item) => item.path === pathname);
+  // A lead's own page belongs to Leads.
+  const isCurrent = (path: string) => pathname === path || (path !== "/admin" && pathname.startsWith(path + "/"));
+  const currentPage = navItems.find((item) => isCurrent(item.path));
 
   return (
     <div className="haven-dashboard min-h-screen bg-haven-mist">
@@ -81,7 +89,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed top-0 left-0 flex flex-col h-dvh overflow-y-auto w-72 bg-white border-r border-haven-navy/10 z-50 transition-transform duration-300 lg:translate-x-0",
+          "fixed top-0 left-0 flex flex-col h-dvh overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--color-haven-mist)_transparent] w-72 bg-white border-r border-haven-navy/10 z-50 transition-transform duration-300 lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full invisible lg:visible",
         )}
       >
@@ -129,7 +137,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
           </p>
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.path;
+            const isActive = isCurrent(item.path);
 
             return (
               <Link

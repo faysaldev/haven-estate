@@ -13,6 +13,9 @@ export const roleLabels: Record<Role, string> = {
 // The API enforces the same rules. This decides which pages and menu items to show.
 export const adminPages = {
   "/admin": ["admin", "manager"],
+  "/admin/leads": ["admin", "manager", "agent"],
+  "/admin/follow-ups": ["admin", "manager", "agent"],
+  "/admin/customers": ["admin", "manager", "agent"],
   "/admin/projects": ["admin", "manager"],
   "/admin/properties": ["admin", "manager"],
   "/admin/viewings": ["admin", "manager", "agent"],
@@ -29,6 +32,6 @@ export const isManager = (role?: Role) => role === "admin" || role === "manager"
 
 export function homeFor(role: Role) {
   if (role === "user") return "/buyer";
-  if (role === "agent") return "/admin/viewings";
+  if (role === "agent") return "/admin/leads";
   return role === "accountant" ? "/admin/bookings" : "/admin";
 }

@@ -23,8 +23,8 @@ import { roleLabels, staffRoles, type StaffRole } from "@/src/utils/roles";
 
 const access: Record<StaffRole, string> = {
   admin: "Everything, including staff and site settings",
-  manager: "Projects, properties, viewings, requests and bookings",
-  agent: "Viewings and requests for their own listings",
+  manager: "Leads, customers, projects, properties, viewings, requests and bookings",
+  agent: "Their own leads and customers, plus viewings and requests for their listings",
   accountant: "Bookings, view only",
 };
 

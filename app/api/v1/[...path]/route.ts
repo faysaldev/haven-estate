@@ -4,7 +4,8 @@ import { apiBase, cookieName } from "@/lib/session";
 const cookie = {
   httpOnly: true, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/",
 };
-const resources = new Set(["auth", "properties", "bookings", "users", "buyers", "admin", "schedule-views", "request-info", "projects"]);
+const resources = new Set(["auth", "properties", "bookings", "users", "buyers", "admin", "schedule-views", "request-info", "projects",
+  "leads", "follow-ups", "customers"]);
 
 async function forward(request: NextRequest, context: RouteContext<"/api/v1/[...path]">) {
   // Custom headers require a successful preflight from cross-origin callers.

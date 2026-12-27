@@ -1,0 +1,115 @@
+"use client";
+
+import { useRef } from "react";
+import Link from "next/link";
+import { Mail, Phone, Search } from "lucide-react";
+import { Badge } from "@/src/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/src/components/ui/dialog";
+import { Input } from "@/src/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/src/components/ui/select";
+import { stageLabels, type Stage } from "@/src/types/lead.type";
+
+export const field = "border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue";
+export const panel = "bg-white rounded-2xl border border-haven-navy/10";
+// Other people add leads too, so show current data each time a screen opens.
+export const fresh = { refetchOnMountOrArgChange: true };
+
+const stageColors: Record<Stage, string> = {
+  new: "bg-blue-50 text-blue-700 border-blue-200",
+  contacted: "bg-haven-mist text-haven-navy border-haven-navy/20",
+  viewing: "bg-purple-50 text-purple-700 border-purple-200",
+  negotiation: "bg-amber-50 text-amber-800 border-amber-200",
+  won: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  lost: "bg-red-50 text-red-700 border-red-200",
+};
+
+export function StageBadge({ stage }: { stage: Stage }) {
+  return <Badge variant="outline" className={stageColors[stage]}>{stageLabels[stage]}</Badge>;
+}
+
+export function Choice({ label, value, options, onChange, disabled, className = "" }: {
+  label: string;
+  value: string;
+  options: Record<string, string>;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+  className?: string;
+}) {
+  return (
+    <Select value={value} onValueChange={onChange} disabled={disabled}>
+      <SelectTrigger aria-label={label} className={"min-w-40 bg-white border-haven-navy/20 " + className}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className="max-h-80 bg-white border-haven-navy/20">
+        {Object.entries(options).map(([key, text]) => (
+          <SelectItem key={key} value={key}>{text}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+export function SearchBox({ label, value, onSearch }: { label: string; value: string; onSearch: (text: string) => void }) {
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  return (
+    <div className="relative min-w-60 flex-1 sm:max-w-sm">
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-haven-muted" />
+      <Input
+        type="search"
+        aria-label={label}
+        placeholder={label}
+        defaultValue={value}
+        maxLength={100}
+        className={field + " pl-10"}
+        onChange={(event) => {
+          const text = event.target.value.trim();
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => onSearch(text), 350);
+        }}
+      />
+    </div>
+  );
+}
+
+export function FormDialog({ title, open, onClose, children }: {
+  title: string; open: boolean; onClose: () => void; children: React.ReactNode;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[90dvh] overflow-y-auto rounded-2xl border border-haven-navy/10 bg-white"
+      >
+        <DialogHeader className="border-b border-haven-navy/10 pb-4">
+          <DialogTitle className="text-xl font-sans text-haven-navy">{title}</DialogTitle>
+        </DialogHeader>
+        {children}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function ContactLinks({ email, phone }: { email?: string; phone?: string }) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-haven-muted wrap-anywhere">
+      {phone && (
+        <a href={"tel:" + phone.replace(/[^+\d]/g, "")} className="flex items-center gap-1.5 hover:text-haven-navy">
+          <Phone className="size-3.5 shrink-0" /> {phone}
+        </a>
+      )}
+      {email && (
+        <a href={"mailto:" + email} className="flex items-center gap-1.5 hover:text-haven-navy">
+          <Mail className="size-3.5 shrink-0" /> {email}
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function LeadLink({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <Link href={"/admin/leads/" + id} className="font-semibold text-haven-navy wrap-anywhere hover:underline">
+      {children}
+    </Link>
+  );
+}
