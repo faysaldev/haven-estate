@@ -1,154 +1,56 @@
-"use client";
-
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/src/components/Common/BrandLogo";
-import { Building2, Shield, Star, ChevronRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const AuthLayout = ({ children }: { children: React.ReactNode }) => {
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-[#F9F7F6]">
-      {/* Left Side - Decorative Panel (Hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-br from-haven-deep via-haven-navy to-[#081e35]">
-        {/* Animated background patterns */}
-        <div className="absolute inset-0">
-          {/* Gradient orbs */}
-          <div className="absolute top-1/4 -left-20 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-          <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-white/3 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "2s" }} />
-
-          {/* Grid pattern */}
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-              backgroundSize: '60px 60px'
-            }}
-          />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 flex flex-col justify-between p-12 w-full">
-          {/* Logo */}
-          <Link href="/" className="inline-flex shrink-0 items-center">
-            <BrandLogo inverted className="w-60" />
-          </Link>
-
-          {/* Main content */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-4xl xl:text-5xl font-sans font-bold text-white leading-tight">
-                Find Your Perfect
-                <span className="block text-white/80">Dream Home</span>
-              </h1>
-              <p className="text-lg text-white/60 max-w-md">
-                Join thousands of happy homeowners who found their perfect property through Haven Estate.
-              </p>
-            </div>
-
-            {/* Features list */}
-            <div className="space-y-4">
-              {[
-                { icon: Building2, text: "Access exclusive property listings" },
-                { icon: Shield, text: "Secure and trusted transactions" },
-                { icon: Star, text: "Premium customer support" },
-              ].map((feature, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-4 text-white/80 group"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
-                    <feature.icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-sm font-medium">{feature.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom testimonial */}
-          <div className="space-y-4">
-            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
-              <p className="text-white/80 text-sm italic leading-relaxed">
-                &ldquo;Haven Estate made finding our dream home so easy. The process was smooth and the team was incredibly helpful throughout.&rdquo;
-              </p>
-              <div className="flex items-center gap-3 mt-4">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold">
-                  JD
-                </div>
-                <div>
-                  <p className="text-white font-medium text-sm">John & Diana</p>
-                  <p className="text-white/50 text-xs">Happy Homeowners</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="flex items-center gap-8">
-              {[
-                { value: "10K+", label: "Properties" },
-                { value: "5K+", label: "Happy Clients" },
-                { value: "99%", label: "Satisfaction" },
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <p className="text-2xl font-bold text-white">{stat.value}</p>
-                  <p className="text-xs text-white/50">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Side - Auth Form */}
-      <div className="flex-1 flex flex-col">
-        {/* Mobile header */}
-        <div className="lg:hidden p-4 sm:p-6 flex items-center justify-between gap-2">
-          <Link href="/" className="inline-flex shrink-0 items-center">
-            <BrandLogo className="w-36 sm:w-48" />
-          </Link>
+    <div className="grid min-h-dvh bg-white text-haven-navy lg:grid-cols-2">
+      <aside className="sticky top-0 isolate hidden h-dvh flex-col justify-between overflow-hidden bg-haven-navy p-[4vw] text-white lg:flex">
+        <Image
+          src="/home/apartment.webp"
+          fill
+          preload
+          alt=""
+          sizes="50vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-haven-navy/60 via-transparent to-haven-navy/90" />
+        <Link href="/" className="w-fit">
+          <BrandLogo inverted className="w-56" />
+        </Link>
+        <div>
+          <p className="max-w-lg text-[clamp(3rem,5vw,6rem)] leading-none tracking-[-.06em] text-balance">
+            Your next home starts here.
+          </p>
           <Link
-            href="/"
-            className="flex items-center gap-1 text-sm text-[#235C47]/70 hover:text-[#235C47] transition-colors"
+            href="/listings"
+            className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/70 bg-haven-navy/30 px-5 py-3 text-sm backdrop-blur-md hover:bg-haven-navy"
           >
-            Back to Home
-            <ChevronRight className="w-4 h-4" />
+            <ArrowLeft size={16} />
+            Browse properties
           </Link>
         </div>
-
-        {/* Form container */}
-        <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
-          <div className="w-full max-w-md">
-            {/* Card wrapper with animation */}
-            <div className="bg-white rounded-2xl shadow-xl shadow-[#235C47]/5 p-8 lg:p-10 border border-[#235C47]/5 animate-[fadeInUp_0.6s_ease-out]">
-              {children}
-            </div>
-
-            {/* Bottom links - Desktop only */}
-            <div className="hidden lg:flex items-center justify-center gap-6 mt-8 text-sm text-[#235C47]/60">
-              <Link href="/" className="hover:text-[#235C47] transition-colors">
-                Home
-              </Link>
-              <span className="w-1 h-1 rounded-full bg-[#235C47]/30" />
-              <Link href="/properties" className="hover:text-[#235C47] transition-colors">
-                Properties
-              </Link>
-              <span className="w-1 h-1 rounded-full bg-[#235C47]/30" />
-              <Link href="/contact" className="hover:text-[#235C47] transition-colors">
-                Contact
-              </Link>
-            </div>
-          </div>
+      </aside>
+      <main className="flex min-w-0 flex-col gap-10 px-6 py-7 sm:px-12">
+        <div className="flex items-center justify-between gap-4 lg:hidden">
+          <Link href="/">
+            <BrandLogo className="w-36" />
+          </Link>
+          <Link href="/" className="text-sm">
+            Back home
+          </Link>
         </div>
-
-        {/* Footer */}
-        <div className="p-6 text-center text-xs text-[#235C47]/50">
-          <p>&copy; {new Date().getFullYear()} Haven Estate. All rights reserved.</p>
-        </div>
-      </div>
+        <div className="haven-auth mx-auto my-auto w-full max-w-md">{children}</div>
+        <nav
+          aria-label="More links"
+          className="flex flex-wrap justify-center gap-6 text-sm text-haven-muted"
+        >
+          <Link href="/">Home</Link>
+          <Link href="/listings">Properties</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
+      </main>
     </div>
   );
-};
-
-export default AuthLayout;
+}

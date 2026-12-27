@@ -27,7 +27,7 @@ export const AgentList = ({
     <div className="space-y-6">
       {/* Header with Add Button */}
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-[#235C47] text-lg">Current Agents</h3>
+        <h3 className="font-semibold text-haven-navy text-lg">Current Agents</h3>
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>{dialogTrigger}</DialogTrigger>
           {dialogContent}
@@ -40,23 +40,23 @@ export const AgentList = ({
           {agents.map((agent, index) => (
             <div
               key={agent.id}
-              className="group flex items-center gap-4 p-4 bg-gradient-to-r from-[#F9F7F6] to-white rounded-xl border border-[#235C47]/10 hover:border-[#235C47]/30 hover:shadow-lg hover:shadow-[#235C47]/5 transition-all duration-300"
+              className="group flex items-center gap-4 p-4 bg-gradient-to-r from-haven-mist to-white rounded-xl border border-haven-navy/10 hover:border-haven-navy/30 hover:shadow-lg hover:shadow-haven-navy/5 transition-all duration-300"
               style={{ animationDelay: `${index * 50}ms` }}
             >
               {/* Avatar */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] flex items-center justify-center shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-haven-action to-haven-navy flex items-center justify-center shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
                 <User className="w-6 h-6 text-white" />
               </div>
 
               {/* Agent Info */}
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[#235C47] text-base truncate">{agent.name}</p>
+                <p className="font-semibold text-haven-navy text-base truncate">{agent.name}</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
-                  <span className="flex items-center gap-1.5 text-sm text-[#235C47]/70">
+                  <span className="flex items-center gap-1.5 text-sm text-haven-muted">
                     <Mail className="w-3.5 h-3.5" />
                     <span className="truncate">{agent.email}</span>
                   </span>
-                  <span className="flex items-center gap-1.5 text-sm text-[#235C47]/70">
+                  <span className="flex items-center gap-1.5 text-sm text-haven-muted">
                     <Phone className="w-3.5 h-3.5" />
                     {agent.number}
                   </span>
@@ -72,14 +72,14 @@ export const AgentList = ({
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-12 px-6 bg-[#F9F7F6] rounded-xl border-2 border-dashed border-[#235C47]/20 mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#235C47]/10 flex items-center justify-center mb-4">
-            <User className="w-8 h-8 text-[#235C47]/50" />
+        <div className="flex flex-col items-center justify-center py-12 px-6 bg-haven-mist rounded-xl border-2 border-dashed border-haven-navy/20 mb-6">
+          <div className="w-16 h-16 rounded-2xl bg-haven-deep/10 flex items-center justify-center mb-4">
+            <User className="w-8 h-8 text-haven-muted" />
           </div>
-          <p className="text-[#235C47]/70 text-center font-medium">
+          <p className="text-haven-muted text-center font-medium">
             No agents added yet
           </p>
-          <p className="text-[#235C47]/50 text-sm text-center mt-1">
+          <p className="text-haven-muted text-sm text-center mt-1">
             Click &quot;Add Agent&quot; to get started
           </p>
         </div>

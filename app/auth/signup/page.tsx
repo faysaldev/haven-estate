@@ -106,11 +106,11 @@ const SignUpPage = () => {
     <div className="w-full">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
           <UserPlus className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-sans font-bold text-[#235C47]">Create Account</h2>
-        <p className="mt-2 text-[#235C47]/60">Join us to find your dream home</p>
+        <h2 className="text-3xl font-sans font-bold text-haven-navy">Create Account</h2>
+        <p className="mt-2 text-haven-muted">Join us to find your dream home</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -201,11 +201,11 @@ const SignUpPage = () => {
         </div>
 
         {/* Terms notice */}
-        <p className="text-xs text-[#235C47]/50 text-center">
+        <p className="text-xs text-haven-muted text-center">
           By creating an account, you agree to our{" "}
-          <span className="text-[#235C47] hover:underline cursor-pointer">Terms of Service</span>
+          <span className="text-haven-navy hover:underline cursor-pointer">Terms of Service</span>
           {" "}and{" "}
-          <span className="text-[#235C47] hover:underline cursor-pointer">Privacy Policy</span>
+          <span className="text-haven-navy hover:underline cursor-pointer">Privacy Policy</span>
         </p>
 
         {/* Submit button */}
@@ -217,10 +217,10 @@ const SignUpPage = () => {
             flex items-center justify-center gap-2
             transition-all duration-300
             ${isLoading
-              ? "bg-[#235C47]/50 cursor-not-allowed"
-              : "bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-[1.02] active:scale-[0.98]"
+              ? "bg-haven-deep/50 cursor-not-allowed"
+              : "bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 hover:scale-[1.02] active:scale-[0.98]"
             }
-            focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-offset-2
+            focus:outline-none focus:ring-2 focus:ring-glass-blue focus:ring-offset-2
           `}
         >
           {isLoading ? (
@@ -240,20 +240,20 @@ const SignUpPage = () => {
       {/* Divider */}
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#235C47]/10"></div>
+          <div className="w-full border-t border-haven-navy/10"></div>
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="px-4 bg-white text-[#235C47]/50">or</span>
+          <span className="px-4 bg-white text-haven-muted">or</span>
         </div>
       </div>
 
       {/* Sign in link */}
       <div className="text-center">
-        <p className="text-[#235C47]/60">
+        <p className="text-haven-muted">
           Already have an account?{" "}
           <button
             onClick={() => router.push("/auth/signin")}
-            className="font-semibold text-[#235C47] hover:text-[#1a4a38] transition-colors focus:outline-none focus:underline"
+            className="font-semibold text-haven-navy hover:text-haven-navy transition-colors focus:outline-none focus:underline"
           >
             Sign In
           </button>

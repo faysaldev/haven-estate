@@ -68,22 +68,22 @@ const ViewingsManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <Calendar className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/70 mt-1">Manage property viewing appointments</p>
+              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#235C47]/10 p-16">
+        <div className="bg-white rounded-2xl border border-haven-navy/10 p-16">
           <div className="flex flex-col items-center justify-center">
-            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
-            <p className="text-[#235C47]/70">Loading scheduled viewings...</p>
+            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
+            <p className="text-haven-muted">Loading scheduled viewings...</p>
           </div>
         </div>
       </div>
@@ -94,14 +94,14 @@ const ViewingsManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <Calendar className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/70 mt-1">Manage property viewing appointments</p>
+              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
             </div>
           </div>
         </div>
@@ -118,9 +118,7 @@ const ViewingsManagement = () => {
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       {/* Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -129,13 +127,13 @@ const ViewingsManagement = () => {
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Viewings Management</h1>
-              <p className="text-white/70 mt-1">Manage property viewing appointments</p>
+              <p className="text-white/95 mt-1">Manage property viewing appointments</p>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-              <p className="text-xs text-white/60">Total Viewings</p>
+              <p className="text-xs text-white/90">Total Viewings</p>
               <p className="text-2xl font-bold">{scheduledView?.pagination.totalItems ?? scheduledViewings.length}</p>
             </div>
           </div>
@@ -143,7 +141,7 @@ const ViewingsManagement = () => {
       </div>
 
       {/* Viewings List */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         <ViewingList
           viewings={scheduledViewings}
           onStatusChange={handleStatusChange}

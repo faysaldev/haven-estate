@@ -105,7 +105,7 @@ const PropertiesManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <Building2 className="w-8 h-8" />
@@ -114,15 +114,15 @@ const PropertiesManagement = () => {
               <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
-              <p className="text-white/70 mt-1">Manage all property listings</p>
+              <p className="text-white/95 mt-1">Manage all property listings</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#235C47]/10 p-16">
+        <div className="bg-white rounded-2xl border border-haven-navy/10 p-16">
           <div className="flex flex-col items-center justify-center">
-            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
-            <p className="text-[#235C47]/70">Loading properties...</p>
+            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
+            <p className="text-haven-muted">Loading properties...</p>
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ const PropertiesManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <Building2 className="w-8 h-8" />
@@ -142,7 +142,7 @@ const PropertiesManagement = () => {
               <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
-              <p className="text-white/70 mt-1">Manage all property listings</p>
+              <p className="text-white/95 mt-1">Manage all property listings</p>
             </div>
           </div>
         </div>
@@ -163,9 +163,7 @@ const PropertiesManagement = () => {
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       {/* Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -176,13 +174,13 @@ const PropertiesManagement = () => {
               <h1 className="text-3xl md:text-4xl font-sans font-bold">
                 Properties Management
               </h1>
-              <p className="text-white/70 mt-1">Manage all property listings</p>
+              <p className="text-white/95 mt-1">Manage all property listings</p>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-              <p className="text-xs text-white/60">Total Properties</p>
+              <p className="text-xs text-white/90">Total Properties</p>
               <p className="text-2xl font-bold">{pagination.totalItems}</p>
             </div>
           </div>
@@ -195,15 +193,15 @@ const PropertiesManagement = () => {
           <DialogTrigger asChild>
             <Button
               onClick={handleAddProperty}
-              className="flex items-center gap-2 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 text-white rounded-xl px-6 py-3 h-auto transition-all duration-300"
+              className="flex items-center gap-2 bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 text-white rounded-xl px-6 py-3 h-auto transition-all duration-300"
             >
               <Plus className="w-5 h-5" />
               Add Property
             </Button>
           </DialogTrigger>
-          <DialogContent className="md:max-w-[850px] max-h-[90vh] overflow-y-auto border border-[#235C47]/10 bg-white rounded-2xl">
-            <DialogHeader className="border-b border-[#235C47]/10 pb-4">
-              <DialogTitle className="text-2xl font-sans text-[#235C47]">
+          <DialogContent className="md:max-w-[850px] max-h-[90vh] overflow-y-auto border border-haven-navy/10 bg-white rounded-2xl">
+            <DialogHeader className="border-b border-haven-navy/10 pb-4">
+              <DialogTitle className="text-2xl font-sans text-haven-navy">
                 {editingProperty ? "Edit Property" : "Add New Property"}
               </DialogTitle>
             </DialogHeader>
@@ -217,7 +215,7 @@ const PropertiesManagement = () => {
       </div>
 
       {/* Properties List */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         <PropertyList
           properties={allProperties?.data || []}
           onEdit={handleEdit}
@@ -227,21 +225,21 @@ const PropertiesManagement = () => {
 
       {/* Pagination Controls */}
       {pagination.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-[#235C47]/10 p-4">
-          <p className="text-sm text-[#235C47]/70">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-haven-navy/10 p-4">
+          <p className="text-sm text-haven-muted">
             Showing{" "}
-            <span className="font-semibold text-[#235C47]">
+            <span className="font-semibold text-haven-navy">
               {(pagination.currentPage - 1) * pagination.itemsPerPage + 1}
             </span>{" "}
             to{" "}
-            <span className="font-semibold text-[#235C47]">
+            <span className="font-semibold text-haven-navy">
               {Math.min(
                 pagination.currentPage * pagination.itemsPerPage,
                 pagination.totalItems,
               )}
             </span>{" "}
             of{" "}
-            <span className="font-semibold text-[#235C47]">
+            <span className="font-semibold text-haven-navy">
               {pagination.totalItems}
             </span>{" "}
             properties
@@ -253,8 +251,8 @@ const PropertiesManagement = () => {
               disabled={currentPage === 1}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
                 currentPage === 1
-                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
-                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
+                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
               }`}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -281,8 +279,8 @@ const PropertiesManagement = () => {
                       onClick={() => handlePageChange(pageNum)}
                       className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
                         currentPage === pageNum
-                          ? "bg-[#235C47] text-white"
-                          : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47]/10"
+                          ? "bg-haven-action text-white"
+                          : "bg-haven-deep/5 text-haven-navy hover:bg-haven-deep/10"
                       }`}
                     >
                       {pageNum}
@@ -297,8 +295,8 @@ const PropertiesManagement = () => {
               disabled={currentPage === pagination.totalPages}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
                 currentPage === pagination.totalPages
-                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
-                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
+                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
               }`}
             >
               Next
@@ -312,16 +310,16 @@ const PropertiesManagement = () => {
       {deleteModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
-            <div className="p-6 border-b border-[#235C47]/10">
+            <div className="p-6 border-b border-haven-navy/10">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
                   <AlertTriangle className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-sans font-bold text-[#235C47]">
+                  <h3 className="text-xl font-sans font-bold text-haven-navy">
                     Delete Property
                   </h3>
-                  <p className="text-sm text-[#235C47]/60">
+                  <p className="text-sm text-haven-muted">
                     This action cannot be undone
                   </p>
                 </div>
@@ -329,17 +327,17 @@ const PropertiesManagement = () => {
             </div>
 
             <div className="p-6">
-              <p className="text-[#235C47]/80">
+              <p className="text-haven-navy/80">
                 Are you sure you want to delete this property? All associated
                 data will be permanently removed.
               </p>
             </div>
 
-            <div className="p-6 border-t border-[#235C47]/10 flex gap-3">
+            <div className="p-6 border-t border-haven-navy/10 flex gap-3">
               <button
                 type="button"
                 onClick={handleCancelDelete}
-                className="flex-1 px-4 py-3 border-2 border-[#235C47]/20 text-[#235C47] rounded-xl font-semibold hover:bg-[#235C47]/5 transition-all duration-300"
+                className="flex-1 px-4 py-3 border-2 border-haven-navy/20 text-haven-navy rounded-xl font-semibold hover:bg-haven-deep/5 transition-all duration-300"
               >
                 Cancel
               </button>

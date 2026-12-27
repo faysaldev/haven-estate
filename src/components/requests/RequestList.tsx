@@ -16,13 +16,13 @@ export const RequestList = ({
   if (requests.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
-        <div className="bg-[#F9F7F6] p-6 rounded-full mb-4">
-          <MessageSquare className="w-12 h-12 text-[#235C47]/70" />
+        <div className="bg-haven-mist p-6 rounded-full mb-4">
+          <MessageSquare className="w-12 h-12 text-haven-muted" />
         </div>
-        <h3 className="text-xl font-semibold text-[#235C47] mb-2">
+        <h3 className="text-xl font-semibold text-haven-navy mb-2">
           No information requests yet
         </h3>
-        <p className="text-[#235C47]/70 max-w-md text-center">
+        <p className="text-haven-muted max-w-md text-center">
           You don{`'`}t have any information requests at the moment. When
           clients send requests, they{`'`}ll appear here.
         </p>

@@ -92,24 +92,23 @@ const BookingsManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
-              <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
+              <p className="text-white/95 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>
         </div>
 
         {/* Loading State */}
-        <div className="bg-white rounded-2xl border border-[#235C47]/10 p-16">
+        <div className="bg-white rounded-2xl border border-haven-navy/10 p-16">
           <div className="flex flex-col items-center justify-center">
-            <Loader2 className="w-10 h-10 text-[#235C47] animate-spin mb-4" />
-            <p className="text-[#235C47]/70">Loading bookings...</p>
+            <Loader2 className="w-10 h-10 text-haven-navy animate-spin mb-4" />
+            <p className="text-haven-muted">Loading bookings...</p>
           </div>
         </div>
       </div>
@@ -120,14 +119,14 @@ const BookingsManagement = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
               <CreditCard className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
-              <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
+              <p className="text-white/95 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>
         </div>
@@ -145,9 +144,7 @@ const BookingsManagement = () => {
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       {/* Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -156,14 +153,14 @@ const BookingsManagement = () => {
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-sans font-bold">Bookings Management</h1>
-              <p className="text-white/70 mt-1">Manage property bookings and reservations</p>
+              <p className="text-white/95 mt-1">Manage property bookings and reservations</p>
             </div>
           </div>
 
           {/* Stats */}
           <div className="flex items-center gap-4">
             <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-              <p className="text-xs text-white/60">Total Bookings</p>
+              <p className="text-xs text-white/90">Total Bookings</p>
               <p className="text-2xl font-bold">{pagination.totalItems}</p>
             </div>
           </div>
@@ -171,7 +168,7 @@ const BookingsManagement = () => {
       </div>
 
       {/* Bookings List */}
-      <div className="bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
         <BookingList
           bookings={bookings}
           onStatusChange={handleStatusChange}
@@ -181,11 +178,11 @@ const BookingsManagement = () => {
 
       {/* Pagination Controls */}
       {pagination.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-[#235C47]/10 p-4">
-          <p className="text-sm text-[#235C47]/70">
-            Showing page <span className="font-semibold text-[#235C47]">{pagination.currentPage}</span> of{" "}
-            <span className="font-semibold text-[#235C47]">{pagination.totalPages}</span>
-            <span className="text-[#235C47]/50"> ({pagination.totalItems} total bookings)</span>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-haven-navy/10 p-4">
+          <p className="text-sm text-haven-muted">
+            Showing page <span className="font-semibold text-haven-navy">{pagination.currentPage}</span> of{" "}
+            <span className="font-semibold text-haven-navy">{pagination.totalPages}</span>
+            <span className="text-haven-muted"> ({pagination.totalItems} total bookings)</span>
           </p>
 
           <div className="flex items-center gap-2">
@@ -194,8 +191,8 @@ const BookingsManagement = () => {
               disabled={page <= 1}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
                 page <= 1
-                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
-                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
+                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
               }`}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -221,8 +218,8 @@ const BookingsManagement = () => {
                     onClick={() => setPage(pageNum)}
                     className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${
                       page === pageNum
-                        ? "bg-[#235C47] text-white"
-                        : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47]/10"
+                        ? "bg-haven-action text-white"
+                        : "bg-haven-deep/5 text-haven-navy hover:bg-haven-deep/10"
                     }`}
                   >
                     {pageNum}
@@ -238,8 +235,8 @@ const BookingsManagement = () => {
               disabled={page >= (pagination.totalPages || 1)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
                 page >= (pagination.totalPages || 1)
-                  ? "bg-[#235C47]/5 text-[#235C47]/30 cursor-not-allowed"
-                  : "bg-[#235C47]/5 text-[#235C47] hover:bg-[#235C47] hover:text-white"
+                  ? "bg-haven-deep/5 text-haven-navy/30 cursor-not-allowed"
+                  : "bg-haven-deep/5 text-haven-navy hover:bg-haven-action hover:text-white"
               }`}
             >
               Next

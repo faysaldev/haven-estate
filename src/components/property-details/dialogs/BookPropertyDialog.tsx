@@ -20,10 +20,7 @@ interface BookPropertyDialogProps {
   trigger: React.ReactNode;
 }
 
-export const BookPropertyDialog = ({
-  property,
-  trigger,
-}: BookPropertyDialogProps) => {
+export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProps) => {
   const [createBooking, { isLoading }] = useCreateBookingRequestMutation();
   const showLoginToast = useAppSelector((state) => state.auth.showLoginToast);
 
@@ -49,9 +46,7 @@ export const BookPropertyDialog = ({
     // Validate that amount doesn't exceed property price
     const amountValue = parseFloat(amount);
     if (!Number.isFinite(amountValue) || amountValue < 1 || amountValue > property.price) {
-      toast.error(
-        `Enter an advance between $1 and $${property.price.toLocaleString()}`
-      );
+      toast.error(`Enter an advance between $1 and $${property.price.toLocaleString()}`);
       return;
     }
 
@@ -75,9 +70,7 @@ export const BookPropertyDialog = ({
       }
       window.location.assign(checkout.href);
     } catch (error: any) {
-      toast.error(
-        error?.data?.error || "Failed to book property. Please try again."
-      );
+      toast.error(error?.data?.error || "Failed to book property. Please try again.");
     }
   };
 
@@ -89,23 +82,24 @@ export const BookPropertyDialog = ({
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-md bg-white border-[#235C47]/20">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[90dvh] overflow-y-auto rounded-3xl border-0 bg-white text-haven-navy sm:max-w-md"
+      >
         <DialogHeader>
-          <DialogTitle className="text-2xl font-sans text-[#235C47]">
-            Book Property
-          </DialogTitle>
+          <DialogTitle className="text-2xl font-sans text-haven-navy">Book Property</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="book-name" className="text-[#235C47]">
+            <Label htmlFor="book-name" className="text-haven-navy">
               Full Name
             </Label>
             <div className="relative">
-              <User className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <User className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="book-name"
                 name="name"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your full name"
                 required
               />
@@ -113,16 +107,16 @@ export const BookPropertyDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="book-email" className="text-[#235C47]">
+            <Label htmlFor="book-email" className="text-haven-navy">
               Email
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Mail className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="book-email"
                 name="email"
                 type="email"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your email"
                 required
               />
@@ -130,15 +124,15 @@ export const BookPropertyDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="book-phone" className="text-[#235C47]">
+            <Label htmlFor="book-phone" className="text-haven-navy">
               Phone Number
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Phone className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="book-phone"
                 name="phone"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your phone number"
                 required
               />
@@ -146,16 +140,16 @@ export const BookPropertyDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="book-amount" className="text-[#235C47]">
+            <Label htmlFor="book-amount" className="text-haven-navy">
               Advanced Amount
             </Label>
             <div className="relative">
-              <DollarSign className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <DollarSign className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="book-amount"
                 name="amount"
                 type="number"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter amount"
                 min="1"
                 step="0.01"
@@ -163,7 +157,7 @@ export const BookPropertyDialog = ({
                 required
               />
             </div>
-            <p className="text-sm text-[#235C47]/70">
+            <p className="text-sm text-haven-muted">
               Property price: {formatPrice(property.price)}
             </p>
           </div>
@@ -171,7 +165,7 @@ export const BookPropertyDialog = ({
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#235C47] hover:bg-[#235C47]/90 text-white mt-4"
+            className="w-full bg-haven-action hover:bg-haven-deep/90 text-white mt-4"
           >
             Book Property
           </Button>

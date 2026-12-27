@@ -19,11 +19,8 @@ interface ScheduleViewingDialogProps {
   trigger: React.ReactNode;
 }
 
-export const ScheduleViewingDialog = ({
-  property,
-  trigger,
-}: ScheduleViewingDialogProps) => {
-  const [createScheduleView] = useCreateScheduleViewingMutation();
+export const ScheduleViewingDialog = ({ property, trigger }: ScheduleViewingDialogProps) => {
+  const [createScheduleView, { isLoading }] = useCreateScheduleViewingMutation();
   const showLoginToast = useAppSelector((state) => state.auth.showLoginToast);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -72,23 +69,26 @@ export const ScheduleViewingDialog = ({
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-md bg-white border-[#235C47]/20">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[90dvh] overflow-y-auto rounded-3xl border-0 bg-white text-haven-navy sm:max-w-md"
+      >
         <DialogHeader>
-          <DialogTitle className="text-2xl font-sans text-[#235C47]">
+          <DialogTitle className="text-2xl font-sans text-haven-navy">
             Schedule a Viewing
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-[#235C47]">
+            <Label htmlFor="name" className="text-haven-navy">
               Full Name
             </Label>
             <div className="relative">
-              <User className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <User className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="name"
                 name="name"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your full name"
                 required
               />
@@ -96,16 +96,16 @@ export const ScheduleViewingDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-[#235C47]">
+            <Label htmlFor="email" className="text-haven-navy">
               Email
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Mail className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="email"
                 name="email"
                 type="email"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your email"
                 required
               />
@@ -113,15 +113,15 @@ export const ScheduleViewingDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-[#235C47]">
+            <Label htmlFor="phone" className="text-haven-navy">
               Phone Number
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Phone className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="phone"
                 name="phone"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your phone number"
                 required
               />
@@ -130,32 +130,32 @@ export const ScheduleViewingDialog = ({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="view_date" className="text-[#235C47]">
+              <Label htmlFor="view_date" className="text-haven-navy">
                 Date
               </Label>
               <div className="relative">
-                <Calendar className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+                <Calendar className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
                 <Input
                   id="view_date"
                   name="view_date"
                   type="date"
-                  className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                  className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                   required
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="view_time" className="text-[#235C47]">
+              <Label htmlFor="view_time" className="text-haven-navy">
                 Time
               </Label>
               <div className="relative">
-                <Clock className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+                <Clock className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
                 <Input
                   id="view_time"
                   name="view_time"
                   type="time"
-                  className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                  className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                   required
                 />
               </div>
@@ -164,9 +164,10 @@ export const ScheduleViewingDialog = ({
 
           <Button
             type="submit"
-            className="w-full bg-[#235C47] hover:bg-[#235C47]/90 text-white mt-4"
+            disabled={isLoading}
+            className="w-full bg-haven-action hover:bg-haven-deep/90 text-white mt-4"
           >
-            Schedule Viewing
+            {isLoading ? "Sending…" : "Schedule Viewing"}
           </Button>
         </form>
       </DialogContent>

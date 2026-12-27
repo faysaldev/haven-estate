@@ -24,7 +24,7 @@ export const BookingCard = ({
       <div className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-2">
+            <h3 className="text-xl font-sans font-bold text-haven-navy mb-2">
               {booking.propertyTitle}
             </h3>
             <BookingStatusBadge status={booking.status} />
@@ -32,7 +32,7 @@ export const BookingCard = ({
           <Button
             variant="outline"
             size="sm"
-            className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10 hover:text-[#235C47]"
+            className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10 hover:text-haven-navy"
             aria-label="Delete booking"
             onClick={() => onDelete(booking.id)}
           >
@@ -43,26 +43,26 @@ export const BookingCard = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div>
-              <h4 className="text-sm font-medium text-[#235C47]/80 mb-2 flex items-center gap-2">
+              <h4 className="text-sm font-medium text-haven-navy/80 mb-2 flex items-center gap-2">
                 <User className="w-4 h-4" />
                 Client Information
               </h4>
               <div className="space-y-2 pl-1">
-                <p className="font-medium text-[#235C47]">{booking.userName}</p>
-                <div className="flex items-center gap-2 text-[#235C47]/70">
+                <p className="font-medium text-haven-navy">{booking.userName}</p>
+                <div className="flex items-center gap-2 text-haven-muted">
                   <Mail className="w-4 h-4 flex-shrink-0" />
                   <a
                     href={`mailto:${booking.userEmail}`}
-                    className="hover:text-[#235C47] transition-colors underline break-all"
+                    className="hover:text-haven-navy transition-colors underline break-all"
                   >
                     {booking.userEmail}
                   </a>
                 </div>
-                <div className="flex items-center gap-2 text-[#235C47]/70">
+                <div className="flex items-center gap-2 text-haven-muted">
                   <Phone className="w-4 h-4 flex-shrink-0" />
                   <a
                     href={`tel:${booking.userPhone}`}
-                    className="hover:text-[#235C47] transition-colors underline break-all"
+                    className="hover:text-haven-navy transition-colors underline break-all"
                   >
                     {booking.userPhone}
                   </a>
@@ -73,25 +73,25 @@ export const BookingCard = ({
 
           <div className="space-y-4">
             <div>
-              <h4 className="text-sm font-medium text-[#235C47]/80 mb-2 flex items-center gap-2">
+              <h4 className="text-sm font-medium text-haven-navy/80 mb-2 flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 Booking Details
               </h4>
               <div className="space-y-2 pl-1">
-                <div className="flex items-center gap-2 text-[#235C47]/70">
+                <div className="flex items-center gap-2 text-haven-muted">
                   <Calendar className="w-4 h-4 flex-shrink-0" />
                   <span>
                     Move-in:{" "}
                     {format(new Date(booking.moveInDate), "MMM dd, yyyy")}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[#235C47]/70">
+                <div className="flex items-center gap-2 text-haven-muted">
                   <DollarSign className="w-4 h-4 flex-shrink-0" />
-                  <span className="text-lg font-bold text-[#235C47]">
+                  <span className="text-lg font-bold text-haven-navy">
                     ${booking.amount.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-[#235C47]/70">
+                <p className="text-haven-muted">
                   Booked: {format(new Date(booking.createdAt), "MMM dd, yyyy")}
                 </p>
               </div>

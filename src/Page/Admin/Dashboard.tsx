@@ -57,7 +57,7 @@ const Dashboard = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Welcome Section Skeleton */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <div className="animate-pulse space-y-4">
             <div className="h-4 bg-white/20 rounded w-32" />
             <div className="h-10 bg-white/20 rounded w-64" />
@@ -68,13 +68,13 @@ const Dashboard = () => {
         {/* Stats Skeleton */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 border border-[#235C47]/10 animate-pulse">
+            <div key={i} className="bg-white rounded-2xl p-6 border border-haven-navy/10 animate-pulse">
               <div className="flex items-center justify-between">
                 <div className="space-y-3 flex-1">
-                  <div className="h-4 bg-[#235C47]/10 rounded w-24" />
-                  <div className="h-8 bg-[#235C47]/10 rounded w-16" />
+                  <div className="h-4 bg-haven-deep/10 rounded w-24" />
+                  <div className="h-8 bg-haven-deep/10 rounded w-16" />
                 </div>
-                <div className="w-14 h-14 bg-[#235C47]/10 rounded-2xl" />
+                <div className="w-14 h-14 bg-haven-deep/10 rounded-2xl" />
               </div>
             </div>
           ))}
@@ -82,8 +82,8 @@ const Dashboard = () => {
 
         {/* Loading indicator */}
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 text-[#235C47] animate-spin" />
-          <span className="ml-3 text-[#235C47]/70">Loading dashboard data...</span>
+          <Loader2 className="w-8 h-8 text-haven-navy animate-spin" />
+          <span className="ml-3 text-haven-muted">Loading dashboard data...</span>
         </div>
       </div>
     );
@@ -94,9 +94,9 @@ const Dashboard = () => {
     return (
       <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
         {/* Welcome Section */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
+        <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
           <h1 className="text-3xl md:text-4xl font-sans font-bold">Dashboard</h1>
-          <p className="text-white/70 mt-2">Haven Estate Admin Panel</p>
+          <p className="text-white/95 mt-2">Haven Estate Admin Panel</p>
         </div>
 
         {/* Error State */}
@@ -149,35 +149,31 @@ const Dashboard = () => {
       icon: Eye,
       trend: "+25%",
       trendUp: true,
-      gradient: "from-[#235C47] to-[#1a4a38]",
-      bgColor: "bg-[#235C47]/5",
-      iconColor: "text-[#235C47]",
+      gradient: "from-haven-action to-haven-navy",
+      bgColor: "bg-haven-deep/5",
+      iconColor: "text-haven-navy",
     },
   ];
 
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       {/* Welcome Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
-        <div className="absolute top-1/2 right-1/4 w-24 h-24 bg-white/5 rounded-full" />
+      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <p className="text-white/70 text-sm font-medium mb-1">{getGreeting()}</p>
+            <p className="text-white/95 text-sm font-medium mb-1">{getGreeting()}</p>
             <h1 className="text-3xl md:text-4xl font-sans font-bold mb-2">
               Welcome back, {user?.name?.split(" ")[0] || "Admin"}!
             </h1>
-            <p className="text-white/70 max-w-xl">
+            <p className="text-white/95 max-w-xl">
               Here&apos;s what&apos;s happening with your properties today.
             </p>
           </div>
           <div className="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
             <BarChart3 className="w-5 h-5 text-white/80" />
             <div>
-              <p className="text-xs text-white/60">Today&apos;s Date</p>
+              <p className="text-xs text-white/90">Today&apos;s Date</p>
               <p className="text-sm font-semibold text-white">
                 {new Date().toLocaleDateString("en-US", {
                   weekday: "long",
@@ -197,12 +193,12 @@ const Dashboard = () => {
           return (
             <div
               key={index}
-              className="group relative bg-white rounded-2xl p-6 border border-[#235C47]/10 hover:shadow-lg hover:shadow-[#235C47]/5 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+              className="group relative bg-white rounded-2xl p-6 border border-haven-navy/10 hover:shadow-lg hover:shadow-haven-navy/5 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-[#235C47]/60 font-medium mb-1">{stat.title}</p>
-                  <p className="text-3xl font-bold text-[#235C47]">
+                  <p className="text-sm text-haven-muted font-medium mb-1">{stat.title}</p>
+                  <p className="text-3xl font-bold text-haven-navy">
                     {typeof stat.value === "number" && stat.value >= 1000
                       ? `${(stat.value / 1000).toFixed(1)}k`
                       : stat.value}
@@ -212,7 +208,7 @@ const Dashboard = () => {
                     <span className={`text-sm font-medium ${stat.trendUp ? "text-green-500" : "text-red-500"}`}>
                       {stat.trend}
                     </span>
-                    <span className="text-xs text-[#235C47]/40">vs last month</span>
+                    <span className="text-xs text-haven-navy/40">vs last month</span>
                   </div>
                 </div>
                 <div className={`p-4 rounded-2xl ${stat.bgColor}`}>
@@ -230,13 +226,13 @@ const Dashboard = () => {
       {/* Two-column layout for Top Properties and Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Activity */}
-        <Card className="border border-[#235C47]/10 bg-white rounded-2xl overflow-hidden shadow-none">
-          <CardHeader className="border-b border-[#235C47]/10 bg-[#F9F7F6]">
+        <Card className="border border-haven-navy/10 bg-white rounded-2xl overflow-hidden shadow-none">
+          <CardHeader className="border-b border-haven-navy/10 bg-haven-mist">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#235C47]/10 rounded-xl">
-                <Activity className="w-5 h-5 text-[#235C47]" />
+              <div className="p-2 bg-haven-deep/10 rounded-xl">
+                <Activity className="w-5 h-5 text-haven-navy" />
               </div>
-              <CardTitle className="text-xl font-sans text-[#235C47]">
+              <CardTitle className="text-xl font-sans text-haven-navy">
                 Recent Activity
               </CardTitle>
             </div>
@@ -246,24 +242,24 @@ const Dashboard = () => {
               {recentActivity?.slice(0, 5).map((activity: any) => (
                 <div
                   key={activity.id}
-                  className="flex items-start gap-4 p-4 bg-[#F9F7F6] rounded-xl hover:bg-[#235C47]/5 transition-colors"
+                  className="flex items-start gap-4 p-4 bg-haven-mist rounded-xl hover:bg-haven-deep/5 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#235C47]/10 flex items-center justify-center flex-shrink-0">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#235C47]" />
+                  <div className="w-10 h-10 rounded-xl bg-haven-deep/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-2.5 h-2.5 rounded-full bg-haven-action" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-semibold text-[#235C47]">
+                        <p className="font-semibold text-haven-navy">
                           {activity.action}
                         </p>
-                        <p className="text-sm text-[#235C47]/60 mt-0.5 line-clamp-1">
+                        <p className="text-sm text-haven-muted mt-0.5 line-clamp-1">
                           {activity.details}
                         </p>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <p className="text-xs font-medium text-[#235C47]/50">{activity.user}</p>
-                        <div className="flex items-center gap-1 text-xs text-[#235C47]/40 mt-0.5">
+                        <p className="text-xs font-medium text-haven-muted">{activity.user}</p>
+                        <div className="flex items-center gap-1 text-xs text-haven-navy/40 mt-0.5">
                           <Clock className="w-3 h-3" />
                           {new Date(activity.timestamp).toLocaleDateString("en-US", {
                             month: "short",
@@ -276,7 +272,7 @@ const Dashboard = () => {
                 </div>
               ))}
               {(!recentActivity || recentActivity.length === 0) && (
-                <div className="text-center py-8 text-[#235C47]/50">
+                <div className="text-center py-8 text-haven-muted">
                   No recent activity
                 </div>
               )}
@@ -285,13 +281,13 @@ const Dashboard = () => {
         </Card>
 
         {/* Top Properties by Views */}
-        <Card className="border border-[#235C47]/10 bg-white rounded-2xl overflow-hidden shadow-none">
-          <CardHeader className="border-b border-[#235C47]/10 bg-[#F9F7F6]">
+        <Card className="border border-haven-navy/10 bg-white rounded-2xl overflow-hidden shadow-none">
+          <CardHeader className="border-b border-haven-navy/10 bg-haven-mist">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#235C47]/10 rounded-xl">
-                <Eye className="w-5 h-5 text-[#235C47]" />
+              <div className="p-2 bg-haven-deep/10 rounded-xl">
+                <Eye className="w-5 h-5 text-haven-navy" />
               </div>
-              <CardTitle className="text-xl font-sans text-[#235C47]">
+              <CardTitle className="text-xl font-sans text-haven-navy">
                 Top Properties by Views
               </CardTitle>
             </div>
@@ -301,7 +297,7 @@ const Dashboard = () => {
               {topProperties?.slice(0, 5).map((property: any, index: number) => (
                 <div
                   key={property._id}
-                  className="flex items-center gap-4 p-3 bg-[#F9F7F6] rounded-xl hover:bg-[#235C47]/5 transition-colors"
+                  className="flex items-center gap-4 p-3 bg-haven-mist rounded-xl hover:bg-haven-deep/5 transition-colors"
                 >
                   <div className="relative">
                     <Image
@@ -311,31 +307,31 @@ const Dashboard = () => {
                       width={64}
                       height={64}
                     />
-                    <div className="absolute -top-2 -left-2 w-6 h-6 bg-[#235C47] rounded-lg flex items-center justify-center text-white text-xs font-bold">
+                    <div className="absolute -top-2 -left-2 w-6 h-6 bg-haven-action rounded-lg flex items-center justify-center text-white text-xs font-bold">
                       {index + 1}
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[#235C47] truncate">
+                    <p className="font-semibold text-haven-navy truncate">
                       {property.title}
                     </p>
-                    <p className="text-sm text-[#235C47]/60 truncate">
+                    <p className="text-sm text-haven-muted truncate">
                       {property.location}
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="flex items-center gap-1 text-[#235C47]">
-                      <Eye className="w-4 h-4 text-[#235C47]/50" />
+                    <div className="flex items-center gap-1 text-haven-navy">
+                      <Eye className="w-4 h-4 text-haven-muted" />
                       <p className="text-xl font-bold">
                         {property.numberOfViews || 0}
                       </p>
                     </div>
-                    <p className="text-xs text-[#235C47]/50">views</p>
+                    <p className="text-xs text-haven-muted">views</p>
                   </div>
                 </div>
               ))}
               {(!topProperties || topProperties.length === 0) && (
-                <div className="text-center py-8 text-[#235C47]/50">
+                <div className="text-center py-8 text-haven-muted">
                   No properties data
                 </div>
               )}

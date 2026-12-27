@@ -13,18 +13,18 @@ interface RequestCardProps {
 
 export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardProps) => {
   return (
-    <Card className="border border-[#235C47]/20 bg-[#F9F7F6]">
+    <Card className="border border-haven-navy/20 bg-haven-mist">
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-1">
+            <h3 className="text-xl font-sans font-bold text-haven-navy mb-1">
               {request.propertyTitle}
             </h3>
             <Badge
               className={
                 request.status === "responded"
                   ? "bg-green-500/10 text-green-500 border-green-500/20"
-                  : "bg-[#235C47]/10 text-[#235C47] border border-[#235C47]/20"
+                  : "bg-haven-deep/10 text-haven-navy border border-haven-navy/20"
               }
               variant="outline"
             >
@@ -34,7 +34,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
           <Button
             variant="outline"
             size="sm"
-            className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10"
+            className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10"
             aria-label="Delete request"
             onClick={() => onDelete(request.id)}
           >
@@ -44,16 +44,16 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="font-medium text-[#235C47]">Client Information</p>
-            <div className="space-y-1 text-sm text-[#235C47]/70">
-              <p className="font-medium text-[#235C47]">
+            <p className="font-medium text-haven-navy">Client Information</p>
+            <div className="space-y-1 text-sm text-haven-muted">
+              <p className="font-medium text-haven-navy">
                 {request.userName}
               </p>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
                 <a
                   href={`mailto:${request.userEmail}`}
-                  className="hover:text-[#235C47]"
+                  className="hover:text-haven-navy"
                 >
                   {request.userEmail}
                 </a>
@@ -62,7 +62,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
                 <Phone className="w-4 h-4" />
                 <a
                   href={`tel:${request.userPhone}`}
-                  className="hover:text-[#235C47]"
+                  className="hover:text-haven-navy"
                 >
                   {request.userPhone}
                 </a>
@@ -71,11 +71,11 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
           </div>
 
           <div className="space-y-2">
-            <p className="font-medium text-[#235C47]">Message</p>
-            <p className="text-sm text-[#235C47]/70 bg-white/50 p-4 rounded-lg">
+            <p className="font-medium text-haven-navy">Message</p>
+            <p className="text-sm text-haven-muted bg-white/50 p-4 rounded-lg">
               {request.message}
             </p>
-            <p className="text-xs text-[#235C47]/70">
+            <p className="text-xs text-haven-muted">
               Received: {format(new Date(request.createdAt), 'MMM dd, yyyy')}
             </p>
           </div>
@@ -83,7 +83,7 @@ export const RequestCard = ({ request, onStatusChange, onDelete }: RequestCardPr
           {(request.status === "pending" || request.status === "read") && (
             <Button
               size="sm"
-              className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+              className="bg-haven-action text-white hover:bg-haven-deep/90"
               onClick={() =>
                 onStatusChange(request.id, "responded")
               }

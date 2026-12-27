@@ -5,20 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[#235C47] focus-visible:ring-offset-2",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-glass-blue focus-visible:ring-offset-2",
   {
     variants: {
       variant: {
-        default: "bg-gradient-to-r from-[#235C47] to-[#1a4a38] text-white shadow-lg hover:shadow-[#235C47]/30 hover:from-[#1a4a38] hover:to-[#235C47]",
+        default: "bg-haven-action hover:bg-haven-navy text-white",
         destructive:
           "bg-red-500 text-white shadow-lg hover:bg-red-600 hover:shadow-red-500/30",
         outline:
-          "border-2 border-[#235C47]/20 bg-transparent text-[#235C47] hover:bg-[#235C47] hover:text-white hover:border-[#235C47]",
+          "border-2 border-haven-navy/20 bg-transparent text-haven-navy hover:bg-haven-action hover:text-white hover:border-haven-action",
         secondary:
-          "bg-[#F9F7F6] text-[#235C47] shadow-sm hover:bg-[#235C47]/10",
+          "bg-haven-mist text-haven-navy shadow-sm hover:bg-haven-deep/10",
         ghost:
-          "text-[#235C47] hover:bg-[#235C47]/10",
-        link: "text-[#235C47] underline-offset-4 hover:underline",
+          "text-haven-navy hover:bg-haven-deep/10",
+        link: "text-haven-navy underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-5 py-2",

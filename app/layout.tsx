@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import ReduxProvider from "@/src/Provider/ReduxProvider";
 import { GlobalLoginToast } from "@/src/components/GlobalLoginToast";
@@ -9,12 +8,6 @@ import {
   WebsiteJsonLd,
   LocalBusinessJsonLd,
 } from "@/src/components/SEO/JsonLd";
-
-const spaceGrotest = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://haven-estate.vercel.app";
@@ -169,19 +162,13 @@ export default function RootLayout({
       <head>
         <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#007CDB" />
         {/* Preconnect to external domains for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <link rel="preconnect" href="https://haven-server.vercel.app" />
 
         {/* DNS Prefetch for third-party resources */}
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
-      <body className={`${spaceGrotest.className} ${spaceGrotest.variable} antialiased`}>
+      <body className="antialiased">
         {/* JSON-LD Structured Data for SEO */}
         <OrganizationJsonLd />
         <WebsiteJsonLd />

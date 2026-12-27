@@ -14,7 +14,7 @@ export const BookingStatusBadge = ({ status }: BookingStatusBadgeProps) => {
       case "cancelled":
         return "bg-red-500/10 text-red-500 border-red-500/20";
       default:
-        return "bg-[#235C47]/10 text-[#235C47] border border-[#235C47]/20";
+        return "bg-haven-deep/10 text-haven-navy border border-haven-navy/20";
     }
   };
 

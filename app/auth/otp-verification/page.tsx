@@ -139,19 +139,19 @@ const OTPVerificationPage = () => {
     <div className="w-full">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
           <ShieldCheck className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-sans font-bold text-[#235C47]">
+        <h2 className="text-3xl font-sans font-bold text-haven-navy">
           Verify Your Email
         </h2>
-        <p className="mt-2 text-[#235C47]/60">
+        <p className="mt-2 text-haven-muted">
           Enter the 6-digit code sent to
         </p>
         {email && (
-          <div className="flex items-center justify-center gap-2 mt-2 p-2 bg-[#235C47]/5 rounded-lg">
-            <Mail className="w-4 h-4 text-[#235C47]" />
-            <span className="font-medium text-[#235C47] text-sm">{email}</span>
+          <div className="flex items-center justify-center gap-2 mt-2 p-2 bg-haven-deep/5 rounded-lg">
+            <Mail className="w-4 h-4 text-haven-navy" />
+            <span className="font-medium text-haven-navy text-sm">{email}</span>
           </div>
         )}
       </div>
@@ -187,13 +187,13 @@ const OTPVerificationPage = () => {
                   border-2 rounded-xl bg-white
                   transition-all duration-300
                   ${digit
-                    ? "border-[#235C47] bg-[#235C47]/5"
-                    : "border-[#235C47]/20"
+                    ? "border-haven-action bg-haven-deep/5"
+                    : "border-haven-navy/20"
                   }
-                  focus:outline-none focus:border-[#235C47] focus:ring-2 focus:ring-[#235C47]/20
-                  hover:border-[#235C47]/40
+                  focus:outline-none focus:border-glass-blue focus:ring-2 focus:ring-glass-blue/20
+                  hover:border-haven-navy/40
                   disabled:opacity-50 disabled:cursor-not-allowed
-                  text-[#235C47]
+                  text-haven-navy
                 `}
                 disabled={isVerifying}
               />
@@ -203,11 +203,11 @@ const OTPVerificationPage = () => {
           {/* Timer and Resend */}
           <div className="text-center">
             {timeLeft > 0 ? (
-              <div className="flex items-center justify-center gap-2 text-[#235C47]/60">
-                <div className="w-2 h-2 rounded-full bg-[#235C47]/40 animate-pulse" />
+              <div className="flex items-center justify-center gap-2 text-haven-muted">
+                <div className="w-2 h-2 rounded-full bg-haven-deep/40 animate-pulse" />
                 <p className="text-sm">
                   Resend code in{" "}
-                  <span className="font-semibold text-[#235C47] tabular-nums">
+                  <span className="font-semibold text-haven-navy tabular-nums">
                     {formatTime(timeLeft)}
                   </span>
                 </p>
@@ -221,8 +221,8 @@ const OTPVerificationPage = () => {
                   inline-flex items-center gap-2 text-sm font-semibold
                   transition-all duration-300
                   ${isResending
-                    ? "text-[#235C47]/40 cursor-not-allowed"
-                    : "text-[#235C47] hover:text-[#1a4a38] hover:underline"
+                    ? "text-haven-navy/40 cursor-not-allowed"
+                    : "text-haven-navy hover:text-haven-navy hover:underline"
                   }
                 `}
               >
@@ -251,10 +251,10 @@ const OTPVerificationPage = () => {
             flex items-center justify-center gap-2
             transition-all duration-300
             ${isVerifying || !isOtpComplete
-              ? "bg-[#235C47]/50 cursor-not-allowed"
-              : "bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-[1.02] active:scale-[0.98]"
+              ? "bg-haven-deep/50 cursor-not-allowed"
+              : "bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 hover:scale-[1.02] active:scale-[0.98]"
             }
-            focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-offset-2
+            focus:outline-none focus:ring-2 focus:ring-glass-blue focus:ring-offset-2
           `}
         >
           {isVerifying ? (
@@ -274,14 +274,14 @@ const OTPVerificationPage = () => {
       {/* Divider */}
       <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#235C47]/10"></div>
+          <div className="w-full border-t border-haven-navy/10"></div>
         </div>
       </div>
 
       {/* Back to sign up */}
       <button
         onClick={() => router.push("/auth/signup")}
-        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-[#235C47] border-2 border-[#235C47]/20 hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300 group"
+        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-haven-navy border-2 border-haven-navy/20 hover:bg-haven-action hover:text-white hover:border-haven-action transition-all duration-300 group"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
         Back to Sign Up

@@ -70,19 +70,22 @@ export default function PropertyCard({ property }: { property: Property }) {
             )}
           </div>
           {!!property.features?.length && (
-            <p className="truncate">{property.features.slice(0, 3).join(" · ")}</p>
+            <p className="truncate">
+              {property.features.slice(0, 3).join(" · ")}
+              {property.features.length > 3 && " +" + (property.features.length - 3)}
+            </p>
           )}
         </div>
         <span className={styles.detailLink}>
           View details <ArrowUpRight size={18} />
         </span>
       </Link>
-<Favorite property={property} />
+      <Favorite property={property} />
     </article>
   );
 }
 
-export function Favorite({property,className}: {property:Property;className?:string}) {
+export function Favorite({ property, className }: { property: Property; className?: string }) {
   const key = "haven:favorite:" + property._id;
   const saved = useSyncExternalStore(
     subscribe,
@@ -95,21 +98,23 @@ export function Favorite({property,className}: {property:Property;className?:str
     },
     () => false,
   );
-return (      <button className={className}
-        type="button"
-        aria-pressed={saved}
-        aria-label={`Save ${property.title} on this device`}
-        onClick={() => {
-          try {
-            if (saved) localStorage.removeItem(key);
-            else localStorage.setItem(key, "true");
-            window.dispatchEvent(new Event("haven-favorites-change"));
-          } catch {
-            toast.error("Couldn’t update saved properties. Check your browser’s storage settings.");
-          }
-        }}
-      >
-        <Heart size={19} fill={saved ? "currentColor" : "none"} />
-      </button>
-);
+  return (
+    <button
+      className={className}
+      type="button"
+      aria-pressed={saved}
+      aria-label={`Save ${property.title} on this device`}
+      onClick={() => {
+        try {
+          if (saved) localStorage.removeItem(key);
+          else localStorage.setItem(key, "true");
+          window.dispatchEvent(new Event("haven-favorites-change"));
+        } catch {
+          toast.error("Couldn’t update saved properties. Check your browser’s storage settings.");
+        }
+      }}
+    >
+      <Heart size={19} fill={saved ? "currentColor" : "none"} />
+    </button>
+  );
 }

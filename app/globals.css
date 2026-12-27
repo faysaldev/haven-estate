@@ -6,10 +6,10 @@
 /* Haven Estate Brand Colors */
 :root {
   /* Brand Colors */
-  --haven-primary: #235C47;
-  --haven-primary-dark: #1a4a38;
-  --haven-primary-light: #2d7a5e;
-  --haven-secondary: #F9F7F6;
+  --haven-primary: var(--color-haven-action);
+  --haven-primary-dark: var(--color-haven-navy);
+  --haven-primary-light: var(--color-glass-blue);
+  --haven-secondary: var(--color-haven-mist);
   --haven-white: #FFFFFF;
 
   /* System Colors */
@@ -20,7 +20,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: var(--color-haven-action);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -50,8 +50,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-space-grotesk);
-  --font-mono: var(--font-space-grotesk);
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -87,12 +87,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
@@ -156,11 +150,11 @@ body {
 
 /* Card Shadow */
 .card-shadow {
-  box-shadow: 0 4px 20px rgba(35, 92, 71, 0.08);
+  box-shadow: 0 4px 20px rgba(16, 47, 80, 0.08);
 }
 
 .card-shadow-hover {
-  box-shadow: 0 8px 30px rgba(35, 92, 71, 0.15);
+  box-shadow: 0 8px 30px rgba(16, 47, 80, 0.15);
 }
 
 /* ===== KEYFRAME ANIMATIONS ===== */
@@ -278,10 +272,10 @@ body {
 /* Pulse Glow Animation */
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(35, 92, 71, 0.4);
+    box-shadow: 0 0 0 0 rgba(16, 47, 80, 0.4);
   }
   50% {
-    box-shadow: 0 0 20px 10px rgba(35, 92, 71, 0);
+    box-shadow: 0 0 20px 10px rgba(16, 47, 80, 0);
   }
 }
 
@@ -407,7 +401,7 @@ body {
 }
 .hover-lift:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(35, 92, 71, 0.15);
+  box-shadow: 0 20px 40px rgba(16, 47, 80, 0.15);
 }
 
 /* Glow Effect */
@@ -415,7 +409,7 @@ body {
   @apply transition-all duration-300;
 }
 .hover-glow:hover {
-  box-shadow: 0 0 30px rgba(35, 92, 71, 0.3);
+  box-shadow: 0 0 30px rgba(16, 47, 80, 0.3);
 }
 
 /* Scale Effect */
@@ -440,15 +434,15 @@ body {
 /* ===== GRADIENT BACKGROUNDS ===== */
 
 .gradient-primary {
-  background: linear-gradient(135deg, #235C47 0%, #1a4a38 100%);
+  background: linear-gradient(135deg, var(--color-haven-action) 0%, var(--color-haven-navy) 100%);
 }
 
 .gradient-overlay {
-  background: linear-gradient(180deg, rgba(35, 92, 71, 0.8) 0%, rgba(35, 92, 71, 0.4) 50%, transparent 100%);
+  background: linear-gradient(180deg, rgba(16, 47, 80, 0.8) 0%, rgba(16, 47, 80, 0.4) 50%, transparent 100%);
 }
 
 .gradient-hero {
-  background: linear-gradient(135deg, rgba(35, 92, 71, 0.9) 0%, rgba(35, 92, 71, 0.7) 50%, rgba(35, 92, 71, 0.5) 100%);
+  background: linear-gradient(135deg, rgba(16, 47, 80, 0.9) 0%, rgba(16, 47, 80, 0.7) 50%, rgba(16, 47, 80, 0.5) 100%);
 }
 
 /* ===== GLASS MORPHISM ===== */
@@ -461,10 +455,10 @@ body {
 }
 
 .glass-dark {
-  background: rgba(35, 92, 71, 0.1);
+  background: rgba(16, 47, 80, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(35, 92, 71, 0.2);
+  border: 1px solid rgba(16, 47, 80, 0.2);
 }
 
 /* ===== SCROLL REVEAL ===== */
@@ -483,7 +477,7 @@ body {
 /* ===== TEXT GRADIENT ===== */
 
 .text-gradient {
-  background: linear-gradient(135deg, #235C47 0%, #2d7a5e 100%);
+  background: linear-gradient(135deg, var(--color-haven-action) 0%, var(--color-glass-blue) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -542,7 +536,7 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #235C47;
+  background-color: var(--color-haven-action);
   transition: width 0.3s ease;
 }
 
@@ -553,7 +547,7 @@ body {
 /* ===== LOADING SKELETON ===== */
 
 .skeleton {
-  background: linear-gradient(90deg, #F9F7F6 25%, #e8e5e3 50%, #F9F7F6 75%);
+  background: linear-gradient(90deg, var(--color-haven-mist) 25%, #e8e5e3 50%, var(--color-haven-mist) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -566,29 +560,29 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F9F7F6;
+  background: var(--color-haven-mist);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #235C47;
+  background: var(--color-haven-action);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1a4a38;
+  background: var(--color-haven-navy);
 }
 
 /* ===== SELECTION STYLING ===== */
 
 ::selection {
-  background-color: #235C47;
+  background-color: var(--color-haven-action);
   color: #FFFFFF;
 }
 
 /* ===== FOCUS VISIBLE ===== */
 
 .focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-[#235C47] focus-visible:ring-offset-2;
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-glass-blue focus-visible:ring-offset-2;
 }
 
 /* ===== RESPONSIVE TYPOGRAPHY ===== */
@@ -620,6 +614,9 @@ body {
 }
 
 @theme {
+  --color-haven-mist: #f3f6f8;
+  --color-haven-muted: #536373;
+  --color-haven-action: #0073cc;
   --color-glass-blue: #007cdb;
   --color-haven-navy: #102f50;
   --color-haven-deep: #005fa9;
@@ -628,4 +625,100 @@ body {
 @keyframes haven-intro {
   0%, 55% { opacity: 1; }
   100% { opacity: 0; visibility: hidden; }
+}
+
+/* Shared public pages */
+.haven-wrap {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.haven-title {
+  font-size: clamp(3.25rem, 6.6vw, 8rem);
+  letter-spacing: -.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.haven-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  border: 1px solid #ced9e1;
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+  font-size: .9375rem;
+  background: white;
+  color: var(--color-haven-navy);
+  cursor: pointer;
+}
+.haven-choice:hover { background: var(--color-haven-mist) }
+.haven-choice:is([aria-current="page"],[aria-pressed="true"]) {
+  border-color: transparent;
+  background: var(--color-haven-action);
+  color: white;
+}
+.haven-choice:disabled { opacity:.45; cursor:default }
+.haven-empty {
+  min-height: 40vh;
+  display: grid;
+  gap: 1rem;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  background: var(--color-haven-mist);
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+.haven-field {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+  color: var(--color-haven-navy);
+  font-size: .9375rem;
+}
+.haven-field :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ced9e1;
+  border-radius: 1rem;
+  padding: .9rem 1rem;
+  font-size: 1rem;
+}
+.haven-field :is(input,textarea)::placeholder { color: var(--color-haven-muted) }
+.haven-auth h2, .haven-dashboard h1 {
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+.haven-auth button[type="submit"] { border-radius: 999px }
+.haven-dashboard, .haven-auth, body.antialiased {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.haven-dashboard main :is(h2,h3) { letter-spacing: -.035em; font-weight: 500 }
+.haven-dashboard main .shadow-lg { box-shadow: 0 4px 18px #102f5009 }
+.haven-dashboard main .rounded-2xl { border-radius: 1.5rem }
+@media(max-width: 480px) {
+  .haven-choice {font-size: .875rem; padding-inline:.75rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .haven-dashboard *, .haven-auth *, [data-slot="dialog-content"], [data-slot="dialog-overlay"] {
+    animation: none !important;
+    transition:none !important;
+  }
+}
+
+.haven-banner {
+  background: linear-gradient(95deg, #082b51f5 0%, #005fa9e8 50%, #102f5073), url("/home/balconies.webp") right 48% / cover;
+  overflow-wrap: anywhere;
+}
+.haven-banner h1 { text-wrap: balance }
+@media (max-width: 639px) {
+  .haven-banner .p-4.bg-white\/10 { display:none }
+  .haven-dashboard .haven-banner h1 { font-size: 1.85rem }
+}
+@media (max-width: 360px) {
+ .haven-choice { font-size: .8125rem; padding-inline:.55rem }
 }

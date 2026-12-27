@@ -1,358 +1,172 @@
 "use client";
-import Navbar from "@/src/components/Common/Navbar";
-import Footer from "@/src/components/Common/Footer";
-import { Button } from "@/src/components/ui/button";
-import { Input } from "@/src/components/ui/input";
-import { Textarea } from "@/src/components/ui/textarea";
-import { Label } from "@/src/components/ui/label";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  Send,
-  MessageSquare,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import { useSendingContactPageInfoMutation } from "@/src/redux/features/Buyer/buyers";
 import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
+import { ArrowUpRight, Clock, MapPin, Mail, Phone, Plus } from "lucide-react";
+import { useSendingContactPageInfoMutation } from "@/src/redux/features/Buyer/buyers";
+import PublicPage from "@/src/components/Common/PublicPage";
+import styles from "@/src/components/home/home.module.css";
 
-const Contact = () => {
-  const [sendContactInfo, { isLoading }] = useSendingContactPageInfoMutation();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+const faqs = [
+  {
+    question: "How do I schedule a property viewing?",
+    answer:
+      "You can schedule a viewing by clicking the 'Schedule Viewing' button on any property page or by contacting us directly.",
+  },
+  {
+    question: "What documents do I need to buy a property?",
+    answer:
+      "Typically, you'll need valid ID, proof of income, and bank statements. Our agents will guide you through the specific requirements.",
+  },
+  {
+    question: "Do you offer financing options?",
+    answer:
+      "Yes, we work with multiple financial institutions to offer competitive financing options. Contact us for more details.",
+  },
+];
 
-  const handleSubmit = async (e: React.FormEvent) => {
+const info = [
+  { icon: Phone, label: "Call us", text: "+880 1646-177169", href: "tel:+8801646177169" },
+  {
+    icon: Mail,
+    label: "Email us",
+    text: "faysalworkspace@gmail.com",
+    href: "mailto:faysalworkspace@gmail.com",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    text: "Dhaka, Bangladesh",
+    href: "https://www.google.com/maps/search/?api=1&query=Dhaka%2C%20Bangladesh",
+  },
+  { icon: Clock, label: "Office hours", text: "Mon–Fri, 9 am – 6 pm", href: "#message" },
+];
+
+export default function Contact() {
+  const [send, { isLoading }] = useSendingContactPageInfoMutation();
+  const [feedback, setFeedback] = useState("");
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
+    const form = e.currentTarget;
+    setFeedback("");
     try {
-      const result = await sendContactInfo(formData);
-
-      if ("data" in result) {
-        toast.success("Message sent! We'll get back to you soon.");
-        setFormData({ name: "", email: "", phone: "", message: "" });
-      } else {
-        toast.error("Failed to send message. Please try again.");
-      }
-    } catch (error) {
-      console.error("Error sending contact info:", error);
-      toast.error("Failed to send message. Please try again.");
+      await send(Object.fromEntries(new FormData(form))).unwrap();
+      form.reset();
+      setFeedback("Message sent. We’ll reply by email within 24 hours.");
+    } catch {
+      setFeedback("We couldn’t send your message. Please try again or email us directly.");
     }
-  };
-
-  const contactInfo = [
-    {
-      icon: MapPin,
-      title: "Visit Us",
-      content: "Dhaka, Bangladesh",
-      action: "Get Directions",
-      href: "#",
-    },
-    {
-      icon: Phone,
-      title: "Call Us",
-      content: "+880 1646-177169",
-      action: "Call Now",
-      href: "tel:+8801646177169",
-    },
-    {
-      icon: Mail,
-      title: "Email Us",
-      content: "faysalworkspace@gmail.com",
-      action: "Send Email",
-      href: "mailto:faysalworkspace@gmail.com",
-    },
-    {
-      icon: Clock,
-      title: "Working Hours",
-      content: "Mon - Fri: 9:00 AM - 6:00 PM",
-      action: "Schedule Meeting",
-      href: "#",
-    },
-  ];
-
-  const faqs = [
-    {
-      question: "How do I schedule a property viewing?",
-      answer:
-        "You can schedule a viewing by clicking the 'Schedule Viewing' button on any property page or by contacting us directly.",
-    },
-    {
-      question: "What documents do I need to buy a property?",
-      answer:
-        "Typically, you'll need valid ID, proof of income, and bank statements. Our agents will guide you through the specific requirements.",
-    },
-    {
-      question: "Do you offer financing options?",
-      answer:
-        "Yes, we work with multiple financial institutions to offer competitive financing options. Contact us for more details.",
-    },
-  ];
-
+  }
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-
-      <main className="flex-1 pt-20">
-        {/* Hero Section */}
-        <section className="relative py-24 bg-gradient-to-br from-[#235C47] via-[#1a4a38] to-[#235C47] text-white overflow-hidden">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-white rounded-full -translate-x-1/3 translate-y-1/3" />
+    <PublicPage>
+      <section className="haven-wrap grid items-stretch gap-9 pt-3 pb-14 lg:grid-cols-2 lg:gap-[6vw] lg:pb-24">
+        <div className="relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-3xl bg-haven-navy p-7 text-white sm:p-12 lg:min-h-[600px]">
+          <Image
+            src="/home/tower.webp"
+            fill
+            preload
+            alt=""
+            sizes="(max-width:1024px) 92vw, 46vw"
+            className="-z-20 object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#061e37]/95 via-haven-navy/35 to-transparent" />
+          <h1 className="haven-title">Get in touch</h1>
+          <p className="mt-5 max-w-sm text-lg leading-snug text-balance">
+            Ask about a listing, arrange a visit or tell us what you’re looking for in a home.
+          </p>
+        </div>
+        <form className="grid content-center gap-5 lg:py-10" onSubmit={submit}>
+          <div>
+            <h2>Send us a message</h2>
+            <p className="mt-3 text-base text-haven-muted">
+              Our team in Dhaka will reply within 24 hours.
+            </p>
           </div>
-
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-6 border border-white/20 animate-fade-in-down">
-                Contact Us
-              </span>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-sans font-bold mb-6 animate-fade-in-up">
-                Get in Touch
-              </h1>
-              <p className="text-xl text-white/80 max-w-2xl mx-auto animate-fade-in-up animation-delay-200">
-                Have questions? We{`'`}re here to help you find your dream
-                property. Reach out and let{`'`}s start the conversation.
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="haven-field">
+              Full name
+              <input
+                autoComplete="name"
+                name="name"
+                maxLength={120}
+                required
+                placeholder="Your name"
+              />
+            </label>
+            <label className="haven-field">
+              Phone number (optional)
+              <input autoComplete="tel" name="phone" type="tel" maxLength={40} placeholder="+880" />
+            </label>
+          </div>
+          <label className="haven-field">
+            Email address
+            <input
+              autoComplete="email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+            />
+          </label>
+          <label className="haven-field">
+            Your message
+            <textarea
+              id="message"
+              className="scroll-mt-28"
+              name="message"
+              rows={5}
+              required
+              maxLength={5000}
+              placeholder="How can we help?"
+            />
+          </label>
+          <button disabled={isLoading} className={styles.button}>
+            {isLoading ? "Sending…" : "Send message"}
+            <ArrowUpRight size={18} />
+          </button>
+          <p role="status" className="text-base text-haven-deep empty:hidden">
+            {feedback}
+          </p>
+        </form>
+      </section>
+      <div className="bg-haven-mist">
+        <div className="haven-wrap grid gap-8 py-12 sm:grid-cols-2 xl:grid-cols-4">
+          {info.map(({ icon: Icon, label, href, text }) => (
+            <a href={href} key={label} className="group">
+              <Icon size={25} strokeWidth={1.6} className="mb-5 text-haven-deep" />
+              <p className="text-sm text-haven-muted">{label}</p>
+              <p className="mt-2 inline-flex max-w-full items-center gap-2 tracking-tight wrap-anywhere group-hover:underline">
+                {text}
+                <ArrowUpRight className="shrink-0" size={16} />
               </p>
-            </div>
+            </a>
+          ))}
+        </div>
+      </div>
+      <section className={styles.section + " grid gap-10 lg:grid-cols-[2fr_3fr]"}>
+        <div>
+          <h2>Frequently asked questions</h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/listings" className={styles.button}>
+              Browse properties
+            </Link>
+            <Link href="/about" className={styles.label}>
+              About us
+            </Link>
           </div>
-        </section>
-
-        {/* Contact Info Cards */}
-        <section className="py-16 bg-white">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 -mt-32 relative z-20">
-              {contactInfo.map((item, index) => (
-                <div
-                  key={index}
-                  className="group bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-[#235C47]/10"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="w-14 h-14 rounded-xl bg-[#235C47]/10 flex items-center justify-center mb-4 group-hover:bg-[#235C47] transition-colors duration-300">
-                    <item.icon className="w-6 h-6 text-[#235C47] group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-[#235C47] mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#235C47]/70 mb-4">{item.content}</p>
-                  <a
-                    href={item.href}
-                    className="inline-flex items-center text-[#235C47] font-medium text-sm hover:gap-2 transition-all duration-300 group/link"
-                  >
-                    {item.action}
-                    <ArrowRight className="w-4 h-4 ml-1 opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300" />
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Form & Map */}
-        <section className="py-24 bg-[#F9F7F6]">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-              {/* Contact Form */}
-              <div className="animate-fade-in-left">
-                <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#235C47]/10 flex items-center justify-center">
-                      <MessageSquare className="w-6 h-6 text-[#235C47]" />
-                    </div>
-                    <div>
-                      <h2 className="text-2xl font-sans font-bold text-[#235C47]">
-                        Send us a Message
-                      </h2>
-                      <p className="text-sm text-[#235C47]/60">
-                        We{`'`}ll respond within 24 hours
-                      </p>
-                    </div>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label
-                          htmlFor="name"
-                          className="text-sm font-semibold text-[#235C47]"
-                        >
-                          Full Name
-                        </Label>
-                        <Input
-                          id="name"
-                          type="text"
-                          placeholder="John Doe"
-                          value={formData.name}
-                          onChange={(e) =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          required
-                          className="h-12 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]/20 rounded-xl"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label
-                          htmlFor="email"
-                          className="text-sm font-semibold text-[#235C47]"
-                        >
-                          Email Address
-                        </Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          placeholder="john@example.com"
-                          value={formData.email}
-                          onChange={(e) =>
-                            setFormData({ ...formData, email: e.target.value })
-                          }
-                          required
-                          className="h-12 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]/20 rounded-xl"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="phone"
-                        className="text-sm font-semibold text-[#235C47]"
-                      >
-                        Phone Number
-                      </Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder="+1 (555) 123-4567"
-                        value={formData.phone}
-                        onChange={(e) =>
-                          setFormData({ ...formData, phone: e.target.value })
-                        }
-                        className="h-12 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]/20 rounded-xl"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="message"
-                        className="text-sm font-semibold text-[#235C47]"
-                      >
-                        Your Message
-                      </Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Tell us about your property requirements..."
-                        value={formData.message}
-                        onChange={(e) =>
-                          setFormData({ ...formData, message: e.target.value })
-                        }
-                        required
-                        className="min-h-[150px] border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]/20 rounded-xl resize-none"
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="w-full h-14 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:from-[#1a4a38] hover:to-[#235C47] text-white rounded-xl shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300 group"
-                      disabled={isLoading}
-                    >
-                      {isLoading ? (
-                        <>
-                          <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Message
-                          <Send className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-                        </>
-                      )}
-                    </Button>
-                  </form>
-                </div>
-              </div>
-
-              {/* FAQs */}
-              <div className="space-y-8 animate-fade-in-right">
-                <div>
-                  <span className="inline-block px-4 py-1.5 bg-[#235C47]/10 text-[#235C47] rounded-full text-sm font-medium mb-4">
-                    FAQ
-                  </span>
-                  <h2 className="text-3xl font-sans font-bold text-[#235C47] mb-4">
-                    Frequently Asked Questions
-                  </h2>
-                  <p className="text-[#235C47]/70">
-                    Find quick answers to common questions about our services
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  {faqs.map((faq, index) => (
-                    <div
-                      key={index}
-                      className="bg-white p-6 rounded-2xl shadow-lg border border-[#235C47]/10 hover:shadow-xl transition-shadow duration-300"
-                    >
-                      <h3 className="font-semibold text-[#235C47] mb-2 flex items-start gap-2">
-                        <CheckCircle2 className="w-5 h-5 text-[#235C47] flex-shrink-0 mt-0.5" />
-                        {faq.question}
-                      </h3>
-                      <p className="text-[#235C47]/70 ml-7">{faq.answer}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Additional CTA */}
-                <div className="bg-gradient-to-br from-[#235C47] to-[#1a4a38] p-8 rounded-2xl text-white">
-                  <h3 className="text-xl font-sans font-bold mb-2">
-                    Can{`'`}t find what you{`'`}re looking for?
-                  </h3>
-                  <p className="text-white/80 mb-4">
-                    Browse our property listings or schedule a consultation with
-                    one of our experts.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Link
-                      href="/listings"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-[#235C47] rounded-xl font-semibold hover:bg-[#F9F7F6] transition-colors"
-                    >
-                      Browse Properties
-                    </Link>
-                    <Link
-                      href="/about"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 text-white border border-white/20 rounded-xl font-semibold hover:bg-white/20 transition-colors"
-                    >
-                      About Us
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Map Section */}
-        <section className="h-96 bg-[#235C47]/10 relative">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin className="w-16 h-16 text-[#235C47]/30 mx-auto mb-4" />
-              <p className="text-[#235C47]/50 text-lg">
-                Interactive map would be displayed here
-              </p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+        </div>
+        <div className="divide-y divide-haven-navy/15 border-y border-haven-navy/15">
+          {faqs.map(({ question, answer }) => (
+            <details key={question} className="group py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl tracking-tight">
+                {question}
+                <Plus className="shrink-0 text-haven-deep group-open:rotate-45" />
+              </summary>
+              <p className="mt-4 max-w-prose text-haven-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </PublicPage>
   );
-};
-
-export default Contact;
+}

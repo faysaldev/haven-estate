@@ -103,7 +103,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({
           <button
             type="button"
             onClick={onBackToSignIn}
-            className="font-medium cursor-pointer text-[#235C47] hover:text-[#1a4a38] focus:outline-none"
+            className="font-medium cursor-pointer text-haven-navy hover:text-haven-navy focus:outline-none"
           >
             Sign In
           </button>

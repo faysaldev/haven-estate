@@ -90,6 +90,24 @@ test("production frontend with an isolated API", async t => {
     assert.match(html, /src="\/home\/residence\.webp"/);
   });
 
+  await t.test("public pages share navigation, search and footer links", async () => {
+    for (const path of ["/about", "/contact", "/privacy-policy", "/terms-conditions"]) {
+      const page = await fetch(new URL(path, base));
+      assert.equal(page.status, 200, path);
+      const html = await page.text();
+      assert.match(html, /aria-label="Search properties"/);
+      for (const href of ["/", "/listings", "/#services", "/auth/signin", "/auth/signup", "/listings?status=rent"]) {
+        assert.ok(html.includes('href="' + href + '"'), path + " → " + href);
+      }
+      if (path === "/contact") {
+        for (const field of ["name", "email", "phone", "message"]) {
+          assert.ok(html.includes('name="' + field + '"'), field);
+        }
+        assert.match(html, /href="tel:\+8801646177169"/);
+      }
+    }
+  });
+
   await t.test("listing metadata reads the published listing without counting a view", async () => {
     const page = await fetch(new URL("/listings/" + listingId, base));
     assert.equal(page.status, 200);

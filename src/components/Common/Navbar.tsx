@@ -18,9 +18,9 @@ const navigation = [
   ["Services", "#services"],
 ];
 
-export default function Navbar({overlay=false}: {overlay?: boolean}) {
- const path=usePathname();
- const home = path==="/";
+export default function Navbar({ overlay = false }: { overlay?: boolean }) {
+  const path = usePathname();
+  const home = path === "/";
   const user = useSelector(selectCurrentUser);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -63,7 +63,8 @@ export default function Navbar({overlay=false}: {overlay?: boolean}) {
   return (
     <header
       ref={header}
-      className={styles.header} data-interior={!overlay}
+      className={styles.header}
+      data-interior={!overlay}
       data-solid={solid}
       onKeyDown={(e) => {
         if (menu && e.key === "Escape") {
@@ -73,16 +74,22 @@ export default function Navbar({overlay=false}: {overlay?: boolean}) {
       }}
     >
       <div className={styles.bar}>
-        <Link href={home ? "#home":"/"} onClick={() => setMenu(false)}>
+        <Link href={home ? "#home" : "/"} onClick={() => setMenu(false)}>
           <BrandLogo inverted={!solid} className="w-40 lg:w-44" />
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           {navigation.map(([name, href]) => (
-            <Link key={href} aria-current={path===href?"page":undefined} href={href.startsWith("#")&&!home?"/"+href:href}>
+            <Link
+              key={href}
+              aria-current={path === href ? "page" : undefined}
+              href={href.startsWith("#") && !home ? "/" + href : href}
+            >
               {name}
             </Link>
           ))}
-          <Link href="/contact" aria-current={path==="/contact"?"page":undefined}>Contact</Link>
+          <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>
+            Contact
+          </Link>
         </nav>
         <div className="flex items-center gap-2 lg:gap-4">
           <Dialog
@@ -100,8 +107,8 @@ export default function Navbar({overlay=false}: {overlay?: boolean}) {
               className="border-none bg-white p-6 text-haven-navy sm:max-w-xl sm:p-8"
             >
               <DialogTitle className="mb-2 text-2xl">Find a property</DialogTitle>
-              <PropertySearch onSubmit={()=>setSearch(false)} />
-              <CategoryLinks onSelect={()=>setSearch(false)}/>
+              <PropertySearch onSubmit={() => setSearch(false)} />
+              <CategoryLinks onSelect={() => setSearch(false)} />
             </DialogContent>
           </Dialog>
           <div className={styles.account}>{account}</div>
@@ -126,15 +133,20 @@ export default function Navbar({overlay=false}: {overlay?: boolean}) {
           onClick={() => setMenu(false)}
         >
           {navigation.map(([name, href]) => (
-            <Link key={href} aria-current={path===href?"page":undefined} href={href.startsWith("#")&&!home?"/"+href:href}>
+            <Link
+              key={href}
+              aria-current={path === href ? "page" : undefined}
+              href={href.startsWith("#") && !home ? "/" + href : href}
+            >
               {name}
             </Link>
           ))}
-          <Link href="/contact" aria-current={path==="/contact"?"page":undefined}>Contact</Link>
+          <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>
+            Contact
+          </Link>
           {account}
         </nav>
       )}
     </header>
   );
 }
-

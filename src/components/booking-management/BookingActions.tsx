@@ -18,16 +18,16 @@ export const BookingActions = ({
     <div className="mt-6 pt-4 border-t border-gray-100 flex gap-3 justify-end">
       <Button
         variant="outline"
-        className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
+        className="border-haven-action text-haven-navy hover:bg-haven-deep/10"
         onClick={() => onStatusChange(bookingId, "cancelled")}
       >
         Cancel Booking
       </Button>
       {awaitingPayment ? (
-        <span className="self-center text-sm text-[#235C47]">Awaiting payment</span>
+        <span className="self-center text-sm text-haven-navy">Awaiting payment</span>
       ) : (
         <Button
-          className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+          className="bg-haven-action text-white hover:bg-haven-deep/90"
           onClick={() => onStatusChange(bookingId, "confirmed")}
         >
           Confirm Booking

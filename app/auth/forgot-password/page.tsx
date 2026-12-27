@@ -83,19 +83,19 @@ const ForgotPasswordPage = () => {
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 mb-6 animate-[scaleIn_0.3s_ease-out]">
           <CheckCircle className="w-10 h-10 text-green-500" />
         </div>
-        <h2 className="text-2xl font-sans font-bold text-[#235C47] mb-2">Check Your Email</h2>
-        <p className="text-[#235C47] mb-6">
+        <h2 className="text-2xl font-sans font-bold text-haven-navy mb-2">Check Your Email</h2>
+        <p className="text-haven-navy mb-6">
           If your account is verified, a code will arrive at
-          <span className="block font-semibold text-[#235C47] mt-1">{formData.email}</span>
+          <span className="block font-semibold text-haven-navy mt-1">{formData.email}</span>
         </p>
         <form onSubmit={handleReset} className="space-y-4 text-left mb-4">
-          <label className="block text-[#235C47]">
+          <label className="block text-haven-navy">
             Six-digit code (valid for 5 minutes)
             <input className="mt-2 block w-full rounded-xl border p-3" value={code}
               onChange={event => setCode(event.target.value)} autoComplete="one-time-code"
               required inputMode="numeric" maxLength={6} pattern="[0-9]{6}" />
           </label>
-          <label className="block text-[#235C47]">
+          <label className="block text-haven-navy">
             New password
             <input type="password" autoComplete="new-password" required minLength={8}
               pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" aria-describedby="password-rule"
@@ -103,20 +103,20 @@ const ForgotPasswordPage = () => {
               onChange={event => setPassword(event.target.value)} />
           </label>
           <p id="password-rule" className="text-sm">Use at least 8 characters, including a letter and a number.</p>
-          <button type="submit" disabled={saving} className="w-full rounded-xl p-3 bg-[#235C47] text-white font-semibold">
+          <button type="submit" disabled={saving} className="w-full rounded-xl p-3 bg-haven-action text-white font-semibold">
             {saving ? "Updating…" : "Reset password"}
           </button>
         </form>
         <div className="space-y-3">
           <button
             onClick={() => { setIsSuccess(false); setCode(""); setPassword(""); }}
-            className="w-full py-3 px-6 rounded-xl font-semibold text-[#235C47] border-2 border-[#235C47]/20 hover:bg-[#235C47]/5 transition-all duration-300"
+            className="w-full py-3 px-6 rounded-xl font-semibold text-haven-navy border-2 border-haven-navy/20 hover:bg-haven-deep/5 transition-all duration-300"
           >
             Request a new code
           </button>
           <button
             onClick={() => router.push("/auth/signin")}
-            className="w-full py-3 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 transition-all duration-300"
+            className="w-full py-3 px-6 rounded-xl font-semibold text-white bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 transition-all duration-300"
           >
             Back to Sign In
           </button>
@@ -129,11 +129,11 @@ const ForgotPasswordPage = () => {
     <div className="w-full">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#235C47] to-[#1a4a38] mb-4 shadow-lg shadow-[#235C47]/20">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
           <KeyRound className="w-7 h-7 text-white" />
         </div>
-        <h2 className="text-3xl font-sans font-bold text-[#235C47]">Reset Password</h2>
-        <p className="mt-2 text-[#235C47]/60">
+        <h2 className="text-3xl font-sans font-bold text-haven-navy">Reset Password</h2>
+        <p className="mt-2 text-haven-muted">
           Enter your email and we&apos;ll send you a reset code
         </p>
       </div>
@@ -161,10 +161,10 @@ const ForgotPasswordPage = () => {
             flex items-center justify-center gap-2
             transition-all duration-300
             ${isLoading
-              ? "bg-[#235C47]/50 cursor-not-allowed"
-              : "bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 hover:scale-[1.02] active:scale-[0.98]"
+              ? "bg-haven-deep/50 cursor-not-allowed"
+              : "bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 hover:scale-[1.02] active:scale-[0.98]"
             }
-            focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:ring-offset-2
+            focus:outline-none focus:ring-2 focus:ring-glass-blue focus:ring-offset-2
           `}
         >
           {isLoading ? (
@@ -184,14 +184,14 @@ const ForgotPasswordPage = () => {
       {/* Divider */}
       <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#235C47]/10"></div>
+          <div className="w-full border-t border-haven-navy/10"></div>
         </div>
       </div>
 
       {/* Back to sign in */}
       <button
         onClick={() => router.push("/auth/signin")}
-        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-[#235C47] border-2 border-[#235C47]/20 hover:bg-[#235C47] hover:text-white hover:border-[#235C47] transition-all duration-300 group"
+        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-haven-navy border-2 border-haven-navy/20 hover:bg-haven-action hover:text-white hover:border-haven-action transition-all duration-300 group"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
         Back to Sign In

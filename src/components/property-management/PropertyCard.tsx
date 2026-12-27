@@ -16,9 +16,9 @@ export const PropertyCard = ({
 }: PropertyCardProps) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-all duration-200 hover:shadow-md">
-      <div className="p-6">
-        <div className="flex gap-6">
-          <div className="relative w-48 h-32 flex-shrink-0">
+      <div className="p-4 sm:p-6">
+        <div className="flex flex-col gap-5 sm:flex-row">
+          <div className="relative w-full h-48 sm:w-48 sm:h-32 flex-shrink-0">
             <Image
               src={property.images?.[0] || property.image || "/cta.jpg"}
               alt={property.title}
@@ -27,19 +27,20 @@ export const PropertyCard = ({
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
           </div>
-          <div className="flex-1 space-y-3">
-            <div className="flex justify-between items-start">
+          <div className="min-w-0 flex-1 space-y-3 wrap-anywhere">
+            <div className="flex flex-wrap justify-between items-start gap-2">
               <div>
-                <h3 className="text-xl font-sans font-bold text-[#235C47]">
+                <h3 className="text-xl font-sans font-bold text-haven-navy">
                   {property.title}
                 </h3>
-                <p className="text-[#235C47]/70">{property.location}</p>
+                <p className="text-haven-muted">{property.location}</p>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10"
+                  className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10"
+                  aria-label={"Edit " + property.title}
                   onClick={() => onEdit(property)}
                 >
                   <Pencil className="w-4 h-4" />
@@ -47,24 +48,25 @@ export const PropertyCard = ({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10"
+                  className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10"
+                  aria-label={"Delete " + property.title}
                   onClick={() => onDelete(property._id)}
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>
               </div>
             </div>
-            <p className="text-2xl font-bold text-[#235C47]">
+            <p className="text-2xl font-bold text-haven-navy">
               ${property.price.toLocaleString()}
               {property.status === "rent" ? "/month" : ""}
             </p>
-            <div className="flex flex-wrap gap-4 text-sm text-[#235C47]/70">
+            <div className="flex flex-wrap gap-4 text-sm text-haven-muted">
               <span>{property.bedrooms} beds</span>
               <span>{property.bathrooms} baths</span>
               <span>{property.area} sq ft</span>
               <span className="capitalize">{property.type}</span>
             </div>
-            <div className="flex items-center gap-2 text-sm text-[#235C47]/70">
+            <div className="flex items-center gap-2 text-sm text-haven-muted">
               <Eye className="w-4 h-4" />
               <span>{property.views ?? 0} views</span>
             </div>

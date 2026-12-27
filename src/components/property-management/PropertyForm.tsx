@@ -203,48 +203,48 @@ export const PropertyForm = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Title *</Label>
+            <Label className="text-haven-navy">Title *</Label>
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+              className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Price *</Label>
+            <Label className="text-haven-navy">Price *</Label>
             <Input
               type="number"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+              className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Location *</Label>
+            <Label className="text-haven-navy">Location *</Label>
             <Input
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+              className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Type</Label>
+            <Label className="text-haven-navy">Type</Label>
             <Select
               value={type}
               onValueChange={(
                 value: "house" | "apartment" | "condo" | "land"
               ) => setType(value)}
             >
-              <SelectTrigger className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]">
+              <SelectTrigger className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-white border-[#235C47]/20">
+              <SelectContent className="bg-white border-haven-navy/20">
                 <SelectItem value="house">House</SelectItem>
                 <SelectItem value="apartment">Apartment</SelectItem>
                 <SelectItem value="condo">Condo</SelectItem>
@@ -256,15 +256,15 @@ export const PropertyForm = ({
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Status</Label>
+            <Label className="text-haven-navy">Status</Label>
             <Select
               value={status}
               onValueChange={(value: "sale" | "rent") => setStatus(value)}
             >
-              <SelectTrigger className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]">
+              <SelectTrigger className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-white border-[#235C47]/20">
+              <SelectContent className="bg-white border-haven-navy/20">
                 <SelectItem value="sale">For Sale</SelectItem>
                 <SelectItem value="rent">For Rent</SelectItem>
               </SelectContent>
@@ -272,45 +272,45 @@ export const PropertyForm = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Area (sq ft) *</Label>
+            <Label className="text-haven-navy">Area (sq ft) *</Label>
             <Input
               type="number"
               value={area}
               onChange={(e) => setArea(e.target.value)}
-              className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+              className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-[#235C47]">Bedrooms</Label>
+              <Label className="text-haven-navy">Bedrooms</Label>
               <Input
                 type="number"
                 value={bedrooms}
                 onChange={(e) => setBedrooms(e.target.value)}
-                className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+                className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[#235C47]">Bathrooms</Label>
+              <Label className="text-haven-navy">Bathrooms</Label>
               <Input
                 type="number"
                 value={bathrooms}
                 onChange={(e) => setBathrooms(e.target.value)}
-                className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+                className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#235C47]">Property Images (Max 8) *</Label>
+            <Label className="text-haven-navy">Property Images (Max 8) *</Label>
             <div
-              className="border-2 border-dashed border-[#235C47]/30 rounded-lg p-6 text-center cursor-pointer bg-[#F9F7F6]/30 hover:bg-[#F9F7F6]/50 transition-colors"
+              className="border-2 border-dashed border-haven-navy/30 rounded-lg p-6 text-center cursor-pointer bg-haven-mist/30 hover:bg-haven-mist/50 transition-colors"
               onClick={triggerFileInput}
             >
-              <p className="text-[#235C47]/70 mb-1">Click to upload images</p>
-              <p className="text-[#235C47]/50 text-sm">
+              <p className="text-haven-muted mb-1">Click to upload images</p>
+              <p className="text-haven-muted text-sm">
                 JPG, PNG (Max 8 files)
               </p>
             </div>
@@ -329,7 +329,7 @@ export const PropertyForm = ({
       {/* Image previews */}
       {imagePreviews.length > 0 && (
         <div className="space-y-4">
-          <Label className="text-[#235C47]">Selected Images</Label>
+          <Label className="text-haven-navy">Selected Images</Label>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {imagePreviews.map((preview, index) => (
               <div key={index} className="relative group">
@@ -344,7 +344,7 @@ export const PropertyForm = ({
                       : preview // For API image paths
                   }
                   alt={`Preview ${index + 1}`}
-                  className="w-full h-32 object-cover rounded-lg border border-[#235C47]/20"
+                  className="w-full h-32 object-cover rounded-lg border border-haven-navy/20"
                 />
                 <button
                   type="button"
@@ -360,30 +360,30 @@ export const PropertyForm = ({
       )}
 
       <div className="space-y-2">
-        <Label className="text-[#235C47]">Description *</Label>
+        <Label className="text-haven-navy">Description *</Label>
         <Textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] min-h-[100px]"
+          className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue min-h-[100px]"
           required
         />
       </div>
 
       <div className="space-y-2">
-        <Label className="text-[#235C47]">
+        <Label className="text-haven-navy">
           Features (press Enter to add) *
         </Label>
-        <div className="flex flex-wrap gap-2 mb-2 min-h-[40px] p-2 border border-[#235C47]/20 rounded-md">
+        <div className="flex flex-wrap gap-2 mb-2 min-h-[40px] p-2 border border-haven-navy/20 rounded-md">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="flex items-center gap-1 bg-[#235C47] text-white px-3 py-1 rounded-full text-sm"
+              className="flex items-center gap-1 bg-haven-action text-white px-3 py-1 rounded-full text-sm"
             >
               <span>{feature}</span>
               <button
                 type="button"
                 onClick={() => removeFeature(index)}
-                className="text-white hover:text-[#F9F7F6]"
+                className="text-white hover:text-haven-mist"
               >
                 <XIcon className="h-4 w-4" />
               </button>
@@ -395,17 +395,17 @@ export const PropertyForm = ({
           onChange={(e) => setFeatureInput(e.target.value)}
           onKeyDown={handleFeatureKeyDown}
           placeholder="Type a feature and press Enter..."
-          className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]"
+          className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue"
         />
       </div>
 
       <div className="space-y-2">
-        <Label className="text-[#235C47]">Agent *</Label>
+        <Label className="text-haven-navy">Agent *</Label>
         <Select value={selectedAgentId} onValueChange={setSelectedAgentId}>
-          <SelectTrigger className="border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47]">
+          <SelectTrigger className="border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue">
             <SelectValue placeholder="Select an agent" />
           </SelectTrigger>
-          <SelectContent className="bg-white border-[#235C47]/20">
+          <SelectContent className="bg-white border-haven-navy/20">
             {allAgents.map((agent) => (
               <SelectItem key={agent._id} value={agent._id}>
                 {agent.name} - {agent.email?.trim()}
@@ -419,7 +419,7 @@ export const PropertyForm = ({
         <Button
           type="button"
           variant="outline"
-          className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
+          className="border-haven-action text-haven-navy hover:bg-haven-deep/10"
           onClick={onCancel}
         >
           Cancel
@@ -427,7 +427,7 @@ export const PropertyForm = ({
         <Button
           type="submit"
           disabled={creating || updating}
-          className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+          className="bg-haven-action text-white hover:bg-haven-deep/90"
         >
           {isEditing ? "Update Property" : "Add Property"}
         </Button>

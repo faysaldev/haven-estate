@@ -10,7 +10,7 @@ export function PageControls({ page, totalPages, onChange }: PageControlsProps) 
   if (totalPages <= 1 && page === 1) return null;
 
   return (
-    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-3 text-sm text-[#235C47]">
+    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-3 text-sm text-haven-navy">
       <Button variant="outline" disabled={page === 1} onClick={() => onChange(page - 1)}>
         Previous
       </Button>

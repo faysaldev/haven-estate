@@ -1,7 +1,7 @@
 .page {
   --gutter: clamp(24px, 4vw, 100px);
   --line: #dfe6eb;
-  --muted: #536373;
+  --homepage-muted: var(--color-haven-muted);
   color: #101f2c;
   background: white;
   font-family: "Helvetica Neue", Arial, sans-serif;
@@ -70,7 +70,7 @@
 }
 .button,
 .header[data-solid="true"] .join {
-  background: color-mix(in srgb, var(--color-glass-blue) 93%, black);
+  background: var(--color-haven-action);
   color: white;
 }
 .film {
@@ -469,7 +469,7 @@
 }
 .about > div > p {
   margin-block: 24px 36px;
-  color: var(--muted);
+  color: var(--homepage-muted);
   max-width: 30em;
 }
 .categories {
@@ -639,7 +639,7 @@
   aspect-ratio: 1.5;
 }
 .photo p {
-  color: var(--muted);
+  color: var(--homepage-muted);
   font-size: 15px;
 }
 .photo img {
@@ -676,7 +676,7 @@
   flex-direction: column;
   gap: 8px;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--homepage-muted);
 }
 .details h3,
 .details strong {
@@ -794,7 +794,7 @@
 }
 .columns a,
 .columns p {
-  color: var(--muted);
+  color: var(--homepage-muted);
   overflow-wrap: anywhere;
   max-width: 100%;
 }

@@ -62,7 +62,7 @@ const SignInForm: React.FC<SignInFormProps> = ({
           <button
             type="button"
             onClick={onSwitchToSignUp}
-            className="font-medium cursor-pointer text-[#235C47] hover:text-[#1a4a38] focus:outline-none"
+            className="font-medium cursor-pointer text-haven-navy hover:text-haven-navy focus:outline-none"
           >
             Sign Up
           </button>
@@ -72,7 +72,7 @@ const SignInForm: React.FC<SignInFormProps> = ({
           <button
             type="button"
             onClick={onForgotPassword}
-            className="font-medium cursor-pointer text-[#235C47] hover:text-[#1a4a38] focus:outline-none"
+            className="font-medium cursor-pointer text-haven-navy hover:text-haven-navy focus:outline-none"
           >
             Reset Password
           </button>

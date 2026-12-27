@@ -30,7 +30,7 @@ export const ViewingCard = ({
       case "Cancelled":
         return "bg-red-500/10 text-red-500 border-red-500/20";
       default:
-        return "bg-[#235C47]/10 text-[#235C47] border border-[#235C47]/20";
+        return "bg-haven-deep/10 text-haven-navy border border-haven-navy/20";
     }
   };
 
@@ -40,11 +40,11 @@ export const ViewingCard = ({
   };
 
   return (
-    <Card className="border border-[#235C47]/20 bg-[#F9F7F6]">
+    <Card className="border border-haven-navy/20 bg-haven-mist">
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h3 className="text-xl font-sans font-bold text-[#235C47] mb-1">
+            <h3 className="text-xl font-sans font-bold text-haven-navy mb-1">
               {viewing.propertyTitle}
             </h3>
             <Badge className={getStatusColor(viewing.status)} variant="outline">
@@ -54,7 +54,7 @@ export const ViewingCard = ({
           <Button
             variant="outline"
             size="sm"
-            className="border-[#235C47]/20 text-[#235C47] hover:bg-[#235C47]/10"
+            className="border-haven-navy/20 text-haven-navy hover:bg-haven-deep/10"
             onClick={() => setShowDeleteModal(true)}
           >
             <Trash2 className="w-4 h-4" />
@@ -63,14 +63,14 @@ export const ViewingCard = ({
 
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <div className="space-y-2">
-            <p className="font-medium text-[#235C47]">Client Information</p>
-            <div className="space-y-1 text-sm text-[#235C47]/70">
-              <p className="font-medium text-[#235C47]">{viewing.userName}</p>
+            <p className="font-medium text-haven-navy">Client Information</p>
+            <div className="space-y-1 text-sm text-haven-muted">
+              <p className="font-medium text-haven-navy">{viewing.userName}</p>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
                 <a
                   href={`mailto:${viewing.userEmail}`}
-                  className="hover:text-[#235C47]"
+                  className="hover:text-haven-navy"
                 >
                   {viewing.userEmail}
                 </a>
@@ -79,7 +79,7 @@ export const ViewingCard = ({
                 <Phone className="w-4 h-4" />
                 <a
                   href={`tel:${viewing.userPhone}`}
-                  className="hover:text-[#235C47]"
+                  className="hover:text-haven-navy"
                 >
                   {viewing.userPhone}
                 </a>
@@ -88,8 +88,8 @@ export const ViewingCard = ({
           </div>
 
           <div className="space-y-2">
-            <p className="font-medium text-[#235C47]">Viewing Details</p>
-            <div className="space-y-1 text-sm text-[#235C47]/70">
+            <p className="font-medium text-haven-navy">Viewing Details</p>
+            <div className="space-y-1 text-sm text-haven-muted">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 <span>
@@ -108,7 +108,7 @@ export const ViewingCard = ({
           <div className="flex gap-2 cursor-pointer">
             <Button
               size="sm"
-              className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+              className="bg-haven-action text-white hover:bg-haven-deep/90"
               onClick={() => onStatusChange(viewing.id, "Completed")}
             >
               Completed
@@ -116,7 +116,7 @@ export const ViewingCard = ({
             <Button
               variant="outline"
               size="sm"
-              className="border-[#235C47] text-[#235C47] hover:bg-[#235C47]/10"
+              className="border-haven-action text-haven-navy hover:bg-haven-deep/10"
               onClick={() => onStatusChange(viewing.id, "Cancelled")}
             >
               Cancel
@@ -128,10 +128,10 @@ export const ViewingCard = ({
         {showDeleteModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-              <h3 className="text-lg font-semibold text-[#235C47] mb-2">
+              <h3 className="text-lg font-semibold text-haven-navy mb-2">
                 Confirm Deletion
               </h3>
-              <p className="text-[#235C47]/70 mb-6">
+              <p className="text-haven-muted mb-6">
                 Are you sure you want to delete this viewing for {`"`}
                 {viewing.propertyTitle}
                 {`"`}? This action cannot be undone.
@@ -139,13 +139,13 @@ export const ViewingCard = ({
               <div className="flex justify-end gap-3">
                 <Button
                   variant="outline"
-                  className="border-[#235C47] text-[#235C47] hover:bg-[#F9F7F6]"
+                  className="border-haven-action text-haven-navy hover:bg-haven-mist"
                   onClick={() => setShowDeleteModal(false)}
                 >
                   Cancel
                 </Button>
                 <Button
-                  className="bg-[#235C47] text-white hover:bg-[#235C47]/90"
+                  className="bg-haven-action text-white hover:bg-haven-deep/90"
                   onClick={handleDelete}
                 >
                   Delete

@@ -32,12 +32,12 @@ const BuyerLayout = ({ children }: BuyerLayoutProps) => {
   return (
     <div className="min-h-screen bg-white flex">
       {/* Sidebar */}
-      <aside className="w-64 border-r border-[#235C47]/20 bg-[#F9F7F6] fixed h-full">
-        <div className="p-6 border-b border-[#235C47]/20">
+      <aside className="w-64 border-r border-haven-navy/20 bg-haven-mist fixed h-full">
+        <div className="p-6 border-b border-haven-navy/20">
           <Link href="/" className="inline-flex shrink-0 items-center">
             <BrandLogo className="w-44" />
           </Link>
-          <p className="text-sm text-[#235C47]/70 mt-1">Admin Panel</p>
+          <p className="text-sm text-haven-muted mt-1">Admin Panel</p>
         </div>
 
         <nav className="p-4 space-y-2">
@@ -52,8 +52,8 @@ const BuyerLayout = ({ children }: BuyerLayoutProps) => {
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
                   isActive
-                    ? "bg-[#235C47] text-white"
-                    : "text-[#235C47]/70 hover:bg-[#235C47]/10 hover:text-[#235C47]"
+                    ? "bg-haven-action text-white"
+                    : "text-haven-muted hover:bg-haven-deep/10 hover:text-haven-navy"
                 )}
               >
                 <Icon className="w-5 h-5" />

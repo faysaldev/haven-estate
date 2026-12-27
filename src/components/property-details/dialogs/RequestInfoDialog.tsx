@@ -20,11 +20,8 @@ interface RequestInfoDialogProps {
   trigger: React.ReactNode;
 }
 
-export const RequestInfoDialog = ({
-  property,
-  trigger,
-}: RequestInfoDialogProps) => {
-  const [createRequestInfo] = useCreateRequestViewingMutation();
+export const RequestInfoDialog = ({ property, trigger }: RequestInfoDialogProps) => {
+  const [createRequestInfo, { isLoading }] = useCreateRequestViewingMutation();
   const showLoginToast = useAppSelector((state) => state.auth.showLoginToast);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -71,23 +68,26 @@ export const RequestInfoDialog = ({
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-md bg-white border-[#235C47]/20">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[90dvh] overflow-y-auto rounded-3xl border-0 bg-white text-haven-navy sm:max-w-md"
+      >
         <DialogHeader>
-          <DialogTitle className="text-2xl font-sans text-[#235C47]">
+          <DialogTitle className="text-2xl font-sans text-haven-navy">
             Request Information
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="info-name" className="text-[#235C47]">
+            <Label htmlFor="info-name" className="text-haven-navy">
               Full Name
             </Label>
             <div className="relative">
-              <User className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <User className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="info-name"
                 name="name"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your full name"
                 required
               />
@@ -95,16 +95,16 @@ export const RequestInfoDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="info-email" className="text-[#235C47]">
+            <Label htmlFor="info-email" className="text-haven-navy">
               Email
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Mail className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="info-email"
                 name="email"
                 type="email"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your email"
                 required
               />
@@ -112,15 +112,15 @@ export const RequestInfoDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="info-phone" className="text-[#235C47]">
+            <Label htmlFor="info-phone" className="text-haven-navy">
               Phone Number
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <Phone className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Input
                 id="info-phone"
                 name="phone"
-                className="pl-10 border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your phone number"
                 required
               />
@@ -128,15 +128,15 @@ export const RequestInfoDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-[#235C47]">
+            <Label htmlFor="message" className="text-haven-navy">
               Message
             </Label>
             <div className="relative">
-              <MessageSquare className="absolute left-3 top-3 w-4 h-4 text-[#235C47]/60" />
+              <MessageSquare className="absolute left-3 top-3 w-4 h-4 text-haven-muted" />
               <Textarea
                 id="message"
                 name="message"
-                className="pl-10 min-h-[100px] border-[#235C47]/20 focus:border-[#235C47] focus:ring-[#235C47] bg-[#F9F7F6]"
+                className="pl-10 min-h-[100px] border-haven-navy/20 focus:border-glass-blue focus:ring-glass-blue bg-haven-mist"
                 placeholder="Enter your message"
                 required
               />
@@ -145,9 +145,10 @@ export const RequestInfoDialog = ({
 
           <Button
             type="submit"
-            className="w-full bg-[#235C47] hover:bg-[#235C47]/90 text-white mt-4"
+            disabled={isLoading}
+            className="w-full bg-haven-action hover:bg-haven-deep/90 text-white mt-4"
           >
-            Send Request
+            {isLoading ? "Sending…" : "Send Request"}
           </Button>
         </form>
       </DialogContent>

@@ -38,14 +38,14 @@ const FormInput: React.FC<FormInputProps> = ({
     <div className="space-y-2">
       <label
         htmlFor={id}
-        className="block text-sm font-semibold text-[#235C47] transition-colors duration-200"
+        className="block text-sm font-semibold text-haven-navy transition-colors duration-200"
       >
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       <div className="relative group">
         {/* Optional icon */}
         {icon && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#235C47]/50 group-focus-within:text-[#235C47] transition-colors duration-200">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-haven-muted group-focus-within:text-haven-navy transition-colors duration-200">
             {icon}
           </div>
         )}
@@ -63,14 +63,14 @@ const FormInput: React.FC<FormInputProps> = ({
             ${icon ? "pl-12" : ""}
             ${showPasswordToggle && isPasswordType ? "pr-12" : ""}
             bg-white border-2 rounded-xl
-            text-[#235C47] placeholder:text-[#235C47]/40
+            text-haven-navy placeholder:text-haven-navy/40
             transition-all duration-300 ease-out
             ${error
               ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-              : "border-[#235C47]/20 focus:border-[#235C47] focus:ring-2 focus:ring-[#235C47]/20"
+              : "border-haven-navy/20 focus:border-glass-blue focus:ring-2 focus:ring-glass-blue/20"
             }
             focus:outline-none
-            hover:border-[#235C47]/40
+            hover:border-haven-navy/40
           `}
           placeholder={placeholder}
           required={required}
@@ -80,9 +80,9 @@ const FormInput: React.FC<FormInputProps> = ({
         {showPasswordToggle && isPasswordType && (
           <button
             type="button"
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#235C47]/50 hover:text-[#235C47] transition-colors duration-200 focus:outline-none"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-haven-muted hover:text-haven-navy transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-glass-blue"
             onClick={() => setShowPassword(!showPassword)}
-            tabIndex={-1}
+            aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? (
               <EyeOff className="w-5 h-5" />
@@ -95,7 +95,7 @@ const FormInput: React.FC<FormInputProps> = ({
         {/* Focus indicator line */}
         <div
           className={`
-            absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-full
+            absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-haven-action hover:bg-haven-navy rounded-full
             transition-all duration-300 ease-out
             ${isFocused && !error ? "w-full opacity-100" : "w-0 opacity-0"}
           `}

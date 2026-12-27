@@ -32,7 +32,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
         <button
           type="button"
           onClick={onBackToSignIn}
-          className="w-full py-2 px-4 border border-[#235C47] rounded-md shadow-sm text-sm font-medium text-[#235C47] bg-[#F9F7F6] hover:bg-[#e8e4e1] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#235C47]"
+          className="w-full py-2 px-4 border border-haven-action rounded-md shadow-sm text-sm font-medium text-haven-navy bg-haven-mist hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-glass-blue"
         >
           Back to Sign In
         </button>

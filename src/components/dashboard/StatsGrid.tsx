@@ -24,20 +24,20 @@ export const StatsGrid = ({ stats }: StatsGridProps) => {
         return (
           <Card
             key={stat.title}
-            className="border border-[#235C47]/20 bg-[#F9F7F6]"
+            className="border border-haven-navy/20 bg-haven-mist"
           >
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-[#235C47]/70">
+              <CardTitle className="text-sm font-medium text-haven-muted">
                 {stat.title}
               </CardTitle>
-              <Icon className="w-5 h-5 text-[#235C47]" />
+              <Icon className="w-5 h-5 text-haven-navy" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-[#235C47]">
+              <div className="text-3xl font-bold text-haven-navy">
                 {stat.value}
               </div>
-              <p className="text-xs text-[#235C47]/70 mt-1">
-                <span className="text-[#235C47] font-medium">{stat.trend}</span>{" "}
+              <p className="text-xs text-haven-muted mt-1">
+                <span className="text-haven-navy font-medium">{stat.trend}</span>{" "}
                 from last month
               </p>
             </CardContent>

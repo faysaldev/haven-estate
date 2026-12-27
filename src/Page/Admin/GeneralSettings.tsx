@@ -112,16 +112,16 @@ const GeneralSettings = () => {
   };
 
   const agentDialogTrigger = (
-    <Button className="flex items-center gap-2 bg-gradient-to-r from-[#235C47] to-[#1a4a38] hover:shadow-lg hover:shadow-[#235C47]/30 text-white rounded-xl px-6 py-3 h-auto transition-all duration-300">
+    <Button className="flex items-center gap-2 bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 text-white rounded-xl px-6 py-3 h-auto transition-all duration-300">
       <PlusCircle className="w-5 h-5" />
       Add Agent
     </Button>
   );
 
   const agentDialogContent = (
-    <DialogContent className="sm:max-w-[425px] rounded-2xl border border-[#235C47]/10">
-      <DialogHeader className="border-b border-[#235C47]/10 pb-4">
-        <DialogTitle className="text-xl font-sans text-[#235C47]">Add New Agent</DialogTitle>
+    <DialogContent className="sm:max-w-[425px] rounded-2xl border border-haven-navy/10">
+      <DialogHeader className="border-b border-haven-navy/10 pb-4">
+        <DialogTitle className="text-xl font-sans text-haven-navy">Add New Agent</DialogTitle>
       </DialogHeader>
       <AgentForm
         isSaving={isCreatingAgent}
@@ -140,9 +140,7 @@ const GeneralSettings = () => {
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       {/* Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#235C47] to-[#1a4a38] rounded-2xl p-8 text-white">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
+      <div className="haven-banner relative overflow-hidden rounded-2xl p-5 sm:p-8 text-white">
 
         <div className="relative z-10 flex items-center gap-4">
           <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-sm">
@@ -150,30 +148,30 @@ const GeneralSettings = () => {
           </div>
           <div>
             <h1 className="text-3xl md:text-4xl font-sans font-bold">General Settings</h1>
-            <p className="text-white/70 mt-1">Manage site policies and agents</p>
+            <p className="text-white/95 mt-1">Manage site policies and agents</p>
           </div>
         </div>
       </div>
 
       {/* Privacy Policy */}
-      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5">
+      <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5">
         {/* Decorative gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#235C47] via-[#3d8b6e] to-[#235C47] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-haven-action via-glass-blue to-haven-action opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
+        <div className="p-6 border-b border-haven-navy/10 bg-gradient-to-br from-haven-mist to-white">
           <div className="flex items-center gap-4">
             <div className="relative">
-              <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+              <div className="p-3 bg-gradient-to-br from-haven-action to-haven-navy rounded-2xl shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full animate-pulse" />
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-sans font-bold text-[#235C47]">Privacy Policy</h2>
+                <h2 className="text-xl font-sans font-bold text-haven-navy">Privacy Policy</h2>
                 <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-              <p className="text-sm text-[#235C47]/60 mt-0.5">Protect your users with clear privacy guidelines</p>
+              <p className="text-sm text-haven-muted mt-0.5">Protect your users with clear privacy guidelines</p>
             </div>
             <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
@@ -194,24 +192,24 @@ const GeneralSettings = () => {
       </div>
 
       {/* Terms & Conditions */}
-      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5">
+      <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5">
         {/* Decorative gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1a4a38] via-[#235C47] to-[#1a4a38] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-haven-navy via-haven-action to-haven-navy opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
+        <div className="p-6 border-b border-haven-navy/10 bg-gradient-to-br from-haven-mist to-white">
           <div className="flex items-center gap-4">
             <div className="relative">
-              <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+              <div className="p-3 bg-gradient-to-br from-haven-action to-haven-navy rounded-2xl shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
                 <FileText className="w-6 h-6 text-white" />
               </div>
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-pulse" />
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-sans font-bold text-[#235C47]">Terms & Conditions</h2>
+                <h2 className="text-xl font-sans font-bold text-haven-navy">Terms & Conditions</h2>
                 <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-              <p className="text-sm text-[#235C47]/60 mt-0.5">Define the rules for using your platform</p>
+              <p className="text-sm text-haven-muted mt-0.5">Define the rules for using your platform</p>
             </div>
             <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-xl">
               <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
@@ -232,30 +230,30 @@ const GeneralSettings = () => {
       </div>
 
       {/* Agents */}
-      <div className="group relative bg-white rounded-2xl border border-[#235C47]/10 overflow-hidden hover:border-[#235C47]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#235C47]/5 mb-8">
+      <div className="group relative bg-white rounded-2xl border border-haven-navy/10 overflow-hidden hover:border-haven-navy/30 transition-all duration-500 hover:shadow-xl hover:shadow-haven-navy/5 mb-8">
         {/* Decorative gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#235C47] to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-haven-action to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <div className="p-6 border-b border-[#235C47]/10 bg-gradient-to-br from-[#F9F7F6] to-white">
+        <div className="p-6 border-b border-haven-navy/10 bg-gradient-to-br from-haven-mist to-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="relative">
-                <div className="p-3 bg-gradient-to-br from-[#235C47] to-[#1a4a38] rounded-2xl shadow-lg shadow-[#235C47]/20 group-hover:shadow-[#235C47]/40 transition-all duration-300">
+                <div className="p-3 bg-gradient-to-br from-haven-action to-haven-navy rounded-2xl shadow-sm group-hover:shadow-haven-navy/40 transition-all duration-300">
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div className="absolute -top-1 -right-1 w-3 h-3 bg-amber-400 rounded-full animate-pulse" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-xl font-sans font-bold text-[#235C47]">Agents</h2>
+                  <h2 className="text-xl font-sans font-bold text-haven-navy">Agents</h2>
                   <Sparkles className="w-4 h-4 text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <p className="text-sm text-[#235C47]/60 mt-0.5">Manage your property agents</p>
+                <p className="text-sm text-haven-muted mt-0.5">Manage your property agents</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#235C47]/10 to-[#235C47]/5 border border-[#235C47]/20 rounded-xl">
-              <div className="w-2 h-2 bg-[#235C47] rounded-full" />
-              <span className="text-sm font-semibold text-[#235C47]">{agents.length} {agents.length === 1 ? 'agent' : 'agents'}</span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-haven-action/10 to-haven-action/5 border border-haven-navy/20 rounded-xl">
+              <div className="w-2 h-2 bg-haven-action rounded-full" />
+              <span className="text-sm font-semibold text-haven-navy">{agents.length} {agents.length === 1 ? 'agent' : 'agents'}</span>
             </div>
           </div>
         </div>

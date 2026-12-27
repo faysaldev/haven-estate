@@ -26,7 +26,7 @@ export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onName
           value={agentName}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder="Enter agent name"
-          className="bg-[#F9F7F6]"
+          className="bg-haven-mist"
         />
       </div>
       <div className="space-y-2">
@@ -36,7 +36,7 @@ export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onName
           value={agentNumber}
           onChange={(e) => onNumberChange(e.target.value)}
           placeholder="Enter phone number"
-          className="bg-[#F9F7F6]"
+          className="bg-haven-mist"
         />
       </div>
       <div className="space-y-2">
@@ -47,7 +47,7 @@ export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onName
           value={agentEmail}
           onChange={(e) => onEmailChange(e.target.value)}
           placeholder="Enter email address"
-          className="bg-[#F9F7F6]"
+          className="bg-haven-mist"
         />
       </div>
       <div className="flex justify-end space-x-3 pt-2">
@@ -55,13 +55,13 @@ export const AgentForm = ({ isSaving, agentName, agentNumber, agentEmail, onName
           variant="outline"
           disabled={isSaving}
           onClick={onCancel}
-          className="border-[#235C47] text-[#235C47]"
+          className="border-haven-action text-haven-navy"
         >
           Cancel
         </Button>
         <Button
           onClick={onAddAgent}
-          className="bg-[#235C47] hover:bg-[#235C47]/90"
+          className="bg-haven-action hover:bg-haven-deep/90"
           disabled={!isFormValid || isSaving}
         >
           {isSaving ? "Adding…" : "Add Agent"}

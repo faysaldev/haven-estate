@@ -105,7 +105,7 @@ const OTPVerification: React.FC<OTPVerificationProps> = ({
               value={digit}
               onChange={(e) => handleChange(e, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="w-12 h-12 text-center text-2xl border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#235C47] focus:border-[#235C47]"
+              className="w-12 h-12 text-center text-2xl border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-glass-blue focus:border-glass-blue"
             />
           ))}
         </div>
@@ -120,7 +120,7 @@ const OTPVerification: React.FC<OTPVerificationProps> = ({
             <button
               type="button"
               onClick={handleResendOTP}
-              className="text-sm text-[#235C47] hover:text-[#1a4a38] font-medium"
+              className="text-sm text-haven-navy hover:text-haven-navy font-medium"
             >
               Resend Code
             </button>
@@ -138,7 +138,7 @@ const OTPVerification: React.FC<OTPVerificationProps> = ({
             className={`font-medium ${
               timeLeft > 0
                 ? "text-gray-400 cursor-not-allowed"
-                : "text-[#235C47] hover:text-[#1a4a38]"
+                : "text-haven-navy hover:text-haven-navy"
             }`}
           >
             Resend Code
@@ -149,7 +149,7 @@ const OTPVerification: React.FC<OTPVerificationProps> = ({
           <button
             type="button"
             onClick={onBackToSignUp}
-            className="font-medium text-[#235C47] hover:text-[#1a4a38]"
+            className="font-medium text-haven-navy hover:text-haven-navy"
           >
             Sign Up
           </button>
