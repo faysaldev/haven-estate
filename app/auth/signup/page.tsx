@@ -1,11 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import Link from "next/link";
+import styles from "@/src/components/Auth/auth.module.css";
+import { AuthPanel, AuthError, SubmitButton } from "@/src/components/Auth/AuthPanel";
+import { apiError as errorMessage } from "@/src/utils/apiError";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import FormInput from "@/src/components/Auth/FormInput";
 import { useRegisterMutation } from "@/src/redux/features/auth/authApi";
-import { User, Mail, Phone, Lock, ArrowRight, AlertCircle, Loader2, UserPlus } from "lucide-react";
+import { User, Mail, Phone } from "lucide-react";
 
 interface FormData {
   name: string;
@@ -57,7 +60,11 @@ const SignUpPage = () => {
 
     if (!formData.password) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 8 || !/[a-zA-Z]/.test(formData.password) || !/\d/.test(formData.password)) {
+    } else if (
+      formData.password.length < 8 ||
+      !/[a-zA-Z]/.test(formData.password) ||
+      !/\d/.test(formData.password)
+    ) {
       newErrors.password = "Use at least 8 characters, including a letter and a number";
     }
 
@@ -74,6 +81,10 @@ const SignUpPage = () => {
     }
 
     setErrors(newErrors);
+    const first = ["name", "email", "phoneNumber", "password", "confirmPassword"].find(
+      (key) => newErrors[key],
+    );
+    if (first) document.getElementById(first)?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -92,181 +103,116 @@ const SignUpPage = () => {
         }).unwrap();
 
         // Redirect to OTP verification page after successful sign up
-        router.push(
-          "/auth/otp-verification?email=" + encodeURIComponent(formData.email)
-        );
-      } catch (error: any) {
-        console.error("Sign up failed:", error);
-        setApiError(error.data?.error || "An error occurred during sign up");
+        router.push("/auth/otp-verification?email=" + encodeURIComponent(formData.email));
+      } catch (error) {
+        setApiError(errorMessage(error, "Could not create your account. Please try again."));
       }
     }
   };
 
   return (
-    <div className="w-full">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
-          <UserPlus className="w-7 h-7 text-white" />
-        </div>
-        <h1 className="text-3xl font-sans font-bold text-haven-navy">Create Account</h1>
-        <p className="mt-2 text-haven-muted">Join us to find your dream home</p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* API Error */}
-        {apiError && (
-          <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl animate-[fadeIn_0.3s_ease-out]">
-            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-red-600">{apiError}</p>
-          </div>
-        )}
-
+    <AuthPanel
+      title="Create your account"
+      description="Book property visits and keep track of your requests."
+      footer={
+        <>
+          Already have an account? <Link href="/auth/signin">Sign in</Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} method="post" className={styles.signup}>
+        <AuthError message={apiError} />
         <FormInput
           id="name"
           name="name"
           type="text"
+          autoComplete="name"
+          label="Full name"
           value={formData.name}
           onChange={handleInputChange}
-          placeholder="John Doe"
-          label="Full Name"
+          placeholder="Your full name"
           error={errors.name}
           required
-          icon={<User className="w-5 h-5" />}
+          icon={<User size={19} />}
         />
-
         <FormInput
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
+          label="Email address"
           value={formData.email}
           onChange={handleInputChange}
           placeholder="you@example.com"
-          label="Email Address"
           error={errors.email}
           required
-          icon={<Mail className="w-5 h-5" />}
+          icon={<Mail size={19} />}
         />
-
         <FormInput
           id="phoneNumber"
           name="phoneNumber"
           type="tel"
+          autoComplete="tel"
+          label="Phone number"
           value={formData.phoneNumber}
           onChange={handleInputChange}
           placeholder="+880 1XXX-XXXXXX"
-          label="Phone Number"
           error={errors.phoneNumber}
           required
-          icon={<Phone className="w-5 h-5" />}
+          icon={<Phone size={18} />}
         />
-
-        {/* Password fields in a grid on larger screens */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className={styles.passwords}>
           <FormInput
             id="password"
             name="password"
             type="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            placeholder="Min. 6 characters"
+            autoComplete="new-password"
             label="Password"
-            error={errors.password}
+            placeholder="Create password"
             required
             showPasswordToggle
-            icon={<Lock className="w-5 h-5" />}
+            value={formData.password}
+            onChange={handleInputChange}
+            error={errors.password}
+            aria-describedby="password-rule"
           />
-
           <FormInput
             id="confirmPassword"
             name="confirmPassword"
             type="password"
-            value={confirmPassword}
-            onChange={(e) => {
-              setConfirmPassword(e.target.value);
-              if (errors.confirmPassword) {
-                setErrors({
-                  ...errors,
-                  confirmPassword: "",
-                });
-              }
-            }}
-            placeholder="Confirm password"
-            label="Confirm Password"
-            error={errors.confirmPassword}
+            autoComplete="new-password"
+            label="Confirm password"
+            placeholder="Repeat password"
             required
             showPasswordToggle
-            icon={<Lock className="w-5 h-5" />}
+            value={confirmPassword}
+            error={errors.confirmPassword}
+            onChange={(event) => {
+              setConfirmPassword(event.target.value);
+              setErrors({ ...errors, confirmPassword: "" });
+              setApiError(null);
+            }}
           />
         </div>
-
-        {/* Terms notice */}
-        <p className="text-xs text-haven-muted text-center">
+        <p id="password-rule" className={styles.hint}>
+          Use at least 8 characters, including a letter and a number.
+        </p>
+        <SubmitButton loading={isLoading} pending="Creating account…">
+          Create account
+        </SubmitButton>
+        <p className={styles.hint}>
           By creating an account, you agree to our{" "}
-          <span className="text-haven-navy hover:underline cursor-pointer">Terms of Service</span>
-          {" "}and{" "}
-          <span className="text-haven-navy hover:underline cursor-pointer">Privacy Policy</span>
+          <a href="/terms-conditions" target="_blank" rel="noopener">
+            Terms
+          </a>{" "}
+          and{" "}
+          <a href="/privacy-policy" target="_blank" rel="noopener">
+            Privacy Policy
+          </a>
+          .
         </p>
-
-        {/* Submit button */}
-        <button
-          type="submit"
-          disabled={isLoading}
-          className={`
-            w-full py-3.5 px-6 rounded-xl font-semibold text-white
-            flex items-center justify-center gap-2
-            transition-all duration-300
-            ${isLoading
-              ? "bg-haven-deep/50 cursor-not-allowed"
-              : "bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 hover:scale-[1.02] active:scale-[0.98]"
-            }
-            focus:outline-none focus:ring-2 focus:ring-glass-blue focus:ring-offset-2
-          `}
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              Creating Account...
-            </>
-          ) : (
-            <>
-              Create Account
-              <ArrowRight className="w-5 h-5" />
-            </>
-          )}
-        </button>
       </form>
-
-      {/* Divider */}
-      <div className="relative my-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-haven-navy/10"></div>
-        </div>
-        <div className="relative flex justify-center text-sm">
-          <span className="px-4 bg-white text-haven-muted">or</span>
-        </div>
-      </div>
-
-      <p className="mb-4 text-center text-sm text-haven-muted">
-        By creating an account you agree to our{" "}
-        <a href="/terms-conditions" target="_blank" className="underline underline-offset-4">Terms</a> and{" "}
-        <a href="/privacy-policy" target="_blank" className="underline underline-offset-4">Privacy Policy</a>.
-      </p>
-
-      {/* Sign in link */}
-      <div className="text-center">
-        <p className="text-haven-muted">
-          Already have an account?{" "}
-          <button
-            onClick={() => router.push("/auth/signin")}
-            className="font-semibold text-haven-navy hover:text-haven-navy transition-colors focus:outline-none focus:underline"
-          >
-            Sign In
-          </button>
-        </p>
-      </div>
-    </div>
+    </AuthPanel>
   );
 };
-
 export default SignUpPage;

@@ -1,295 +1,220 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, Mail, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { AuthPanel, AuthError, SubmitButton } from "@/src/components/Auth/AuthPanel";
+import FormInput from "@/src/components/Auth/FormInput";
+import styles from "@/src/components/Auth/auth.module.css";
 import {
   useResendVerificationMutation,
   useVerifyEmailMutation,
 } from "@/src/redux/features/auth/authApi";
-import { toast } from "sonner";
-import { ShieldCheck, ArrowRight, AlertCircle, Loader2, RefreshCw, Mail, ArrowLeft } from "lucide-react";
+import { apiError } from "@/src/utils/apiError";
 
-const OTPVerificationPage = () => {
+const cooldown = 300;
+const emptyCode = () => Array<string>(6).fill("");
+
+function Verification({ address }: { address: string }) {
   const router = useRouter();
-  const [verifiedEmail, { isLoading: isVerifying }] = useVerifyEmailMutation();
-  const [resendVerifyEmail, { isLoading: isResending }] =
-    useResendVerificationMutation();
-  const email = useSearchParams().get("email");
+  const [verify, { isLoading: verifying }] = useVerifyEmailMutation();
+  const [resend, { isLoading: resending }] = useResendVerificationMutation();
+  const [email, setEmail] = useState(address);
+  const [otp, setOtp] = useState(emptyCode);
+  const [timeLeft, setTimeLeft] = useState(cooldown);
+  const [error, setError] = useState<string | null>(null);
+  const inputs = useRef<Array<HTMLInputElement | null>>([]);
+  const counting = timeLeft > 0;
 
-  const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
-  const [timeLeft, setTimeLeft] = useState<number>(300); // 5 minutes in seconds
-  const [apiError, setApiError] = useState<string | null>(null);
-  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
-
-  // Timer effect
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (timeLeft > 0) {
-      timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+    if (!counting) return;
+    // Background tabs can throttle intervals. Measure elapsed time on each tick.
+    const deadline = Date.now() + cooldown * 1000;
+    const timer = window.setInterval(() => {
+      setTimeLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [counting]);
+
+  function enter(value: string, index: number, paste = false) {
+    if (verifying || resending) return;
+    const digits = value.replace(/\D/g, "").slice(0, 6);
+    if (value && !digits) return;
+    const next = paste ? emptyCode() : [...otp];
+    // Mobile autofill can send the whole code to one cell.
+    const start = digits.length === 6 ? 0 : index;
+    if (digits) {
+      for (let i = 0; i < digits.length && start + i < 6; i++) next[start + i] = digits[i];
+    } else next[start] = "";
+    setOtp(next);
+    setError(null);
+    if (digits) inputs.current[Math.min(start + digits.length, 5)]?.focus();
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (verifying || resending || !email || otp.includes("")) return;
+    setError(null);
+    try {
+      await verify({ email, code: otp.join("") }).unwrap();
+      toast.success("Email verified successfully!");
+      router.push("/auth/signin");
+    } catch (err) {
+      setError(apiError(err, "Could not verify your email. Please try again."));
+      inputs.current[0]?.select();
     }
-    return () => clearTimeout(timer);
-  }, [timeLeft]);
+  }
 
-  // Handle input changes
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    const value = e.target.value;
-    if (/^\d$/.test(value) || value === "") {
-      const newOtp = [...otp];
-      newOtp[index] = value;
-      setOtp(newOtp);
-      setApiError(null);
-
-      // Move to next input if value is entered and not the last input
-      if (value && index < 5) {
-        inputRefs.current[index + 1]?.focus();
-      }
+  async function sendAgain() {
+    if (counting || verifying || resending || !email) return;
+    setError(null);
+    try {
+      const result = await resend({ email }).unwrap();
+      toast.success(result.data?.message || "Check your inbox for a new code.");
+      setOtp(emptyCode());
+      setTimeLeft(cooldown);
+      inputs.current[0]?.focus();
+    } catch (err) {
+      setError(apiError(err, "Could not resend the code. Please try again."));
     }
-  };
-
-  // Handle paste event
-  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    const pasteData = e.clipboardData
-      .getData("text/plain")
-      .replace(/\D/g, "")
-      .substring(0, 6);
-
-    const newOtp = Array(6).fill("");
-    for (let i = 0; i < pasteData.length; i++) {
-      newOtp[i] = pasteData[i];
-    }
-
-    setOtp(newOtp);
-
-    // Focus on the last filled input or the first empty one
-    const lastFilledIndex = Math.min(pasteData.length, 5);
-    inputRefs.current[lastFilledIndex]?.focus();
-  };
-
-  // Handle key down events
-  const handleKeyDown = (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
-  ) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  // Format time for display
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, "0")}:${secs
-      .toString()
-      .padStart(2, "0")}`;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setApiError(null);
-    const otpCode = otp.join("");
-    if (otpCode.length === 6 && email) {
-      try {
-        await verifiedEmail({
-          email: email,
-          code: otpCode,
-        }).unwrap();
-
-        toast.success("Email verified successfully!");
-        router.push("/auth/signin");
-      } catch (error: any) {
-        setApiError(
-          error.data?.error || "An error occurred during OTP verification"
-        );
-      }
-    } else if (!email) {
-      setApiError("Email is required for verification.");
-    }
-  };
-
-  // Handle resend OTP
-  const handleResendOTP = async () => {
-    if (timeLeft === 0 && email) {
-      try {
-        const result = await resendVerifyEmail({ email: email }).unwrap();
-        toast.success(
-          result.data.message || "OTP has been resent to your email."
-        );
-        setTimeLeft(300); // Reset timer to 5 minutes
-        setOtp(["", "", "", "", "", ""]); // Clear OTP inputs
-      } catch (error: any) {
-        console.error("OTP resend failed:", error);
-        setApiError(
-          error.data?.error || "An error occurred while resending OTP"
-        );
-      }
-    } else if (!email) {
-      setApiError("Email is required to resend OTP.");
-    }
-  };
-
-  const isOtpComplete = otp.every((digit) => digit !== "");
+  }
 
   return (
-    <div className="w-full">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-haven-action to-haven-navy mb-4 shadow-sm">
-          <ShieldCheck className="w-7 h-7 text-white" />
-        </div>
-        <h1 className="text-3xl font-sans font-bold text-haven-navy">
-          Verify Your Email
-        </h1>
-        <p className="mt-2 text-haven-muted">
-          Enter the 6-digit code sent to
-        </p>
-        {email && (
-          <div className="flex items-center justify-center gap-2 mt-2 p-2 bg-haven-deep/5 rounded-lg">
-            <Mail className="w-4 h-4 text-haven-navy" />
-            <span className="font-medium text-haven-navy text-sm">{email}</span>
-          </div>
+    <AuthPanel
+      title="Verify your email"
+      description={
+        address ? (
+          <>
+            Enter the six-digit code sent to <strong>{address}</strong>.
+          </>
+        ) : (
+          "Enter the email you signed up with and the six-digit code from your inbox."
+        )
+      }
+      footer={
+        <Link href="/auth/signup">
+          <ArrowLeft size={16} /> Back to sign up
+        </Link>
+      }
+    >
+      <form onSubmit={submit} method="post">
+        <AuthError message={error} />
+        {!address && (
+          <FormInput
+            id="email"
+            name="email"
+            label="Email address"
+            type="email"
+            required
+            icon={<Mail size={19} />}
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setError(null);
+            }}
+          />
         )}
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* API Error */}
-        {apiError && (
-          <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl animate-[fadeIn_0.3s_ease-out]">
-            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-red-600">{apiError}</p>
-          </div>
-        )}
-
-        {/* OTP Inputs */}
-        <div className="space-y-4">
-          <div className="flex justify-center gap-2 sm:gap-3">
-            {otp.map((digit, index) => (
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium">Verification code</legend>
+          <div className={styles.digits}>
+            {otp.map((digit, i) => (
               <input
-                key={index}
+                key={i}
                 ref={(el) => {
-                  inputRefs.current[index] = el;
+                  inputs.current[i] = el;
                 }}
                 type="text"
-                aria-label={`Digit ${index + 1} of 6`}
                 inputMode="numeric"
-                maxLength={1}
+                aria-label={`Digit ${i + 1} of 6`}
+                aria-invalid={error ? true : undefined}
+                autoComplete={i === 0 ? "one-time-code" : "off"}
+                maxLength={i === 0 ? 6 : 1}
                 value={digit}
-                onChange={(e) => handleChange(e, index)}
-                onPaste={index === 0 ? handlePaste : undefined}
-                onKeyDown={(e) => handleKeyDown(e, index)}
-                className={`
-                  w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold
-                  border-2 rounded-xl bg-white
-                  transition-all duration-300
-                  ${digit
-                    ? "border-haven-action bg-haven-deep/5"
-                    : "border-haven-navy/20"
+                data-filled={!!digit}
+                readOnly={verifying || resending}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => enter(e.target.value, i)}
+                onPaste={(e) => {
+                  e.preventDefault();
+                  enter(e.clipboardData.getData("text/plain"), 0, true);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Backspace" && !digit && i > 0) {
+                    e.preventDefault();
+                    inputs.current[i - 1]?.focus();
                   }
-                  focus:outline-none focus:border-glass-blue focus:ring-2 focus:ring-glass-blue/20
-                  hover:border-haven-navy/40
-                  disabled:opacity-50 disabled:cursor-not-allowed
-                  text-haven-navy
-                `}
-                disabled={isVerifying}
+                  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    e.preventDefault();
+                    inputs.current[i + (e.key === "ArrowLeft" ? -1 : 1)]?.focus();
+                  }
+                }}
               />
             ))}
           </div>
-
-          {/* Timer and Resend */}
-          <div className="text-center">
-            {timeLeft > 0 ? (
-              <div className="flex items-center justify-center gap-2 text-haven-muted">
-                <div className="w-2 h-2 rounded-full bg-haven-deep/40 animate-pulse" />
-                <p className="text-sm">
-                  Resend code in{" "}
-                  <span className="font-semibold text-haven-navy tabular-nums">
-                    {formatTime(timeLeft)}
-                  </span>
-                </p>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResendOTP}
-                disabled={isResending}
-                className={`
-                  inline-flex items-center gap-2 text-sm font-semibold
-                  transition-all duration-300
-                  ${isResending
-                    ? "text-haven-navy/40 cursor-not-allowed"
-                    : "text-haven-navy hover:text-haven-navy hover:underline"
-                  }
-                `}
-              >
-                {isResending ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <RefreshCw className="w-4 h-4" />
-                    Resend Code
-                  </>
-                )}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Submit button */}
-        <button
-          type="submit"
-          disabled={isVerifying || !isOtpComplete}
-          className={`
-            w-full py-3.5 px-6 rounded-xl font-semibold text-white
-            flex items-center justify-center gap-2
-            transition-all duration-300
-            ${isVerifying || !isOtpComplete
-              ? "bg-haven-deep/50 cursor-not-allowed"
-              : "bg-haven-action hover:bg-haven-navy hover:shadow-lg hover:shadow-haven-navy/30 hover:scale-[1.02] active:scale-[0.98]"
-            }
-            focus:outline-none focus:ring-2 focus:ring-glass-blue focus:ring-offset-2
-          `}
-        >
-          {isVerifying ? (
+        </fieldset>
+        <div className={styles.timer}>
+          {counting ? (
             <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              Verifying...
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="10" cy="10" r="8" opacity=".16" />
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  pathLength="1"
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - timeLeft / cooldown}
+                  transform="rotate(-90 10 10)"
+                />
+              </svg>
+              Resend code in {String(Math.floor(timeLeft / 60)).padStart(2, "0")}:
+              {String(timeLeft % 60).padStart(2, "0")}
             </>
           ) : (
-            <>
-              Verify Email
-              <ArrowRight className="w-5 h-5" />
-            </>
+            <button
+              type="button"
+              className={styles.resend}
+              onClick={sendAgain}
+              disabled={verifying || resending || !email}
+            >
+              <RefreshCw size={16} />
+              {resending ? "Sending…" : "Resend code"}
+            </button>
           )}
-        </button>
-      </form>
-
-      {/* Divider */}
-      <div className="relative my-8">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-haven-navy/10"></div>
         </div>
-      </div>
-
-      {/* Back to sign up */}
-      <button
-        onClick={() => router.push("/auth/signup")}
-        className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-haven-navy border-2 border-haven-navy/20 hover:bg-haven-action hover:text-white hover:border-haven-action transition-all duration-300 group"
-      >
-        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
-        Back to Sign Up
-      </button>
-    </div>
+        <SubmitButton
+          loading={verifying}
+          pending="Verifying…"
+          disabled={resending || otp.includes("") || !email}
+        >
+          Verify email
+        </SubmitButton>
+      </form>
+    </AuthPanel>
   );
-};
+}
 
-export default function VerificationPage() {
-  return <React.Suspense fallback={null}><OTPVerificationPage /></React.Suspense>;
+function VerificationPage() {
+  const email = useSearchParams().get("email") || "";
+  return <Verification key={email} address={email} />;
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<p role="status">Loading verification…</p>}>
+      <VerificationPage />
+    </Suspense>
+  );
 }

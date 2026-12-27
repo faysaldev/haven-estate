@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
-import { HavenLetters } from "@/src/components/home/Hero";
 import { categories } from "@/src/components/home/categories";
 import { CookieSettings } from "@/src/components/Common/CookieNotice";
-import { BrandLogo } from "@/src/components/Common/BrandLogo";
+import { BrandLogo, HavenLetters } from "@/src/components/Common/BrandLogo";
 import styles from "@/src/components/home/home.module.css";
 
 export default function Footer() {
