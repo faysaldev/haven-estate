@@ -1,35 +1,72 @@
 "use client";
 
-import { useLinkedItem } from "@/src/components/dashboard/inquiries";
+import { Facts, ListingSummary, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
+import { Button } from "@/src/components/ui/button";
+import { Drawer } from "@/src/components/ui/drawer";
 import { useLazyGetBookingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { Booking } from "@/src/types/inquiry.type";
+import { apiError } from "@/src/utils/apiError";
 
 import { useState } from "react";
+import { format } from "date-fns";
+import { toast } from "sonner";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useGetMyBookingRequestQuery,
   useCompleteBookingMutation,
 } from "@/src/redux/features/Buyer/buyers";
-import {
-  CreditCard,
-  Calendar,
-  MapPin,
-  Eye,
-  X,
-  CheckCircle,
-  Clock,
-  XCircle,
-  AlertCircle,
-  Building2,
-  Loader2,
-  Phone,
-  Mail,
-  User,
-  ArrowRight,
-  DollarSign,
-} from "lucide-react";
+import { CreditCard, Calendar, MapPin, Eye, CheckCircle, Clock, XCircle, AlertCircle, Building2, Loader2, ArrowRight, DollarSign } from "lucide-react";
+
+const day = (date: string) => format(new Date(date), "d MMM yyyy");
+
+const getStatusConfig = (status: string) => {
+  switch (status.toLowerCase()) {
+    case "pending":
+    case "scheduled":
+      return {
+        color: "bg-amber-50 text-amber-700 border-amber-200",
+        icon: Clock,
+        label: "Pending",
+      };
+    case "confirmed":
+      return {
+        color: "bg-blue-50 text-blue-700 border-blue-200",
+        icon: CheckCircle,
+        label: "Confirmed",
+      };
+    case "completed":
+      return {
+        color: "bg-green-50 text-green-700 border-green-200",
+        icon: CheckCircle,
+        label: "Completed",
+      };
+    case "cancelled":
+      return {
+        color: "bg-red-50 text-red-700 border-red-200",
+        icon: XCircle,
+        label: "Cancelled",
+      };
+    default:
+      return {
+        color: "bg-gray-50 text-gray-700 border-gray-200",
+        icon: AlertCircle,
+        label: status,
+      };
+  }
+};
+
+function StatusTag({ status }: { status: string }) {
+  const { color, icon: Icon, label } = getStatusConfig(status);
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${color}`}>
+      <Icon className="w-4 h-4" />
+      {label}
+    </span>
+  );
+}
 
 const BookingsPage = () => {
   const [page, setPage] = useState(1);
@@ -37,63 +74,19 @@ const BookingsPage = () => {
   const [updateBooking, { isLoading: isUpdating }] =
     useCompleteBookingMutation();
   const router = useRouter();
-  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
-  const [showModal, setShowModal] = useState(false);
-
-  const getStatusConfig = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "pending":
-      case "scheduled":
-        return {
-          color: "bg-amber-50 text-amber-700 border-amber-200",
-          icon: Clock,
-          label: "Pending",
-        };
-      case "confirmed":
-        return {
-          color: "bg-blue-50 text-blue-700 border-blue-200",
-          icon: CheckCircle,
-          label: "Confirmed",
-        };
-      case "completed":
-        return {
-          color: "bg-green-50 text-green-700 border-green-200",
-          icon: CheckCircle,
-          label: "Completed",
-        };
-      case "cancelled":
-        return {
-          color: "bg-red-50 text-red-700 border-red-200",
-          icon: XCircle,
-          label: "Cancelled",
-        };
-      default:
-        return {
-          color: "bg-gray-50 text-gray-700 border-gray-200",
-          icon: AlertCircle,
-          label: status,
-        };
-    }
-  };
-
-  const handleViewDetails = (booking: Booking) => {
-    setSelectedBooking(booking);
-    setShowModal(true);
-  };
+  const drawer = useOpenRow<Booking>(data?.data);
+  const booking = drawer.row;
   const [load] = useLazyGetBookingQuery();
   // The list may still show it as it was before the news.
-  useLinkedItem(load, (row) => { handleViewDetails(row); void refetch(); });
+  useLinkedItem(load, (row) => { drawer.open(row); void refetch(); });
 
-  const handleMakeCompleted = async () => {
-    if (selectedBooking) {
-      try {
-        await updateBooking({
-          id: selectedBooking._id,
-        }).unwrap();
-        setShowModal(false);
-      } catch (error) {
-        console.error("Failed to update booking status:", error);
-      }
+  const complete = async (row: Booking) => {
+    try {
+      await updateBooking({ id: row._id }).unwrap();
+      drawer.patch({ status: "completed" });
+      toast.success("Booking completed");
+    } catch (error) {
+      toast.error(apiError(error, "Could not update this booking. Try again."));
     }
   };
 
@@ -126,13 +119,12 @@ const BookingsPage = () => {
           </div>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
-            {data?.data.map((booking: Booking) => {
-              const statusConfig = getStatusConfig(booking.status);
-              const StatusIcon = statusConfig.icon;
+            {data.data.map((row: Booking) => {
               return (
                 <div
-                  key={booking._id}
-                  className="p-6 hover:bg-haven-mist/50 transition-colors group"
+                  key={row._id}
+                  onClick={() => drawer.open(row)}
+                  className="cursor-pointer p-6 hover:bg-haven-mist/50 transition-colors group"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                     {/* Property Info */}
@@ -143,12 +135,12 @@ const BookingsPage = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className="font-semibold text-lg text-haven-navy truncate group-hover:text-haven-navy transition-colors">
-                            {booking.property?.title ?? "Listing removed"}
+                            {row.property?.title ?? "Listing removed"}
                           </h3>
                           <div className="flex items-center gap-1.5 text-sm text-haven-muted mt-1">
                             <MapPin className="w-4 h-4" />
                             <span className="truncate">
-                              {booking.property?.location ?? "Location unavailable"}
+                              {row.property?.location ?? "Location unavailable"}
                             </span>
                           </div>
                         </div>
@@ -160,7 +152,7 @@ const BookingsPage = () => {
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-haven-muted" />
                         <span className="text-sm text-haven-muted">
-                          {new Date(booking.date ?? booking.createdAt).toLocaleDateString("en-US", {
+                          {new Date(row.date ?? row.createdAt).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -171,19 +163,14 @@ const BookingsPage = () => {
                       <div className="flex items-center gap-2">
                         <DollarSign className="w-4 h-4 text-haven-muted" />
                         <span className="font-semibold text-haven-navy">
-                          ${booking.amount.toLocaleString()}
+                          ${row.amount.toLocaleString()}
                         </span>
                       </div>
 
-                      <div
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}
-                      >
-                        <StatusIcon className="w-4 h-4" />
-                        {statusConfig.label}
-                      </div>
+                      <StatusTag status={row.status} />
 
                       <button
-                        onClick={() => handleViewDetails(booking)}
+                          aria-label={"View " + (row.property?.title ?? "details")}
                         className="flex items-center gap-2 px-4 py-2 bg-haven-deep/5 hover:bg-haven-action text-haven-navy hover:text-white rounded-xl transition-all duration-300 font-medium text-sm group/btn"
                       >
                         <Eye className="w-4 h-4" />
@@ -221,153 +208,33 @@ const BookingsPage = () => {
 
       {data && <PageControls page={page} totalPages={data.pagination.totalPages} onChange={setPage} />}
 
-      {/* Booking Details Modal */}
-      {showModal && selectedBooking && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
-            {/* Modal Header */}
-            <div className="bg-haven-navy p-6 text-white">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-sans font-bold">
-                  Booking Details
-                </h3>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="p-2 hover:bg-white/10 rounded-xl transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
-              {/* Property */}
-              <div className="p-4 bg-haven-mist rounded-xl">
-                <div className="flex items-start gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-haven-deep/10 flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-haven-navy" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-haven-muted uppercase tracking-wider font-medium">
-                      Property
-                    </p>
-                    <p className="font-semibold text-haven-navy">
-                      {selectedBooking.property?.title ?? "Listing removed"}
-                    </p>
-                    <p className="text-sm text-haven-muted">
-                      {selectedBooking.property?.location ?? "Location unavailable"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Details Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">
-                    Booking ID
-                  </p>
-                  <p className="font-medium text-haven-navy text-sm truncate">
-                    {selectedBooking.id}
-                  </p>
-                </div>
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">
-                    Date
-                  </p>
-                  <p className="font-medium text-haven-navy">
-                    {new Date(selectedBooking.date ?? selectedBooking.createdAt).toLocaleDateString(
-                      "en-US",
-                      {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      },
-                    )}
-                  </p>
-                </div>
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">
-                    Amount
-                  </p>
-                  <p className="font-bold text-xl text-haven-navy">
-                    ${selectedBooking.amount.toLocaleString()}
-                  </p>
-                </div>
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">
-                    Status
-                  </p>
-                  <div
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedBooking.status).color}`}
-                  >
-                    {(() => {
-                      const config = getStatusConfig(selectedBooking.status);
-                      const Icon = config.icon;
-                      return <Icon className="w-3.5 h-3.5" />;
-                    })()}
-                    {getStatusConfig(selectedBooking.status).label}
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="space-y-3">
-                <p className="text-xs text-haven-muted uppercase tracking-wider font-medium">
-                  Contact Information
-                </p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <User className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">
-                      {selectedBooking.name}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <Mail className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">
-                      {selectedBooking.email}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <Phone className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">
-                      {selectedBooking.phone}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-6 border-t border-haven-navy/10 flex gap-3">
-              {(selectedBooking.status.toLowerCase() === "confirmed" ||
-                selectedBooking.status.toLowerCase() === "scheduled") && (
-                <button
-                  type="button"
-                  onClick={handleMakeCompleted}
-                  disabled={isUpdating}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-haven-action hover:bg-haven-navy text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-haven-navy/30 transition-all duration-300 disabled:opacity-50"
-                >
-                  {isUpdating ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : (
-                    <CheckCircle className="w-5 h-5" />
-                  )}
-                  {isUpdating ? "Updating..." : "Mark as Completed"}
-                </button>
+      {booking && (
+        <Drawer
+          title="Booking Details" subtitle={<StatusTag status={booking.status} />} open={drawer.isOpen} onClose={drawer.close}
+          footer={booking.status === "confirmed" && (
+            <Button disabled={isUpdating} onClick={() => complete(booking)}>{isUpdating ? "Saving…" : "Mark as Completed"}</Button>
+          )}
+        >
+          {booking.awaitingPayment && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              Your advance has not been paid, so this property is not booked yet.
+              {booking.property && (
+                <> To finish, <Link href={"/listings/" + booking.property._id} className="font-semibold underline underline-offset-4">open the property</Link> and choose Book Property again.</>
               )}
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                className="flex-1 px-4 py-3 border-2 border-haven-navy/20 text-haven-navy rounded-xl font-semibold hover:bg-haven-action hover:text-white hover:border-haven-action transition-all duration-300"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
+            </p>
+          )}
+          <Section title="Property"><ListingSummary listing={booking.property} /></Section>
+          <Facts
+            items={[
+              ["Advance", "$" + booking.amount.toLocaleString()],
+              ["Payment", booking.paidAt ? "Paid" : booking.awaitingPayment ? "Not paid yet" : "No online payment"],
+              ["Booked on", day(booking.date ?? booking.createdAt)],
+              ["Paid on", booking.paidAt ? day(booking.paidAt) : "Not paid online"],
+            ]}
+          />
+          <Person title="Your contact details" name={booking.name} email={booking.email} phone={booking.phone} />
+          <Section title="Booking number"><p className="text-sm wrap-anywhere">{booking.id}</p></Section>
+        </Drawer>
       )}
     </div>
   );

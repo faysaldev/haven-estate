@@ -14,6 +14,7 @@ import { useAppSelector } from "@/src/redux/hooks";
 import { Property } from "@/src/utils/properties";
 import { useCreateRequestViewingMutation } from "@/src/redux/features/Buyer/buyers";
 import { toast } from "sonner";
+import { apiError } from "@/src/utils/apiError";
 
 interface RequestInfoDialogProps {
   property: Property;
@@ -56,7 +57,7 @@ export const RequestInfoDialog = ({ property, trigger }: RequestInfoDialogProps)
       form.reset();
     } catch (error) {
       console.error("Error sending request info:", error);
-      toast.error("Failed to send request. Please try again.");
+      toast.error(apiError(error, "Failed to send request. Please try again."));
     }
   };
 

@@ -97,9 +97,9 @@ export function Facts({ items }: { items: [label: string, value: React.ReactNode
   );
 }
 
-export function Person({ name, email, phone }: { name: string; email?: string; phone?: string }) {
+export function Person({ title = "Contact", name, email, phone }: { title?: string; name: string; email?: string; phone?: string }) {
   return (
-    <Section title="Contact">
+    <Section title={title}>
       <div className="space-y-1.5">
         <p className="font-semibold wrap-anywhere">{name}</p>
         <ContactLinks email={email} phone={phone} />

@@ -1,75 +1,68 @@
 "use client";
 
-import { useLinkedItem } from "@/src/components/dashboard/inquiries";
+import { ListingSummary, Person, Section, useLinkedItem, useOpenRow } from "@/src/components/dashboard/inquiries";
 import { PageControls } from "@/src/components/dashboard/PageControls";
 import { fresh } from "@/src/components/leads/fields";
+import { Drawer } from "@/src/components/ui/drawer";
 import { useLazyGetRequestQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { InfoRequest } from "@/src/types/inquiry.type";
 
 import { useGetMyRequestViewingQuery } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
-import {
-  MessageSquare,
-  Building2,
-  MapPin,
-  Eye,
-  X,
-  Clock,
-  CheckCircle,
-  Mail,
-  MailOpen,
-  Loader2,
-  Phone,
-  User,
-  FileText,
-  ArrowRight,
-  Calendar,
-} from "lucide-react";
+import { format } from "date-fns";
+import { MessageSquare, Building2, MapPin, Eye, Clock, CheckCircle, Mail, MailOpen, Loader2, FileText, ArrowRight, Calendar } from "lucide-react";
+
+const when = (date: string) => format(new Date(date), "d MMM yyyy, h:mm a");
+
+const getStatusConfig = (status: string) => {
+  switch (status) {
+    case "unread":
+      return {
+        color: "bg-amber-50 text-amber-700 border-amber-200",
+        icon: Mail,
+        label: "Unread",
+      };
+    case "read":
+      return {
+        color: "bg-blue-50 text-blue-700 border-blue-200",
+        icon: MailOpen,
+        label: "Read",
+      };
+    case "archived":
+      return { color: "bg-gray-100 text-gray-700 border-gray-200", icon: FileText, label: "Archived" };
+    case "responded":
+      return {
+        color: "bg-green-50 text-green-700 border-green-200",
+        icon: CheckCircle,
+        label: "Responded",
+      };
+    default:
+      return {
+        color: "bg-gray-50 text-gray-700 border-gray-200",
+        icon: Clock,
+        label: status,
+      };
+  }
+};
+
+function StatusTag({ status }: { status: string }) {
+  const { color, icon: Icon, label } = getStatusConfig(status);
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${color}`}>
+      <Icon className="w-4 h-4" />
+      {label}
+    </span>
+  );
+}
 
 const RequestInfoPage = () => {
   const [page, setPage] = useState(1);
   const { currentData: data, isFetching, refetch } = useGetMyRequestViewingQuery({ page, limit: 10 }, fresh);
-  const [selectedRequest, setSelectedRequest] = useState<InfoRequest | null>(null);
-  const [showModal, setShowModal] = useState(false);
-
-  const handleViewDetails = (request: InfoRequest) => {
-    setSelectedRequest(request);
-    setShowModal(true);
-  };
+  const drawer = useOpenRow<InfoRequest>(data?.data);
+  const request = drawer.row;
   const [load] = useLazyGetRequestQuery();
   // The list may still show it as it was before the news.
-  useLinkedItem(load, (row) => { handleViewDetails(row); void refetch(); });
-
-  const getStatusConfig = (status: string) => {
-    switch (status) {
-      case "unread":
-        return {
-          color: "bg-amber-50 text-amber-700 border-amber-200",
-          icon: Mail,
-          label: "Unread",
-        };
-      case "read":
-        return {
-          color: "bg-blue-50 text-blue-700 border-blue-200",
-          icon: MailOpen,
-          label: "Read",
-        };
-      case "archived":
-        return { color: "bg-gray-100 text-gray-700 border-gray-200", icon: FileText, label: "Archived" };
-      case "responded":
-        return {
-          color: "bg-green-50 text-green-700 border-green-200",
-          icon: CheckCircle,
-          label: "Responded",
-        };
-      default:
-        return {
-          color: "bg-gray-50 text-gray-700 border-gray-200",
-          icon: Clock,
-          label: status,
-        };
-    }
-  };
+  useLinkedItem(load, (row) => { drawer.open(row); void refetch(); });
 
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
@@ -96,13 +89,12 @@ const RequestInfoPage = () => {
           </div>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
-            {data?.data.map((request: InfoRequest) => {
-              const statusConfig = getStatusConfig(request.status);
-              const StatusIcon = statusConfig.icon;
+            {data.data.map((row: InfoRequest) => {
               return (
                 <div
-                  key={request._id}
-                  className="p-6 hover:bg-haven-mist/50 transition-colors group"
+                  key={row._id}
+                  onClick={() => drawer.open(row)}
+                  className="cursor-pointer p-6 hover:bg-haven-mist/50 transition-colors group"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                     {/* Property Info */}
@@ -113,12 +105,12 @@ const RequestInfoPage = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className="font-semibold text-lg text-haven-navy truncate group-hover:text-haven-navy transition-colors">
-                            {request.property_id?.title || "N/A"}
+                            {row.property_id?.title || "N/A"}
                           </h3>
-                          {request.property_id?.location && (
+                          {row.property_id?.location && (
                             <div className="flex items-center gap-1.5 text-sm text-haven-muted mt-1">
                               <MapPin className="w-4 h-4" />
-                              <span className="truncate">{request.property_id.location}</span>
+                              <span className="truncate">{row.property_id.location}</span>
                             </div>
                           )}
                         </div>
@@ -130,7 +122,7 @@ const RequestInfoPage = () => {
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-haven-muted" />
                         <span className="text-sm text-haven-muted">
-                          {new Date(request.createdAt).toLocaleDateString("en-US", {
+                          {new Date(row.createdAt).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -138,13 +130,10 @@ const RequestInfoPage = () => {
                         </span>
                       </div>
 
-                      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border ${statusConfig.color}`}>
-                        <StatusIcon className="w-4 h-4" />
-                        {statusConfig.label}
-                      </div>
+                      <StatusTag status={row.status} />
 
                       <button
-                        onClick={() => handleViewDetails(request)}
+                          aria-label={"View " + (row.property_id?.title ?? "details")}
                         className="flex items-center gap-2 px-4 py-2 bg-haven-deep/5 hover:bg-haven-action text-haven-navy hover:text-white rounded-xl transition-all duration-300 font-medium text-sm group/btn"
                       >
                         <Eye className="w-4 h-4" />
@@ -172,126 +161,31 @@ const RequestInfoPage = () => {
 
       {data && <PageControls page={page} totalPages={data.pagination.totalPages} onChange={setPage} />}
 
-      {/* Request Details Modal */}
-      {showModal && selectedRequest && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden animate-[scaleIn_0.3s_ease-out] shadow-2xl">
-            {/* Modal Header */}
-            <div className="bg-haven-navy p-6 text-white">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-sans font-bold">Request Details</h3>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="p-2 hover:bg-white/10 rounded-xl transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
-              {/* Property */}
-              <div className="p-4 bg-haven-mist rounded-xl">
-                <div className="flex items-start gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-haven-deep/10 flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-haven-navy" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-haven-muted uppercase tracking-wider font-medium">Property</p>
-                    <p className="font-semibold text-haven-navy">
-                      {selectedRequest.property_id?.title || "N/A"}
-                    </p>
-                    {selectedRequest.property_id?.location && (
-                      <p className="text-sm text-haven-muted">{selectedRequest.property_id.location}</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Details Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">Date</p>
-                  <p className="font-medium text-haven-navy">
-                    {new Date(selectedRequest.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </p>
-                </div>
-                <div className="p-4 bg-haven-mist rounded-xl">
-                  <p className="text-xs text-haven-muted uppercase tracking-wider font-medium mb-1">Status</p>
-                  <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium border ${getStatusConfig(selectedRequest.status).color}`}>
-                    {(() => {
-                      const config = getStatusConfig(selectedRequest.status);
-                      const Icon = config.icon;
-                      return <Icon className="w-3.5 h-3.5" />;
-                    })()}
-                    {getStatusConfig(selectedRequest.status).label}
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="space-y-3">
-                <p className="text-xs text-haven-muted uppercase tracking-wider font-medium">Your Contact Information</p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <User className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">{selectedRequest.name}</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <Mail className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">{selectedRequest.email}</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3 bg-haven-mist rounded-xl">
-                    <Phone className="w-5 h-5 text-haven-muted" />
-                    <span className="text-haven-navy">{selectedRequest.phone}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Message */}
-              <div className="space-y-3">
-                <p className="text-xs text-haven-muted uppercase tracking-wider font-medium">Your Message</p>
-                <div className="flex items-start gap-3 p-4 bg-haven-mist rounded-xl">
-                  <FileText className="w-5 h-5 text-haven-muted flex-shrink-0 mt-0.5" />
-                  <p className="text-haven-navy/80 leading-relaxed">{selectedRequest.message}</p>
-                </div>
-              </div>
-
-              {/* Feedback Section */}
-              {selectedRequest.status === "responded" && (
-                <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
-                  <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                    <p className="font-semibold text-green-700">Response Received</p>
-                  </div>
-                  {selectedRequest.replies?.length ? selectedRequest.replies.map((reply) => (
-                    <p key={reply.sentAt} className="mt-2 text-green-800 text-sm whitespace-pre-line wrap-anywhere">{reply.text}</p>
-                  )) : (
-                    <p className="text-green-700/80 text-sm">
-                      The agent marked your request as answered.
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-6 border-t border-haven-navy/10">
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                className="w-full px-4 py-3 border-2 border-haven-navy/20 text-haven-navy rounded-xl font-semibold hover:bg-haven-action hover:text-white hover:border-haven-action transition-all duration-300"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
+      {request && (
+        <Drawer title="Request Details" subtitle={<StatusTag status={request.status} />} open={drawer.isOpen} onClose={drawer.close}>
+          <Section title="Property"><ListingSummary listing={request.property_id} /></Section>
+          <Section title="Your message">
+            <p className="rounded-xl bg-haven-mist p-4 text-sm leading-relaxed whitespace-pre-line wrap-anywhere">{request.message}</p>
+            <p className="text-xs text-haven-muted">Sent {when(request.createdAt)}</p>
+          </Section>
+          <Section title="Our reply">
+            {request.replies?.length ? (
+              <ul className="space-y-3">
+                {request.replies.map((reply) => (
+                  <li key={reply.sentAt} className="ml-6 rounded-xl bg-haven-action/10 p-4 text-sm">
+                    <p className="leading-relaxed whitespace-pre-line wrap-anywhere">{reply.text}</p>
+                    <p className="mt-2 text-xs text-haven-muted">{when(reply.sentAt)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-haven-muted">
+                {request.status === "responded" ? "The agent marked your request as answered." : "No reply yet. We will notify you here and by email."}
+              </p>
+            )}
+          </Section>
+          <Person title="Your contact details" name={request.name} email={request.email} phone={request.phone} />
+        </Drawer>
       )}
     </div>
   );

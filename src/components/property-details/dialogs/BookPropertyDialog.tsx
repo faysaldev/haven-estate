@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from "react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -9,11 +9,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/src/components/ui/dialog";
-import { User, Mail, Phone, DollarSign } from "lucide-react";
-import { useAppSelector } from "@/src/redux/hooks";
+import { CircleAlert, User, Mail, Phone, DollarSign } from "lucide-react";
+import { baseApi } from "@/src/redux/baseApi/baseApi";
+import { useAppDispatch, useAppSelector } from "@/src/redux/hooks";
+import { apiError } from "@/src/utils/apiError";
 import { Property } from "@/src/utils/properties";
 import { useCreateBookingRequestMutation } from "@/src/redux/features/Buyer/buyers";
-import { toast } from "sonner";
 
 interface BookPropertyDialogProps {
   property: Property;
@@ -22,6 +23,9 @@ interface BookPropertyDialogProps {
 
 export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProps) => {
   const [createBooking, { isLoading }] = useCreateBookingRequestMutation();
+  const dispatch = useAppDispatch();
+  const [problem, setProblem] = useState("");
+  const [leaving, setLeaving] = useState(false);
   const showLoginToast = useAppSelector((state) => state.auth.showLoginToast);
 
   const formatPrice = (price: number) => {
@@ -33,6 +37,7 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setProblem("");
 
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
@@ -46,7 +51,7 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
     // Validate that amount doesn't exceed property price
     const amountValue = parseFloat(amount);
     if (!Number.isFinite(amountValue) || amountValue < 1 || amountValue > property.price) {
-      toast.error(`Enter an advance between $1 and $${property.price.toLocaleString()}`);
+      setProblem(`Enter an advance between $1 and $${property.price.toLocaleString()}`);
       return;
     }
 
@@ -65,12 +70,13 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
 
       const checkout = new URL(result.data.url);
       if (checkout.origin !== "https://checkout.stripe.com") {
-        toast.error("Could not open Stripe Checkout.");
+        setProblem("Could not open the payment page. Try again.");
         return;
       }
+      setLeaving(true);
       window.location.assign(checkout.href);
-    } catch (error: any) {
-      toast.error(error?.data?.error || "Failed to book property. Please try again.");
+    } catch (error) {
+      setProblem(apiError(error, "Could not book this property. Check your connection and try again."));
     }
   };
 
@@ -80,7 +86,13 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
   }
 
   return (
-    <Dialog>
+    <Dialog
+      onOpenChange={(open) => {
+        // Someone else may have booked it, so show the listing as it is now.
+        if (!open && problem) dispatch(baseApi.util.invalidateTags(["properties"]));
+        setProblem("");
+      }}
+    >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
@@ -162,12 +174,17 @@ export const BookPropertyDialog = ({ property, trigger }: BookPropertyDialogProp
             </p>
           </div>
 
+          {problem && (
+            <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <CircleAlert className="mt-0.5 size-4 shrink-0" /> {problem}
+            </p>
+          )}
           <Button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || leaving}
             className="w-full bg-haven-action hover:bg-haven-deep/90 text-white mt-4"
           >
-            Book Property
+            {isLoading || leaving ? "Opening payment…" : "Book Property"}
           </Button>
         </form>
       </DialogContent>
