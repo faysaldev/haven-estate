@@ -1,6 +1,10 @@
 "use client";
 
+import { useLinkedItem } from "@/src/components/dashboard/inquiries";
 import { PageControls } from "@/src/components/dashboard/PageControls";
+import { fresh } from "@/src/components/leads/fields";
+import { useLazyGetBookingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
+import type { Booking } from "@/src/types/inquiry.type";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -27,45 +31,9 @@ import {
   DollarSign,
 } from "lucide-react";
 
-interface Property {
-  _id: string;
-  title: string;
-  price: number;
-  location: string;
-  type: string;
-  status: string;
-  bedrooms: number;
-  bathrooms: number;
-  area: number;
-  createdAt: string;
-}
-
-interface Booking {
-  _id: string;
-  author: string;
-  id: string;
-  property: Property | null;
-  date: string;
-  status:
-    | "pending"
-    | "confirmed"
-    | "completed"
-    | "cancelled"
-    | "Scheduled"
-    | "Completed"
-    | "Cancelled";
-  amount: number;
-  name: string;
-  email: string;
-  phone: string;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
-
 const BookingsPage = () => {
   const [page, setPage] = useState(1);
-  const { currentData: data, isFetching } = useGetMyBookingRequestQuery({ page, limit: 10 });
+  const { currentData: data, isFetching, refetch } = useGetMyBookingRequestQuery({ page, limit: 10 }, fresh);
   const [updateBooking, { isLoading: isUpdating }] =
     useCompleteBookingMutation();
   const router = useRouter();
@@ -112,6 +80,9 @@ const BookingsPage = () => {
     setSelectedBooking(booking);
     setShowModal(true);
   };
+  const [load] = useLazyGetBookingQuery();
+  // The list may still show it as it was before the news.
+  useLinkedItem(load, (row) => { handleViewDetails(row); void refetch(); });
 
   const handleMakeCompleted = async () => {
     if (selectedBooking) {
@@ -189,7 +160,7 @@ const BookingsPage = () => {
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-haven-muted" />
                         <span className="text-sm text-haven-muted">
-                          {new Date(booking.date).toLocaleDateString("en-US", {
+                          {new Date(booking.date ?? booking.createdAt).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
@@ -306,7 +277,7 @@ const BookingsPage = () => {
                     Date
                   </p>
                   <p className="font-medium text-haven-navy">
-                    {new Date(selectedBooking.date).toLocaleDateString(
+                    {new Date(selectedBooking.date ?? selectedBooking.createdAt).toLocaleDateString(
                       "en-US",
                       {
                         month: "short",

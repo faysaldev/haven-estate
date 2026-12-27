@@ -2,7 +2,7 @@ import { baseApi } from "@/src/redux/baseApi/baseApi";
 
 export interface Notification {
   _id: string;
-  type: "viewing" | "request" | "booking" | "lead" | "payment";
+  type: "viewing" | "request" | "booking" | "lead" | "payment" | "deal";
   item: string;
   title: string;
   text: string;

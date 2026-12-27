@@ -24,7 +24,7 @@ import { roleLabels } from "@/src/utils/roles";
 
 type Profile = User & { notifications?: boolean };
 
-/** The tabs every staff member has. */
+/** The tabs everyone has, staff and buyers. */
 export const profileTabs: Tab[] = [
   { id: "profile", label: "Profile", icon: UserRound, content: <ProfileTab /> },
   { id: "security", label: "Security", icon: ShieldCheck, content: <Devices /> },
@@ -62,6 +62,9 @@ export function Section({ title, text, actions, children }: {
 function Details({ profile }: { profile: Profile }) {
   const dispatch = useAppDispatch();
   const [update, { isLoading }] = useUpdateProfileMutation();
+  // A buyer's installments are found by their email, so only staff can change theirs here.
+  // Only follow-up emails can be turned off, and buyers have none.
+  const staff = profile.role !== "user";
   // The new address waiting for its code.
   const [pending, setPending] = useState<string>();
 
@@ -73,7 +76,8 @@ function Details({ profile }: { profile: Profile }) {
     const code = email === pending && text("code");
     try {
       const { data } = await update({
-        name: text("name"), email, notifications: form.get("notifications") === "on",
+        name: text("name"), email,
+        ...(staff && { notifications: form.get("notifications") === "on" }),
         // Accounts without a phone number can be saved without adding one.
         ...(text("phoneNumber") && { phoneNumber: text("phoneNumber") }),
         ...(code && { code }),
@@ -100,8 +104,14 @@ function Details({ profile }: { profile: Profile }) {
         </div>
         <div className="space-y-2">
           <Label htmlFor="profile-email">Email *</Label>
-          <Input id="profile-email" name="email" type="email" autoComplete="email" required defaultValue={profile.email} className={field} />
-          <p className="text-sm text-haven-muted">You sign in with this email. We send a code to a new one before it changes.</p>
+          <Input
+            id="profile-email" name="email" type="email" autoComplete="email" required readOnly={!staff} defaultValue={profile.email}
+            className={field + (staff ? "" : " bg-haven-mist text-haven-muted")}
+          />
+          <p className="text-sm text-haven-muted">
+            {staff ? "You sign in with this email. We send a code to a new one before it changes."
+              : "You sign in with this email, and it links your purchases to you. Contact us to change it."}
+          </p>
         </div>
         {pending && (
           <div className="space-y-2">
@@ -122,10 +132,12 @@ function Details({ profile }: { profile: Profile }) {
             defaultValue={profile.phoneNumber} className={field}
           />
         </div>
-        <label className="flex items-center gap-3 text-sm text-haven-navy">
-          <input type="checkbox" name="notifications" defaultChecked={profile.notifications !== false} className="size-4 accent-haven-action" />
-          Email me about my follow-ups
-        </label>
+        {staff && (
+          <label className="flex items-center gap-3 text-sm text-haven-navy">
+            <input type="checkbox" name="notifications" defaultChecked={profile.notifications !== false} className="size-4 accent-haven-action" />
+            Email me about my follow-ups
+          </label>
+        )}
         <div className="flex justify-end">
           <Button type="submit" disabled={isLoading}>{isLoading ? "Saving…" : "Save Changes"}</Button>
         </div>

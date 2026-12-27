@@ -1,6 +1,10 @@
 "use client";
 
+import { useLinkedItem } from "@/src/components/dashboard/inquiries";
 import { PageControls } from "@/src/components/dashboard/PageControls";
+import { fresh } from "@/src/components/leads/fields";
+import { useLazyGetViewingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
+import type { Viewing } from "@/src/types/inquiry.type";
 
 import {
   useGetMyScheduleViewingQuery,
@@ -23,47 +27,22 @@ import {
   AlertTriangle,
 } from "lucide-react";
 
-interface Property {
-  _id: string;
-  title: string;
-  price: number;
-  location: string;
-  type: string;
-  status: string;
-  bedrooms: number;
-  bathrooms: number;
-  area: number;
-  createdAt: string;
-}
-
-interface ScheduleViewing {
-  _id: string;
-  author: string;
-  name: string;
-  email: string;
-  phone: string;
-  view_date: string;
-  view_time: string;
-  property_id: Property | null;
-  status: "Scheduled" | "Completed" | "Cancelled";
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
-
 const ScheduleViewingPage = () => {
   const [page, setPage] = useState(1);
-  const { currentData: data, isFetching } = useGetMyScheduleViewingQuery({ page, limit: 10 });
+  const { currentData: data, isFetching, refetch } = useGetMyScheduleViewingQuery({ page, limit: 10 }, fresh);
   const [cancelScheduleViewing, { isLoading: isCancelling }] = useCancelScheduleViewingMutation();
-  const [selectedViewing, setSelectedViewing] = useState<ScheduleViewing | null>(null);
+  const [selectedViewing, setSelectedViewing] = useState<Viewing | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [viewingToCancel, setViewingToCancel] = useState<string | null>(null);
 
-  const handleViewDetails = (viewing: ScheduleViewing) => {
+  const handleViewDetails = (viewing: Viewing) => {
     setSelectedViewing(viewing);
     setShowModal(true);
   };
+  const [load] = useLazyGetViewingQuery();
+  // The list may still show it as it was before the news.
+  useLinkedItem(load, (row) => { handleViewDetails(row); void refetch(); });
 
   const handleCancelClick = (id: string) => {
     setViewingToCancel(id);
@@ -141,7 +120,7 @@ const ScheduleViewingPage = () => {
           </div>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
-            {data?.data.map((viewing: ScheduleViewing) => {
+            {data?.data.map((viewing: Viewing) => {
               const statusConfig = getStatusConfig(viewing.status);
               const StatusIcon = statusConfig.icon;
               return (

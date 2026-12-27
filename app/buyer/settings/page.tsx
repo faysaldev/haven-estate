@@ -1,7 +1,7 @@
-import GeneralSettingsPage from "@/src/Page/Buyer/BuyerSettings";
+import BuyerSettings from "@/src/Page/Buyer/BuyerSettings";
 
 function BuyerSetting() {
-  return <GeneralSettingsPage />;
+  return <BuyerSettings />;
 }
 
 export default BuyerSetting;

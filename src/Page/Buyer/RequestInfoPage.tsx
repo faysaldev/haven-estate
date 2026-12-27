@@ -1,6 +1,10 @@
 "use client";
 
+import { useLinkedItem } from "@/src/components/dashboard/inquiries";
 import { PageControls } from "@/src/components/dashboard/PageControls";
+import { fresh } from "@/src/components/leads/fields";
+import { useLazyGetRequestQuery } from "@/src/redux/features/Admin/Bookings/bookings";
+import type { InfoRequest } from "@/src/types/inquiry.type";
 
 import { useGetMyRequestViewingQuery } from "@/src/redux/features/Buyer/buyers";
 import { useState } from "react";
@@ -22,44 +26,19 @@ import {
   Calendar,
 } from "lucide-react";
 
-interface Property {
-  _id: string;
-  title: string;
-  price: number;
-  location: string;
-  type: string;
-  status: string;
-  bedrooms: number;
-  bathrooms: number;
-  area: number;
-  createdAt: string;
-}
-
-interface RequestInfo {
-  _id: string;
-  author: string;
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  property_id: Property | null;
-  status: "unread" | "read" | "responded" | "archived";
-  replies?: { text: string; sentAt: string }[];
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
-
 const RequestInfoPage = () => {
   const [page, setPage] = useState(1);
-  const { currentData: data, isFetching } = useGetMyRequestViewingQuery({ page, limit: 10 });
-  const [selectedRequest, setSelectedRequest] = useState<RequestInfo | null>(null);
+  const { currentData: data, isFetching, refetch } = useGetMyRequestViewingQuery({ page, limit: 10 }, fresh);
+  const [selectedRequest, setSelectedRequest] = useState<InfoRequest | null>(null);
   const [showModal, setShowModal] = useState(false);
 
-  const handleViewDetails = (request: RequestInfo) => {
+  const handleViewDetails = (request: InfoRequest) => {
     setSelectedRequest(request);
     setShowModal(true);
   };
+  const [load] = useLazyGetRequestQuery();
+  // The list may still show it as it was before the news.
+  useLinkedItem(load, (row) => { handleViewDetails(row); void refetch(); });
 
   const getStatusConfig = (status: string) => {
     switch (status) {
@@ -117,7 +96,7 @@ const RequestInfoPage = () => {
           </div>
         ) : data?.data && data.data.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
-            {data?.data.map((request: RequestInfo) => {
+            {data?.data.map((request: InfoRequest) => {
               const statusConfig = getStatusConfig(request.status);
               const StatusIcon = statusConfig.icon;
               return (

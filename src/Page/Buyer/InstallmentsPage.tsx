@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ReceiptText } from "lucide-react";
 import { toast } from "sonner";
 import { Amount, Figures, heading, PaidBar, ScheduleTable, StatusBadge, Table } from "@/src/components/finance/parts";
+import { useLinkedItem } from "@/src/components/dashboard/inquiries";
 import { PageBanner, PageState } from "@/src/components/dashboard/PageBanner";
 import { field, fresh, panel } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
@@ -22,6 +23,15 @@ const onlineMax = 999999.99;
 export default function InstallmentsPage() {
   const { data, isFetching, refetch } = useGetMyDealsQuery(undefined, fresh);
   const session = useSearchParams().get("session_id") ?? "";
+  // A new object each time, so the same notification can scroll there again.
+  const [linked, setLinked] = useState<{ deal: string }>();
+  useLinkedItem((id) => ({
+    unwrap: async () => {
+      const deal = (await refetch().unwrap()).find(({ _id, payments }) => _id === id || payments.some((payment) => payment._id === id));
+      if (!deal) throw new Error("Not found");
+      return deal;
+    },
+  }), (deal) => setLinked({ deal: deal._id }));
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out]">
       <PageBanner icon={ReceiptText} title="My Installments" description="What you bought, what you paid, and what is next" />
@@ -31,7 +41,7 @@ export default function InstallmentsPage() {
           <p className={panel + " p-16 text-center text-haven-muted"}>
             You have no installments yet. Deals appear here when our office uses the same email as your account.
           </p>
-        ) : data.map((deal) => <Deal key={deal._id} deal={deal} />)}
+        ) : data.map((deal) => <Deal key={deal._id} deal={deal} linked={linked?.deal === deal._id ? linked : undefined} />)}
     </div>
   );
 }
@@ -56,11 +66,15 @@ function PaymentResult({ session, onPaid }: { session: string; onPaid: () => voi
   );
 }
 
-function Deal({ deal }: { deal: MyDeal }) {
+function Deal({ deal, linked }: { deal: MyDeal; linked?: object }) {
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (linked) box.current?.scrollIntoView();
+  }, [linked]);
   const { statement } = deal;
   const left = Math.round((statement.remaining - statement.pending) * 100) / 100;
   return (
-    <article className="space-y-4">
+    <article ref={box} className="scroll-mt-20 space-y-4">
       <header className={panel + " space-y-4 p-5 sm:p-6"}>
         <div className="flex flex-wrap items-center gap-3">
           <h2 className={heading + " wrap-anywhere"}>{unitName(deal.property)}</h2>
