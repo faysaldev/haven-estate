@@ -12,7 +12,6 @@ import {
   Calendar,
   MessageSquare,
   Eye,
-  TrendingUp,
   Activity,
   BarChart3,
   Clock,
@@ -23,6 +22,7 @@ import {
   useGetRecentActivitiesQuery,
   useGetTopPropertiesViewQuery,
 } from "@/src/redux/features/Admin/Dashboard/dashboardApi";
+import { MonthChange } from "@/src/components/dashboard/MonthChange";
 import { DashboardSkeleton } from "@/src/components/dashboard/skeletons";
 import { Loading } from "@/src/components/ui/skeleton";
 import { useAppSelector } from "@/src/redux/hooks";
@@ -86,8 +86,7 @@ const Dashboard = () => {
       title: "Total Properties",
       value: dashboardStats?.totalProperties || 0,
       icon: Building2,
-      trend: "+12%",
-      trendUp: true,
+      change: dashboardStats?.changes?.properties,
       gradient: "from-blue-500 to-blue-600",
       bgColor: "bg-blue-50",
       iconColor: "text-blue-600",
@@ -96,8 +95,7 @@ const Dashboard = () => {
       title: "Scheduled Viewings",
       value: dashboardStats?.totalScheduleViewings || 0,
       icon: Calendar,
-      trend: "+8%",
-      trendUp: true,
+      change: dashboardStats?.changes?.viewings,
       gradient: "from-purple-500 to-purple-600",
       bgColor: "bg-purple-50",
       iconColor: "text-purple-600",
@@ -106,8 +104,7 @@ const Dashboard = () => {
       title: "Info Requests",
       value: dashboardStats?.totalInfoRequests || 0,
       icon: MessageSquare,
-      trend: "+15%",
-      trendUp: true,
+      change: dashboardStats?.changes?.requests,
       gradient: "from-amber-500 to-amber-600",
       bgColor: "bg-amber-50",
       iconColor: "text-amber-600",
@@ -116,8 +113,7 @@ const Dashboard = () => {
       title: "Total Impressions",
       value: dashboardStats?.totalImpressions || 0,
       icon: Eye,
-      trend: "+25%",
-      trendUp: true,
+      change: dashboardStats?.changes?.impressions,
       gradient: "from-haven-action to-haven-navy",
       bgColor: "bg-haven-deep/5",
       iconColor: "text-haven-navy",
@@ -164,23 +160,17 @@ const Dashboard = () => {
               key={index}
               className="group relative bg-white rounded-2xl p-6 border border-haven-navy/10 hover:shadow-lg hover:shadow-haven-navy/5 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
             >
-              <div className="flex items-start justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <p className="text-sm text-haven-muted font-medium mb-1">{stat.title}</p>
                   <p className="text-3xl font-bold text-haven-navy">
                     {typeof stat.value === "number" && stat.value >= 1000
                       ? `${(stat.value / 1000).toFixed(1)}k`
                       : stat.value}
                   </p>
-                  <div className="flex items-center gap-1 mt-2">
-                    <TrendingUp className={`w-4 h-4 ${stat.trendUp ? "text-green-500" : "text-red-500"}`} />
-                    <span className={`text-sm font-medium ${stat.trendUp ? "text-green-500" : "text-red-500"}`}>
-                      {stat.trend}
-                    </span>
-                    <span className="text-xs text-haven-navy/40">vs last month</span>
-                  </div>
+                  <MonthChange change={stat.change} />
                 </div>
-                <div className={`p-4 rounded-2xl ${stat.bgColor}`}>
+                <div className={`shrink-0 p-4 rounded-2xl ${stat.bgColor}`}>
                   <Icon className={`w-7 h-7 ${stat.iconColor}`} />
                 </div>
               </div>

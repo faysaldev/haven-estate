@@ -363,7 +363,8 @@ export function DashboardSkeleton() {
             <div className="min-w-0 flex-1 space-y-3.5">
               <Bone className="h-3.5 w-28" />
               <Bone className="h-7 w-16" />
-              <Bone className="h-3.5 w-32" />
+              <Bone className="h-3.5 w-28" />
+              <Bone className="h-3 w-36" />
             </div>
             <Bone className="size-15 shrink-0 rounded-2xl" />
           </div>
