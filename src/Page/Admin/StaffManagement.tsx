@@ -95,11 +95,11 @@ export default function StaffManagement() {
       {!staff ? (
         <PageState loading={isFetching} skeleton={<CardListSkeleton avatar />} message="Staff could not be loaded." onRetry={refetch} />
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-1 gap-4">
           {staff.map((member) => (
             <li
               key={member._id}
-              className="flex flex-col gap-4 rounded-2xl border border-haven-navy/10 bg-white p-5 lg:flex-row lg:items-center"
+              className="flex flex-col gap-4 rounded-2xl border border-haven-navy/10 bg-white p-5 xl:flex-row xl:items-center"
             >
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 <div aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-haven-navy text-lg font-bold text-white">

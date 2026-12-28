@@ -110,7 +110,7 @@ export default function DashboardLayout({ children, entries, root, title, menuTi
       <aside
         id="dashboard-sidebar"
         className={cn(
-          "fixed top-0 left-0 flex flex-col h-dvh overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--color-haven-mist)_transparent] w-72 bg-white border-r border-haven-navy/10 z-50 transition-[translate,width] duration-300 lg:translate-x-0",
+          "fixed top-0 left-0 flex flex-col h-dvh overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:var(--color-haven-mist)_transparent] w-72 bg-white border-r border-haven-navy/10 z-50 transition-[translate,width] duration-300 lg:translate-x-0",
           collapsed && "lg:w-20",
           sidebarOpen ? "translate-x-0" : "-translate-x-full invisible lg:visible",
         )}

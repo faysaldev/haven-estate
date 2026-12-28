@@ -199,14 +199,14 @@ function LeadTable({ filters, stage, page, busy, onMove, onChange }: {
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>No leads match. New website inquiries appear here by themselves.</p>
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-1 gap-4">
           {currentData.data.map((lead) => (
-            <li key={lead._id} className={panel + " flex flex-col gap-4 p-5 lg:flex-row lg:items-center"}>
+            <li key={lead._id} className={panel + " flex flex-col gap-4 p-5 xl:flex-row xl:items-center"}>
               <div className="min-w-0 flex-1 space-y-1">
                 <LeadLink id={lead._id}>{lead.name}</LeadLink>
                 <ContactLinks phone={lead.phone} email={lead.email} />
               </div>
-              <div className="min-w-0 text-sm text-haven-muted lg:w-64">
+              <div className="min-w-0 text-sm text-haven-muted xl:w-64">
                 <p className="truncate text-haven-navy">{lead.property?.title ?? sourceLabels[lead.source]}</p>
                 <p>{lead.assignedTo?.name ?? "Unassigned"} · {ago(lead.updatedAt)}</p>
                 <NextFollowUp lead={lead} />

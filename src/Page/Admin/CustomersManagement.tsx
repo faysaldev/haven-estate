@@ -51,16 +51,16 @@ export default function CustomersManagement() {
           {search ? "No customers match." : "No customers yet. Convert a lead to add the first one."}
         </p>
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-1 gap-4">
           {currentData.data.map((customer) => (
-            <li key={customer._id} className={panel + " flex flex-col gap-4 p-5 lg:flex-row lg:items-center"}>
+            <li key={customer._id} className={panel + " flex flex-col gap-4 p-5 xl:flex-row xl:items-center"}>
               <div className="min-w-0 flex-1 space-y-1">
                 <h2 className="font-semibold text-haven-navy wrap-anywhere">{customer.name}</h2>
                 <ContactLinks phone={customer.phone} email={customer.email} />
                 {customer.address && <p className="text-sm text-haven-muted wrap-anywhere">{customer.address}</p>}
                 {customer.notes && <p className="whitespace-pre-line text-sm text-haven-navy wrap-anywhere">{customer.notes}</p>}
               </div>
-              <div className="space-y-1 text-sm text-haven-muted lg:w-64">
+              <div className="space-y-1 text-sm text-haven-muted xl:w-64">
                 <p>Customer since {format(new Date(customer.createdAt), "d MMM yyyy")}</p>
                 {customer.leads.map((lead) => (
                   <p key={lead._id}>

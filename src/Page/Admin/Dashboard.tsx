@@ -156,7 +156,7 @@ const Dashboard = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
@@ -193,7 +193,7 @@ const Dashboard = () => {
       </div>
 
       {/* Two-column layout for Top Properties and Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Recent Activity */}
         <Card className="border border-haven-navy/10 bg-white rounded-2xl overflow-hidden shadow-none">
           <CardHeader className="border-b border-haven-navy/10 bg-haven-mist">
@@ -206,7 +206,7 @@ const Dashboard = () => {
               </CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             <div className="space-y-4">
               {recentActivity?.slice(0, 5).map((activity: any) => (
                 <div
@@ -217,18 +217,18 @@ const Dashboard = () => {
                     <div className="w-2.5 h-2.5 rounded-full bg-haven-action" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                      <div className="min-w-0">
                         <p className="font-semibold text-haven-navy">
                           {activity.action}
                         </p>
-                        <p className="text-sm text-haven-muted mt-0.5 line-clamp-1">
+                        <p className="text-sm text-haven-muted mt-0.5 line-clamp-2 sm:line-clamp-1">
                           {activity.details}
                         </p>
                       </div>
-                      <div className="text-right flex-shrink-0">
-                        <p className="text-xs font-medium text-haven-muted">{activity.user}</p>
-                        <div className="flex items-center gap-1 text-xs text-haven-navy/40 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-x-3 sm:block sm:max-w-2/5 sm:shrink-0 sm:text-right">
+                        <p className="text-xs font-medium text-haven-muted wrap-anywhere">{activity.user}</p>
+                        <div className="flex items-center gap-1 text-xs text-haven-navy/40 sm:mt-0.5 sm:justify-end">
                           <Clock className="w-3 h-3" />
                           {new Date(activity.timestamp).toLocaleDateString("en-US", {
                             month: "short",
@@ -261,14 +261,14 @@ const Dashboard = () => {
               </CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             <div className="space-y-4">
               {topProperties?.slice(0, 5).map((property: any, index: number) => (
                 <div
                   key={property._id}
                   className="flex items-center gap-4 p-3 bg-haven-mist rounded-xl hover:bg-haven-deep/5 transition-colors"
                 >
-                  <div className="relative">
+                  <div className="relative shrink-0">
                     <Image
                       src={property.image || "/cta.jpg"}
                       alt={property.title}
@@ -281,7 +281,7 @@ const Dashboard = () => {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-haven-navy truncate">
+                    <p className="font-semibold text-haven-navy line-clamp-2 sm:line-clamp-1">
                       {property.title}
                     </p>
                     <p className="text-sm text-haven-muted truncate">

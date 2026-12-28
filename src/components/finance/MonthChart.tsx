@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { panel } from "@/src/components/leads/fields";
 import type { Month } from "@/src/types/finance.type";
 import { money, shortMoney, showMonth, todayKey } from "@/src/utils/finance";
@@ -22,6 +22,13 @@ export function MonthChart({ months }: { months: Month[] }) {
   const [active, setActive] = useState<string>();
   const ticks = scale(Math.max(...months.map(({ received, expected }) => Math.max(received, 0) + expected)));
   const height = (amount: number) => Math.max(0, (amount / ticks[0]) * 100) + "%";
+  const box = useRef<HTMLDivElement>(null);
+  const today = months.findIndex(({ month }) => month === todayKey().slice(0, 7));
+  // On a phone only part of the year fits, so start with this month in the middle.
+  useEffect(() => {
+    const { scrollWidth = 0, clientWidth = 0 } = box.current ?? {};
+    box.current?.scrollTo({ left: ((today + 0.5) / months.length) * scrollWidth - clientWidth / 2 });
+  }, [today, months.length]);
   const shown = months.find(({ month }) => month === active) ?? months.find(({ month }) => month === todayKey().slice(0, 7))!;
 
   return (
@@ -40,10 +47,12 @@ export function MonthChart({ months }: { months: Month[] }) {
           {series.map(({ key, label }) => <dd key={key} className="text-haven-muted tabular-nums">{label}: {money(shown[key])}</dd>)}
         </dl>
       </div>
-      <div className="relative mt-4 overflow-x-auto pt-2 pb-1">
+      <div ref={box} className="relative mt-4 overflow-x-auto pt-2 pb-1">
         <div className="flex min-w-[40rem]">
-          <div aria-hidden className="relative mr-3 h-56 w-12 shrink-0 text-right text-xs text-haven-muted tabular-nums">
-            {ticks.map((tick, i) => <span key={tick} className="absolute right-0 -translate-y-1/2" style={{ top: i * 25 + "%" }}>{shortMoney(tick)}</span>)}
+          <div aria-hidden className="sticky left-0 z-10 w-15 shrink-0 bg-white text-right text-xs text-haven-muted tabular-nums">
+            <div className="relative h-56">
+              {ticks.map((tick, i) => <span key={tick} className="absolute right-3 -translate-y-1/2" style={{ top: i * 25 + "%" }}>{shortMoney(tick)}</span>)}
+            </div>
           </div>
           <div className="relative flex-1">
             <div aria-hidden className="absolute inset-x-0 top-0 h-56">

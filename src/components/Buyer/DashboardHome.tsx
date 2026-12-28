@@ -67,7 +67,7 @@ const DashboardHome = () => {
       {/* Quick Actions */}
       <div>
         <h2 className="text-xl font-sans font-bold text-haven-navy mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {quickActions.map((action, index) => {
             const Icon = action.icon;
             return (
@@ -101,7 +101,7 @@ const DashboardHome = () => {
 
       {/* Recent Activity */}
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
-        <div className="p-6 border-b border-haven-navy/10 flex items-center justify-between">
+        <div className="p-6 border-b border-haven-navy/10 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-haven-deep/5 rounded-xl">
               <Activity className="w-5 h-5 text-haven-navy" />
@@ -113,7 +113,7 @@ const DashboardHome = () => {
           </span>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {isLoading ? (
             <Loading><ActivitySkeleton rows={3} /></Loading>
           ) : recentActivities?.length > 0 ? (
@@ -134,16 +134,16 @@ const DashboardHome = () => {
                       <div className="w-2.5 h-2.5 rounded-full bg-haven-action" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h3 className="font-semibold text-haven-navy truncate">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                        <div className="min-w-0">
+                          <h3 className="font-semibold text-haven-navy">
                             {activity.action}
                           </h3>
                           <p className="text-sm text-haven-muted mt-0.5 line-clamp-2">
                             {activity.details}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-haven-muted whitespace-nowrap">
+                        <div className="flex items-center gap-1.5 text-xs text-haven-muted whitespace-nowrap shrink-0">
                           <Clock className="w-3.5 h-3.5" />
                           {new Date(activity.timestamp).toLocaleDateString(
                             "en-US",

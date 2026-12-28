@@ -40,7 +40,7 @@ export default function FollowUpsManagement() {
         count={{ label: "Due Now", value: counts && counts.overdue + counts.today }} loading={isFetching}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Show" className="flex flex-wrap gap-1 rounded-2xl bg-white p-1 border border-haven-navy/10">
+        <div role="group" aria-label="Show" className="grid grid-cols-2 gap-1 rounded-2xl bg-white p-1 border border-haven-navy/10 max-sm:w-full sm:flex">
           {(Object.keys(views) as FollowUpView[]).map((name) => (
             <Button
               key={name} size="sm" className="rounded-full" variant={view === name ? "default" : "ghost"} aria-pressed={view === name}
@@ -69,10 +69,10 @@ export default function FollowUpsManagement() {
       ) : !currentData.data.length ? (
         <p className={panel + " p-16 text-center text-haven-muted"}>{views[view].empty}</p>
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-1 gap-4">
           {currentData.data.map((item) => (
-            <li key={item._id} className={panel + " flex flex-col gap-4 p-5 lg:flex-row lg:items-center"}>
-              <div className="lg:w-44">
+            <li key={item._id} className={panel + " flex flex-col gap-4 p-5 xl:flex-row xl:items-center"}>
+              <div className="xl:w-44">
                 <p className="font-medium text-haven-navy">{followUpLabels[item.type]}</p>
                 <p className={"text-sm " + (view === "overdue" ? "text-red-700" : "text-haven-muted")}>
                   {format(new Date(item.doneAt ?? item.dueAt), "d MMM yyyy, h:mm a")}

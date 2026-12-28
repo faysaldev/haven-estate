@@ -61,7 +61,7 @@ export function PaidBar({ paid, total }: { paid: number; total: number }) {
   );
 }
 
-// Wide tables scroll inside their own panel, so the page never does.
+// In a narrow panel each row becomes a small card, with the heading of its column above every value (see .haven-table).
 export function Table({ title, heads, children, empty, actions }: {
   title: string; heads: string[]; children: React.ReactNode[]; empty: string; actions?: React.ReactNode;
 }) {
@@ -72,8 +72,12 @@ export function Table({ title, heads, children, empty, actions }: {
         {actions}
       </div>
       {!children.length ? <p className="text-sm text-haven-muted">{empty}</p> : (
-        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
-          <table className="w-full text-left text-sm text-haven-navy [&_td]:py-3 [&_td]:pr-4 [&_th]:pb-3 [&_th]:pr-4 [&_tr>*:last-child]:pr-0">
+        <div className="haven-table relative overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
+          <table
+            // The headings, for CSS to print above each value. A column without one holds buttons and takes the whole row.
+            style={Object.fromEntries(heads.map((head, i) => head ? [`--head-${i + 1}`, JSON.stringify(head)] : [`--span-${i + 1}`, "1 / -1"])) as React.CSSProperties}
+            className="w-full text-left text-sm text-haven-navy [&_td]:py-3 [&_td]:pr-4 [&_th]:pb-3 [&_th]:pr-4 [&_tr>*:last-child]:pr-0"
+          >
             <thead>
               <tr className="whitespace-nowrap text-haven-muted">
                 {heads.map((head) => <th key={head} scope="col" className="font-medium">{head || <span className="sr-only">Actions</span>}</th>)}

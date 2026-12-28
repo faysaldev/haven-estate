@@ -50,7 +50,7 @@ export default function PropertyCard({ property }: { property: Property }) {
             <strong>{formatPrice(property.price, property.status)}</strong>
           </div>
           <p className="flex items-center gap-1">
-            <MapPin size={15} />
+            <MapPin size={15} className="shrink-0" />
             {property.location}
           </p>
           <div className={styles.specs}>

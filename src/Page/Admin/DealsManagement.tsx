@@ -43,9 +43,9 @@ export default function DealsManagement() {
           {search || state !== "all" ? "No deals match." : manages ? "No deals yet. Add one when a customer buys a unit." : "None of your sales have a deal yet."}
         </p>
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-1 gap-4">
           {currentData.data.map((deal) => (
-            <li key={deal._id} className={panel + " grid gap-4 p-5 lg:grid-cols-[1fr_16rem_14rem] lg:items-center"}>
+            <li key={deal._id} className={panel + " grid gap-4 p-5 xl:grid-cols-[1fr_16rem_14rem] xl:items-center"}>
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <DealLink id={deal._id}>{deal.customer?.name ?? "Customer removed"}</DealLink>
@@ -58,7 +58,7 @@ export default function DealsManagement() {
                 <p className="text-haven-navy">{money(deal.paid)} of {money(deal.total)}</p>
                 <PaidBar paid={deal.paid} total={deal.total} />
               </div>
-              <div className="text-sm lg:text-right">
+              <div className="text-sm xl:text-right">
                 {deal.overdue > 0 && <p className="font-medium text-red-700">{money(deal.overdue)} overdue</p>}
                 {deal.next
                   ? <p className="text-haven-muted">{money(deal.next.amount)} due {showDay(deal.next.dueDate)}</p>

@@ -52,7 +52,7 @@ export default function PropertiesManagement() {
           {search || availability !== "all" ? "No properties match." : "No properties yet. Add your first one."}
         </div>
       ) : (
-        <div className="grid gap-6">
+        <div className="grid grid-cols-1 gap-6">
           {currentData.data.map((property) => (
             <PropertyCard
               key={property._id} property={property} onOpen={drawer.open} onDelete={setDeleting}

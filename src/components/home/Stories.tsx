@@ -40,7 +40,7 @@ function Film({ id, title }: { id: string; title: string }) {
       <DialogContent
         showCloseButton={false}
         aria-describedby={undefined}
-        className="border-0 bg-haven-navy px-0 pb-0 pt-4 text-white sm:max-w-4xl"
+        className="border-0 bg-haven-navy px-0 pb-0 pt-4 text-white sm:max-w-[min(56rem,calc((100dvh-7rem)*16/9))]"
       >
         <DialogTitle className="pl-5 pr-14">{title}</DialogTitle>
         <DialogClose

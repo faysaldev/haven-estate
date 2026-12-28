@@ -129,7 +129,7 @@ export const ScheduleViewingDialog = ({ property, trigger }: ScheduleViewingDial
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 min-[26rem]:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="view_date" className="text-haven-navy">
                 Date

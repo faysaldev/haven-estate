@@ -8,9 +8,9 @@ import { Bone, times } from "@/src/components/ui/skeleton";
 /** A list where every row is its own card: leads, customers, follow-ups, deals and staff. */
 export function CardListSkeleton({ avatar, rows = 5 }: { avatar?: boolean; rows?: number }) {
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       {times(rows, (i) => (
-        <div key={i} className={panel + " flex flex-col gap-4 p-5 lg:flex-row lg:items-center"}>
+        <div key={i} className={panel + " flex flex-col gap-4 p-5 xl:flex-row xl:items-center"}>
           <div className="flex min-w-0 flex-1 items-center gap-4">
             {avatar && <Bone className="size-12 shrink-0 rounded-full" />}
             <div className="min-w-0 flex-1 space-y-2.5">
@@ -18,7 +18,7 @@ export function CardListSkeleton({ avatar, rows = 5 }: { avatar?: boolean; rows?
               <Bone className="h-3.5 w-64" />
             </div>
           </div>
-          <div className="space-y-2.5 lg:w-56">
+          <div className="space-y-2.5 xl:w-56">
             <Bone className="h-3.5 w-44" />
             <Bone className="h-3.5 w-32" />
           </div>
@@ -110,7 +110,7 @@ export function ProjectsSkeleton() {
 
 export function PropertiesSkeleton() {
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       {times(4, (i) => (
         <div key={i} className="flex flex-col gap-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:p-6">
           <Bone className="h-48 w-full shrink-0 rounded-lg sm:h-32 sm:w-48" />
@@ -311,7 +311,7 @@ export function BuyerListSkeleton() {
   return (
     <div className="divide-y divide-haven-action/10">
       {times(4, (i) => (
-        <div key={i} className="flex flex-col gap-4 p-6 lg:flex-row lg:items-center">
+        <div key={i} className="flex flex-col gap-4 p-6 xl:flex-row xl:items-center">
           <div className="flex min-w-0 flex-1 items-start gap-4">
             <Bone className="size-12 shrink-0 rounded-xl" />
             <div className="min-w-0 flex-1 space-y-2.5 pt-1">
@@ -319,7 +319,7 @@ export function BuyerListSkeleton() {
               <Bone className="h-3.5 w-40" />
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+          <div className="flex flex-wrap items-center gap-4 xl:gap-6">
             <Bone className="h-3.5 w-24" />
             <Bone className="h-6 w-20 rounded-full" />
             <Bone className="h-9 w-24 rounded-xl" />
@@ -357,7 +357,7 @@ export function DashboardSkeleton() {
           <Bone className="h-15 w-full rounded-xl bg-white/20 md:w-48" />
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {times(4, (i) => (
           <div key={i} className={panel + " flex items-start justify-between p-6"}>
             <div className="min-w-0 flex-1 space-y-3.5">
@@ -369,7 +369,7 @@ export function DashboardSkeleton() {
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {["Recent Activity", "Top Properties by Views"].map((title) => (
           <div key={title} className={panel + " overflow-hidden"}>
             <div className="flex items-center gap-3 border-b border-haven-navy/10 bg-haven-mist p-6">

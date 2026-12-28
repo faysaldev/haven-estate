@@ -153,6 +153,11 @@
 .header[data-scrolled="true"] .brand {
   width: calc(var(--logo) * 0.19);
 }
+@media (max-width: 340px) {
+  .header .brand {
+    --logo: 140px;
+  }
+}
 @media (min-width: 1024px) {
   .header .brand {
     --logo: 176px;

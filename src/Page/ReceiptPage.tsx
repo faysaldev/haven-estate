@@ -17,7 +17,7 @@ export default function ReceiptPage({ id }: { id: string }) {
   return (
     <main className="min-h-dvh bg-haven-mist p-4 sm:p-10 print:min-h-0 print:bg-white print:p-0">
       <div className="mx-auto max-w-2xl space-y-6">
-        <div className="flex justify-between gap-3 print:hidden">
+        <div className="flex flex-wrap justify-between gap-3 print:hidden">
           <Button variant="outline" onClick={() => router.back()}><ArrowLeft /> Back</Button>
           {payment && <Button onClick={() => window.print()}><Printer /> Print or Save as PDF</Button>}
         </div>

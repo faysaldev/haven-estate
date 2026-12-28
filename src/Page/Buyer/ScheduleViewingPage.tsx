@@ -7,7 +7,7 @@ import { fresh } from "@/src/components/leads/fields";
 import { Button } from "@/src/components/ui/button";
 import { Drawer } from "@/src/components/ui/drawer";
 import { BuyerListSkeleton } from "@/src/components/dashboard/skeletons";
-import { Loading } from "@/src/components/ui/skeleton";
+import { PageState } from "@/src/components/dashboard/PageBanner";
 import { useLazyGetViewingQuery } from "@/src/redux/features/Admin/Bookings/bookings";
 import type { Viewing } from "@/src/types/inquiry.type";
 
@@ -99,9 +99,9 @@ const ScheduleViewingPage = () => {
 
       {/* Viewings List */}
       <div className="bg-white rounded-2xl border border-haven-navy/10 overflow-hidden">
-        {isFetching && !data ? (
-          <Loading><BuyerListSkeleton /></Loading>
-        ) : data?.data && data.data.length > 0 ? (
+        {!data ? (
+          <PageState loading={isFetching} skeleton={<BuyerListSkeleton />} message="Your viewings could not be loaded." onRetry={refetch} />
+        ) : data.data?.length > 0 ? (
           <div className="divide-y divide-haven-action/10">
             {data.data.map((row: Viewing) => {
               return (
@@ -110,7 +110,7 @@ const ScheduleViewingPage = () => {
                   onClick={() => drawer.open(row)}
                   className="cursor-pointer p-6 hover:bg-haven-mist/50 transition-colors group"
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                  <div className="flex flex-col xl:flex-row xl:items-center gap-4">
                     {/* Property Info */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start gap-4">
@@ -123,7 +123,7 @@ const ScheduleViewingPage = () => {
                           </h3>
                           {row.property_id?.location && (
                             <div className="flex items-center gap-1.5 text-sm text-haven-muted mt-1">
-                              <MapPin className="w-4 h-4" />
+                              <MapPin className="w-4 h-4 shrink-0" />
                               <span className="truncate">{row.property_id.location}</span>
                             </div>
                           )}
@@ -132,7 +132,7 @@ const ScheduleViewingPage = () => {
                     </div>
 
                     {/* Viewing Details */}
-                    <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+                    <div className="flex flex-wrap items-center gap-4 xl:gap-6">
                       <div className="flex items-center gap-2 px-3 py-1.5 bg-haven-deep/5 rounded-lg">
                         <Calendar className="w-4 h-4 text-haven-muted" />
                         <span className="text-sm font-medium text-haven-navy">
