@@ -134,10 +134,11 @@ export function revealIcon(motion: Motion, item: HTMLElement, delay = 0) {
   timeline.from(item, { y: 26, opacity: 0.25, duration: 0.6 }, delay);
   const lines = item.querySelectorAll<SVGGeometryElement>("svg:first-child > *");
   if (lines.length) {
-    const length = (_: number, line: SVGGeometryElement) => line.getTotalLength();
+    // Count every line as one unit long, so nothing has to be measured.
+    lines.forEach((line) => line.setAttribute("pathLength", "1"));
     timeline.fromTo(
       lines,
-      { strokeDasharray: length, strokeDashoffset: length },
+      { strokeDasharray: 1, strokeDashoffset: 1 },
       { strokeDashoffset: 0, duration: 0.75, ease: "power1.inOut" },
       delay,
     );

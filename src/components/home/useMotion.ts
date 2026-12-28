@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import type { gsap as Gsap } from "gsap";
 import type { ScrollTrigger as Trigger } from "gsap/ScrollTrigger";
 import type { SplitText as Split } from "gsap/SplitText";
@@ -35,10 +35,12 @@ export function useMotion(
   ready: unknown = true,
 ) {
   const latest = useRef(setup);
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = setup;
   });
-  useEffect(() => {
+  // A layout effect cleans up while its elements are still on the page. A plain effect does so
+  // after they are gone, when browsers refuse to measure them and the error takes the page down.
+  useLayoutEffect(() => {
     const root = scope.current;
     if (!ready || !root) return;
     const preference = window.matchMedia(allowed);
